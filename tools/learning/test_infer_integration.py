@@ -23,11 +23,14 @@ class FakePublisher:
         self.msg_type = msg_type
         self.written = []
         self.closed = False
+        self.fail_writes = False
 
     def Init(self):
         return 0
 
     def Write(self, msg):
+        if self.fail_writes:
+            return False
         self.written.append(msg)
         return True
 
@@ -45,7 +48,8 @@ class FakeArmSubscriber:
     def Init(self):
         return 0
 
-    def Read(self):
+    def Read(self, timeout=None):
+        time.sleep(0.002 if self.fresh else (timeout or 0.002))
         if not self.fresh:
             return None
         motors = [types.SimpleNamespace(q=float(v), dq=0.0) for v in self.q]
@@ -152,6 +156,8 @@ class InferPhase5IntegrationTest(unittest.TestCase):
         self.assertEqual(last_arm_cmd.motor_cmd[robot_arm.G1_23_JointIndex.kNotUsedJoint0].q, 1.0)
         self.assertEqual(last_arm_cmd.motor_cmd[robot_arm.G1_23_JointArmIndex.kLeftShoulderPitch].mode, 1)
         self.assertGreater(last_arm_cmd.motor_cmd[robot_arm.G1_23_JointArmIndex.kLeftShoulderPitch].kp, 0.0)
+        for cmd in last_arm_cmd.motor_cmd[:15]:
+            self.assertEqual((cmd.mode, cmd.q, cmd.kp, cmd.kd), (0, 0.0, 0.0, 0.0))
         # Verify hand controller wired left (6..11) and right (0..5) normalized targets
         last_hand_cmd = hand_pub.written[-1]
         self.assertAlmostEqual(last_hand_cmd.cmds[6].q, 0.6)
@@ -163,6 +169,7 @@ class InferPhase5IntegrationTest(unittest.TestCase):
         self.assertTrue(bridge.hold_confirmed)
         self.assertTrue(bridge.arm_ctrl._stop_event.is_set())
         self.assertTrue(bridge.hand_ctrl._stop_event.is_set())
+        self.assertTrue(arm_pub.closed)
         self.assertTrue(hand_pub.closed)
 
     def test_fault_trips_action_gate_and_blocks_further_writes(self):
@@ -191,6 +198,33 @@ class InferPhase5IntegrationTest(unittest.TestCase):
             bridge.send(named)
         self.assertEqual(len(hand_pub.written), 0)
         self.assertTrue(bridge.hand_ctrl._stop_event.is_set())
+
+
+    def test_feedback_and_target_timeouts_stop_both_controllers(self):
+        for stale_feedback in (True, False):
+            with self.subTest(stale_feedback=stale_feedback):
+                bridge, _arm_pub, hand_pub, arm_sub, _hand_sub = self._make_bridge(watchdog_timeout=0.2)
+                named = dict(zip(NAMES, [0.0] * 10 + [0.5] * 12))
+                if stale_feedback:
+                    arm_sub.fresh = False
+                else:
+                    bridge.send(named)
+                self.assertTrue(bridge.arm_ctrl._stop_event.wait(1.0))
+                self.assertTrue(bridge.hand_ctrl._stop_event.wait(1.0))
+                with self.assertRaisesRegex(RuntimeError, "watchdog"):
+                    bridge.send(named)
+                self.assertEqual(len(hand_pub.written), 0 if stale_feedback else 1)
+                self.assertTrue(hand_pub.closed)
+
+    def test_failed_hand_write_stops_bridge_immediately(self):
+        bridge, arm_pub, hand_pub, _arm_sub, _hand_sub = self._make_bridge(watchdog_timeout=0.5)
+        hand_pub.fail_writes = True
+        named = dict(zip(NAMES, [0.0] * 10 + [0.5] * 12))
+        with self.assertRaisesRegex(RuntimeError, "Inspire DFX command publication failed"):
+            bridge.send(named)
+        self.assertTrue(bridge.stopped)
+        self.assertTrue(arm_pub.closed)
+        self.assertTrue(hand_pub.closed)
 
 
 if __name__ == "__main__":

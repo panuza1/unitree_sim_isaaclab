@@ -1,7 +1,7 @@
 """Guarded autonomous policy inference entry point for G1_23 + Inspire RH56 DFX.
 
 Runs on GB10 only. Defaults to read-only dry-run (no DDS command publication).
-Armed controller execution reuses the frozen feat/unified-teleop@9f1fcef
+Armed controller execution reuses the pinned feat/unified-teleop@f604be1
 G1_23_ArmController and Inspire_Controller_DFX (motion limits, watchdogs,
 arm-stop-blocks-DFX coupling, and hold-current-position safe stop).
 
@@ -135,7 +135,9 @@ class RobotControllerBridge:
             raise ValueError("Hand target outside normalized [0, 1] DFX range")
 
         self.arm_ctrl.ctrl_dual_arm(arm_q, np.zeros(10, dtype=np.float64))
-        self.hand_ctrl.ctrl_dual_hand(left_q, right_q)
+        if self.hand_ctrl.ctrl_dual_hand(left_q, right_q) is False:
+            self.safe_stop()
+            raise RuntimeError("Inspire DFX command publication failed")
 
     def safe_stop(self):
         """Hold measured arm pose briefly (never home implicitly), then stop both controllers."""

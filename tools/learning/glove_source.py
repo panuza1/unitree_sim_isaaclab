@@ -15,7 +15,9 @@ def main():
     from app.w4_common import run
     from teleop.controller import TeleopController
     original = TeleopController.tick
-    with subprocess.Popen(["ssh","-T",args.jetson,args.remote_command],
+    ssh = ["ssh", "-T", "-o", "BatchMode=yes", "-o", "PreferredAuthentications=publickey",
+           "-o", "StrictHostKeyChecking=yes", args.jetson, args.remote_command]
+    with subprocess.Popen(ssh,
                           stdin=subprocess.PIPE, text=True) as remote:
         last_stamp = 0
         def publish_preview(self, state, now, wall_time):

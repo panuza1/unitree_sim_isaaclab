@@ -6,7 +6,7 @@ The active roadmap is the [teleoperation-first Master Plan v3.0 at commit 7db389
 
 | Source | Inspected revision and reuse |
 |---|---|
-| [XR fork](https://github.com/panuza1/xr_teleoperate) | Local `681de6f`, Apache 2.0. G1_23 Quest controller data, five DDS arm joints per side, Pinocchio/CasADi IK, TeleImager, and EpisodeWriter. The stock DFX controller accepts XR hand tracking rather than Quest controller input. Run the Quest arm entry point and W4 glove adapter independently. The new optional Quest timeout monitors both controller timestamps and stops the arm publisher on tracking loss. |
+| [XR fork](https://github.com/panuza1/xr_teleoperate/commit/f604be1fb1f679d757377b85b7fea3e96f75b91b) | Jetson and GB10 use `feat/unified-teleop` at `f604be1fb1f679d757377b85b7fea3e96f75b91b`. It supplies G1_23 IK and arm control, VRTRIX UDP and Inspire DFX, TeleImager, and EpisodeWriter. |
 | [VRTRIX fork](https://github.com/panuza1/vrtrix_rh56) | Inspected the connected repository's W4 entry, controller and RH56 axis enum. Windows x64 vendor SDK/DLL and measured calibration are required. The connector returned no root LICENSE. Reuse your checkout without redistributing its code or vendor libraries. |
 | [Unitree XR](https://github.com/unitreerobotics/xr_teleoperate/tree/7e5026e4732cf166bcd1210d7958a75575d5fc95) | Apache 2.0. Source reference for Quest and DDS. Existing fork has the locally validated G1_23 path. |
 | [Unitree LeRobot](https://github.com/unitreerobotics/unitree_lerobot/tree/41c2805742de879ddab2d8d6beaeaf215f876395) | Apache 2.0, Python 3.10. Checked the JSON converter and replay interfaces. Raw adapter reads equivalent named XR groups and exports with the current LeRobot writer. Application-specific checks retain timing, provenance and labels. |
@@ -16,11 +16,36 @@ The active roadmap is the [teleoperation-first Master Plan v3.0 at commit 7db389
 | [PickVeggis dataset](https://huggingface.co/datasets/bae-air-lab/G1_Dex3_PickVeggis_605ep/tree/5a565a1d680203736af6238dd44dc64b64bea4da) | CC BY 4.0. Inspected actual modality metadata. The layout is 5+5 arms and 7+7 Dex3 hands with two different camera views. Reference for dataset grouping and language annotation only. |
 | [Unitree IsaacLab](https://github.com/unitreerobotics/unitree_sim_isaaclab/tree/e30c25b) | Apache 2.0 in the preserved checkout. Existing DDS Inspire normalization and G1_29 simulation served as references. This task replays through the locally validated G1_23 DFX PhysX asset and named follower mapping. |
 
-LeRobot uses the local overlay `runtime/learning` and the existing IsaacLab CUDA Torch libraries. Recreate it with the same Python, the pinned source above, and `results/learning/overlay-versions.txt` using `uv pip install --no-deps`. The XR overlay on available Python 3.10 contains `logging-mp>=0.2,<0.3` for the fork's `getLogger` API. Existing Conda and IsaacLab package sets are kept as installed. GR00T's official processor metadata for the cached base revision `d0814e7ecb19202e7c8468b46098b0b7ef3a6d61` is under `runtime/learning-gr00t-base` with symlinks to its frozen weights.
+LeRobot uses the local overlay `runtime/learning` and the existing IsaacLab CUDA Torch libraries. Recreate it with the same Python, the pinned source above, and `results/learning/overlay-versions.txt` using `uv pip install --no-deps`. The XR overlay on available Python 3.10 contains `logging-mp==0.2.5` for the fork's `getLogger` API. Existing Conda and IsaacLab package sets are kept as installed. GR00T's official processor metadata for the cached base revision `d0814e7ecb19202e7c8468b46098b0b7ef3a6d61` is under `runtime/learning-gr00t-base` with symlinks to its frozen weights.
+
+## Host setup and baseline verification
+
+On both hosts, check the sibling XR checkout against the full commit before using the recorder or bridge. The learning launcher resolves that checkout by default and accepts an explicit `XR_TELEOP_DIR` when needed.
+
+```bash
+git -C ../xr_teleoperate fetch origin feat/unified-teleop
+git -C ../xr_teleoperate switch feat/unified-teleop
+git -C ../xr_teleoperate merge --ff-only f604be1fb1f679d757377b85b7fea3e96f75b91b
+test "$(git -C ../xr_teleoperate rev-parse HEAD)" = f604be1fb1f679d757377b85b7fea3e96f75b91b
+git -C ../xr_teleoperate submodule status
+```
+
+Use an enrolled SSH public key and a verified host key before using the Jetson or GB10 connection helpers. Keep the private identity in the SSH client or agent and use a host alias in `~/.ssh/config` for Windows W4 preview when needed. The Jetson helpers default to `~/.ssh/id_ed25519` and accept a key path in `TELEOP_SSH_IDENTITY`. Verify key-only access with `ssh -o BatchMode=yes -o PreferredAuthentications=publickey -o StrictHostKeyChecking=yes <host-alias> true`.
+
+The affected GB10 checks use the XR `tv` environment and local fixtures:
+
+```bash
+bash tools/learning/xr-python.sh -m unittest \
+  tools.learning.smoke.PipelineSmoke.test_episode_writer_round_trip \
+  tools.learning.smoke.PipelineSmoke.test_close_finalizes_unlabeled_episode \
+  tools.learning.test_infer_integration
+```
+
+The recorder also passed the existing `tools.learning.loopback` fixture on DDS domain 173 with a loopback ZMQ camera. The bridge passed a separate DDS loopback on domain 174, including arm-only command fields, DFX wire order, measured hold, and endpoint closure. Live autonomous execution remains disabled.
 
 ## Supervised teleoperation and recording
 
-After operator approval and a read-only bring-up, use the existing Jetson XR Python, DDS interface and camera service. Verify G1_23 motor IDs and DFX readback against the actual device, secure the stationary stance, calibrate Quest alignment and check the physical stop. The opt-in publisher stops on stale DDS feedback or stale arm targets. The arm command path below selects the arm SDK topic with locomotion input disabled. In the XR terminal, use the existing start and quit keys. The Jetson launcher needs `XR_PYTHON` and optionally `XR_TELEOP_DIR` set for that checkout.
+After operator approval and a read-only bring-up, use the existing Jetson XR Python, DDS interface and camera service. Verify G1_23 motor IDs and DFX readback against the actual device, secure the stationary stance, calibrate Quest alignment and check the physical stop. The publisher checks DDS feedback age. With `--quest-timeout`, it also stops on stale Quest tracking or expired arm targets. The arm command path below selects the arm SDK topic with locomotion input disabled. In the XR terminal, use the existing start and quit keys. The Jetson launcher needs `XR_PYTHON` and optionally `XR_TELEOP_DIR` set for that checkout.
 
 ```bash
 bash tools/learning/xr-python.sh ../xr_teleoperate/teleop/teleop_hand_and_arm.py \
@@ -28,7 +53,7 @@ bash tools/learning/xr-python.sh ../xr_teleoperate/teleop/teleop_hand_and_arm.py
   --quest-timeout 0.25 --network-interface "$ROBOT_IFACE" --img-server-ip "$CAMERA_IP"
 ```
 
-On Windows, install and calibrate the existing W1B/W2 glove runtime, verify W4 proposals with the chosen measured thumb profile, and copy the reviewed `glove_source.py` launcher beside the VRTRIX checkout. Run with that checkout on Python's import path. W4 stays in preview mode while sending targets over SSH. Configure passwordless SSH through the normal authenticated client. Synchronize both hosts' clocks for the 250 ms timestamp gate. Only one hand process may publish to the combined DDS hand topic. The inactive hand retains its initial measured target. This integration currently supports one active glove.
+On Windows, install and calibrate the existing W1B/W2 glove runtime, verify W4 proposals with the chosen measured thumb profile, and copy the reviewed `glove_source.py` launcher beside the VRTRIX checkout. Run with that checkout on Python's import path. W4 stays in preview mode while sending targets over SSH. Configure public-key authentication and verify the Jetson host key before starting W4 preview. Synchronize both hosts' clocks for the 250 ms timestamp gate. Only one hand process may publish to the combined DDS hand topic. The inactive hand retains its initial measured target. This integration currently supports one active glove.
 
 ```powershell
 python -m app.w2_calibrate

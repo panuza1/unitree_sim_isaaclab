@@ -1,5 +1,9 @@
 # Humanoid VLA progress
 
+## Teleoperation baseline sync (2026-12-25)
+
+Jetson and GB10 now use `feat/unified-teleop@f604be1fb1f679d757377b85b7fea3e96f75b91b`. The affected checks passed on both hosts. The GB10 recorder captured five labeled episodes and validated 225 fixture frames. The bridge passed mocked watchdog and failure checks plus isolated DDS command, hold, and teardown checks. Jetson connection helpers now use SSH keys. [Runbook](doc/G1_LEARNING.md)
+
 ## Phase 2/3 software readiness — blockers resolved (2026-12-25)
 
 - **Master Plan synced:** Updated [MASTER_PLAN.md](MASTER_PLAN.md) from `panuza1/obsidian@8131b24` (v3.0 + Mermaid architecture diagram) and recorded the verified teleop baseline.

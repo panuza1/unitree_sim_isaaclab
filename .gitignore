@@ -117,6 +117,7 @@ temp/
 
 
 data.*
+!/tools/learning/data.py
 data/
 
 assets/

@@ -62,12 +62,12 @@ flowchart TB
 
 | Stage | Status | Evidence |
 |---|---|---|
-| Teleop baseline (`feat/unified-teleop@9f1fcef`) | PASS (Jetson + GB10) | `results/learning/unified-teleop-jetson-tests.log` (32/32 tests, `0.447 s`, `G1_23_ArmIK` `pinocchio=3.1.0` via `PYTHONNOUSERSITE=1`), `results/learning/unified-teleop-gb10-tests.log` (32/32 tests, `1.529 s`), `tools.learning.smoke` (4/4) |
-| Loopback DDS + ZMQ camera recording | PASS | `results/learning/loopback.log` (5 episodes, 225 frames, 30 Hz, 16.42 s, max receipt skew 33.88 ms) |
+| Teleop baseline (`feat/unified-teleop@f604be1`) | PASS (Jetson + GB10) | Both XR checkouts at `f604be1fb1f679d757377b85b7fea3e96f75b91b`; 29 affected Jetson controller tests passed |
+| Loopback DDS + ZMQ camera recording | PASS (GB10) | Five fixture episodes and 225 decoded frames at 30 Hz, with separate measured and commanded values and four success labels plus one failure label |
 | LeRobot v3 export & replay validation | PASS | `results/learning/loopback-validate.log` (3/1/1 train/val/test splits, all 225 frames decoded & verified) |
 | ACT loader, forward, save/reload & CLI eval | PASS (fixture) | `results/learning/loopback-act.log`, `results/learning/prep-verify/summary.json` (`reload_max_abs_diff=0.0`), `results/learning/prep-verify-act-reload.log` (warm `3.64–4.18 ms`) |
 | GR00T N1.6 loader, frozen smoke & batch forward | PASS (fixture) | `results/learning/loopback-gr00t-inference.log`, `results/learning/loopback-gr00t-batch.log` (loss `1.305`, warm `~100 ms`) |
-| Autonomous inference (`tools.learning.infer` + `RobotControllerBridge`) | PASS (mock + loopback DDS + dry-run; live HW disabled) | `tools/learning/test_infer_integration.py` (4/4 mock controller tests, `0.093 s`), `PHASE5_LOOPBACK_DDS_PASS` (`arm_cmds=67`, `hand_cmds=1`, `hold_confirmed=True`), `results/learning/infer-act-dryrun.log` (`3.87–4.80 ms`), `results/learning/infer-gr00t-dryrun.log` (`103.92–107.10 ms`); `REAL_AUTONOMOUS_EXECUTION_ENABLED=False` |
+| Autonomous inference (`tools.learning.infer` + `RobotControllerBridge`) | PASS (mock + isolated DDS; live HW disabled) | Six affected bridge tests passed. Loopback verified arm and DFX command order, measured hold, and endpoint teardown. `REAL_AUTONOMOUS_EXECUTION_ENABLED=False` |
 | Closed-loop ActionGate + 34-joint DFX mapping | PASS (fixture) | `results/learning/prep-verify/summary.json` (8 steps, 34 joints, 6/6 fault injections rejected, watchdog latch verified) |
 | Training CLI & fixture rejection | PASS | `TrainPipelineConfig` parsed via `@parser.wrap()`; `results/learning/fixture-train-rejection.log` |
 | G1_23 + DFX PhysX replay | PASS (fixture) | `results/learning/loopback-sim.log` (2,000 ticks, arm err `0.00737 rad`, finger err `0.01689 rad`, overshoot `0.000277 rad`) |
@@ -83,16 +83,16 @@ export CAMERA_IP="<teleimager-host-ip>"    # Host running TeleImager image serve
 export GLOVE_PORT="<vrtrix-udp-port>"      # Jetson feat/unified-teleop VRTRIX UDP port
 ```
 
-- **Teleoperation on Jetson (`feat/unified-teleop@9f1fcef`, `PYTHONNOUSERSITE=1` avoids `~/.local` `pinocchio 4.1.0` shadowing; requires operator approval):**
+- **Teleoperation on Jetson (`feat/unified-teleop@f604be1`, `PYTHONNOUSERSITE=1` avoids `~/.local` `pinocchio 4.1.0` shadowing; requires operator approval):**
   ```bash
   # Pass --authorize-hardware-movement --confirm-hardware-mode G1_23 --enable-real-glove only after onsite approval
   PYTHONNOUSERSITE=1 "$HOME/anaconda3/envs/tv/bin/python" \
     "$HOME/Documents/jeng/xr_teleoperate/teleop/teleop_hand_and_arm.py" \
     --arm G1_23 --input-mode controller --ee inspire_dfx --glove-port "$GLOVE_PORT" \
-    --locomotion-input none --quest-timeout 0.25 \
+    --motion --locomotion-input none --quest-timeout 0.25 \
     --network-interface "$ROBOT_IFACE" --img-server-ip "$CAMERA_IP"
   ```
-- **Teleoperation alternative (GB10 `681de6f` + W4 SSH preview launcher):** see [doc/G1_LEARNING.md](doc/G1_LEARNING.md).
+- **Windows W4 SSH preview and host checkout setup** are documented in [the G1_23 runbook](doc/G1_LEARNING.md).
 - **Record on GB10 (read-only subscriber; keys `s` start, `e` success, `f` failure, `q` quit):**
   ```bash
   bash tools/learning/xr-python.sh -m tools.learning.record \

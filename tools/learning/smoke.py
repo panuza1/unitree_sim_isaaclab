@@ -1,4 +1,5 @@
 """Test recorder lifecycle, sample timing, policy action guard, and glove mapping."""
+import json
 from pathlib import Path
 import tempfile
 import unittest
@@ -56,17 +57,15 @@ class PipelineSmoke(unittest.TestCase):
             self.assertFalse(gate.active)
         self.assertEqual(len(messages),1)
 
-    def test_xr_feedback_and_target_timeout(self):
-        from teleop.robot_control.robot_arm import G1_23_ArmController
-        arm = G1_23_ArmController.__new__(G1_23_ArmController)
-        arm.watchdog_timeout = .25
-        arm.last_feedback_at = 1.0
-        arm.last_target_at = None
-        self.assertTrue(arm._watchdog_ok(1.2))
-        self.assertFalse(arm._watchdog_ok(1.25))
-        arm.last_feedback_at = 1.4
-        arm.last_target_at = 1.1
-        self.assertFalse(arm._watchdog_ok(1.4))
+    def test_close_finalizes_unlabeled_episode(self):
+        with tempfile.TemporaryDirectory() as directory:
+            recorder = Recorder(directory, rerun_log=False)
+            self.assertTrue(recorder.create_episode())
+            recorder.close()
+            episode = json.loads(Path(recorder.json_path).read_text())
+            self.assertIsNone(episode["success"])
+            self.assertEqual(episode["data"], [])
+            self.assertFalse(recorder.worker_thread.is_alive())
 
     def test_glove_order_and_stale(self):
         from .data import HAND

@@ -20,6 +20,8 @@ HAND_IDS = tuple(range(6,12)) + tuple(range(6))
 
 
 class Recorder(EpisodeWriter):
+    success = None
+
     def add_sample(self, frame, state, action, ts, now):
         self.item_id += 1
         self.item_data_queue.put(dict(idx=self.item_id, colors={"color_0":frame},
@@ -34,8 +36,9 @@ class Recorder(EpisodeWriter):
         with open(self.json_path, "a", encoding="utf-8") as file:
             value = "null" if self.success is None else str(self.success).lower()
             file.write(f'\n], "success": {value}\n}}')
-        self.need_save = False
-        self.is_available = True
+        with self._save_lock:
+            self.need_save = False
+            self.is_available = True
 
 
 def grouped(arm, hand):
