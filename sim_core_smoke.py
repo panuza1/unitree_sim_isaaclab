@@ -3,6 +3,7 @@
 
 import argparse
 import os
+import sys
 import time
 
 import gymnasium as gym
@@ -12,6 +13,9 @@ from isaaclab.app import AppLauncher
 
 project_root = os.path.dirname(os.path.abspath(__file__))
 os.environ["PROJECT_ROOT"] = project_root
+teleimager_source = os.path.join(project_root, "teleimager", "src")
+if teleimager_source not in sys.path:
+    sys.path.insert(0, teleimager_source)
 
 parser = argparse.ArgumentParser(description="Minimal Unitree Isaac Sim smoke runner")
 parser.add_argument("--task", default="Isaac-PickPlace-Cylinder-G129-Dex3-Joint")

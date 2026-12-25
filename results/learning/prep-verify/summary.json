@@ -1,0 +1,28 @@
+{
+  "fixture": true,
+  "training_performed": false,
+  "checkpoint_dir": "results/learning/prep-verify/act_checkpoint",
+  "reload_max_abs_diff": 0.0,
+  "closed_loop_steps": 8,
+  "mapped_joint_count": 34,
+  "stops_during_normal_loop": 0,
+  "latency_ms": [
+    3.8663270097458735,
+    3.479093997157179,
+    4.066071007400751,
+    3.599429997848347,
+    3.6944540042895824,
+    3.780438011744991,
+    4.168503000983037,
+    3.5145180008839816
+  ],
+  "fault_checks": {
+    "stale_obs": true,
+    "short_vector": true,
+    "nan_channel": true,
+    "arm_over_limit": true,
+    "dfx_below_zero": true,
+    "dfx_above_one": true
+  },
+  "watchdog_timeout_tripped": true
+}

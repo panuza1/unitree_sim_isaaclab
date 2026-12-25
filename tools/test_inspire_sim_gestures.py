@@ -25,6 +25,7 @@ def main():
     parser.add_argument("--task", default="Isaac-PickPlace-Cylinder-G129-Inspire-Joint")
     parser.add_argument("--settle-steps", type=int, default=50)
     parser.add_argument("--num_envs", type=int, default=1)
+    parser.add_argument("--gesture", choices=["all", "open", "close"], default="all")
     from isaaclab.app import AppLauncher
 
     # Isaac Lab 0.54+ owns --device.  Adding it here raises before Kit starts.
@@ -58,7 +59,11 @@ def main():
             (env.num_envs, env.action_manager.total_action_dim),
             device=env.device,
         )
-        for name, level in (*GESTURES.items(), ("OPEN", 1.0)):
+        selected = list(GESTURES.items()) if args.gesture == "all" else (
+            [("OPEN", GESTURES["OPEN"])] if args.gesture == "open" else [("CLOSE", GESTURES["POWER_GRASP"])]
+        )
+        previous = robot.data.joint_pos[:, list(joint_indices)].clone()
+        for name, level in selected:
             action[:, list(indices)] = level
             for _ in range(args.settle_steps):
                 _, _, terminated, truncated, _ = env.step(action)
@@ -67,7 +72,15 @@ def main():
             pos = robot.data.joint_pos[:, list(indices)]
             if not bool(torch.isfinite(pos).all()):
                 raise AssertionError(f"{name}: non-finite joint state")
-            print(f"{name}: PASS")
+            motion = (pos - previous).abs().amax(dim=1)
+            if not bool((motion > 0.02).all()):
+                raise AssertionError(f"{name}: no measurable joint motion; max delta={motion.detach().cpu().tolist()} rad")
+            print(f"{name}: PASS max_joint_delta={motion.max().item():.4f} rad")
+            previous = pos.clone()
+        if args.gesture == "all":
+            action[:, list(indices)] = GESTURES["OPEN"]
+            for _ in range(args.settle_steps):
+                env.step(action)
         print("RESULT: PASS")
         return 0
     except Exception as exc:

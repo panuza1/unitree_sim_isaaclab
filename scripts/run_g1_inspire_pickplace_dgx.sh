@@ -34,5 +34,5 @@ exec "$PYTHON_BIN" sim_main.py \
   --livestream_type 2 \
   --camera_include front_camera,left_wrist_camera,right_wrist_camera \
   --camera_exclude world_camera \
-  --enable_cameras
+  --enable_cameras \
   "$@"

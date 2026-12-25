@@ -7,6 +7,260 @@
   <a href="https://discord.gg/ZwcVwxv5rq" target="_blank"><img src="https://img.shields.io/badge/-Discord-5865F2?style=flat&logo=Discord&logoColor=white" alt="Unitree LOGO"></a>
 </div>
 
+## G1_23 teleoperation and learning (Master Plan v3.0)
+
+Active roadmap: [MASTER_PLAN.md](MASTER_PLAN.md) (synced from `panuza1/obsidian@8131b24`). Jetson AGX Orin is **teleoperation-only** (`~950M` free on `/`); **GB10** (`2.8 TiB` free) handles storage, dataset conversion, training, simulation, and policy inference. No locomotion; standalone VLM remains optional. Hardware motion and model training both require explicit operator approval.
+
+```mermaid
+flowchart TB
+    subgraph INPUT["Human demonstration"]
+        Q["Meta Quest 3 controllers"]
+        W["Windows notebook / VRTRIX gloves"]
+    end
+    subgraph J["Jetson AGX Orin — teleop only"]
+        IK["G1_23 Arm IK (Pinocchio/CasADi)"]
+        HR["VRTRIX / Inspire DFX input"]
+        T["Teleop command + safety guards"]
+        IK --> T
+        HR --> T
+    end
+    subgraph R["Real robot"]
+        G["Unitree G1_23 + Inspire RH56 DFX"]
+        S["Head camera + rt/lowstate + rt/inspire/state"]
+        G --> S
+    end
+    Q --> IK
+    W --> HR
+    T -->|"DDS rt/arm_sdk & rt/inspire/cmd"| G
+    S -->|"Feedback"| T
+    T -->|"Published targets + timestamps"| REC
+    S -->|"ZMQ JPEG + measured state"| REC
+    REC["GB10 read-only recorder (tools.learning.record)"]
+    subgraph B["GB10 — storage, training and inference"]
+        D["Raw episodes (episode_*/data.json + JPEG)"]
+        V["LeRobot export + validation (22-ch)"]
+        L["Disjoint episode splits (train/val/test)"]
+        A["ACT baseline"]
+        N["GR00T N1.6 fine-tuning"]
+        C["Trained checkpoint"]
+        E["Offline eval + PhysX replay"]
+        P["Policy inference"]
+        SAFE["ActionGate (limits + 0.25 s watchdog)"]
+        D --> V --> L
+        L --> A --> C
+        L --> N --> C
+        C --> E --> P --> SAFE
+        OPT["Standalone VLM — optional"] -.-> P
+    end
+    REC --> D
+    S -->|"Live observations (deployment)"| P
+    U["Task instruction"] --> P
+    SAFE -->|"Approved autonomous execution only"| G
+```
+
+### Software preparation status
+
+| Stage | Status | Evidence |
+|---|---|---|
+| Teleop baseline (`feat/unified-teleop@9f1fcef`) | PASS (Jetson + GB10) | `results/learning/unified-teleop-jetson-tests.log` (32/32 tests, `0.447 s`, `G1_23_ArmIK` `pinocchio=3.1.0` via `PYTHONNOUSERSITE=1`), `results/learning/unified-teleop-gb10-tests.log` (32/32 tests, `1.529 s`), `tools.learning.smoke` (4/4) |
+| Loopback DDS + ZMQ camera recording | PASS | `results/learning/loopback.log` (5 episodes, 225 frames, 30 Hz, 16.42 s, max receipt skew 33.88 ms) |
+| LeRobot v3 export & replay validation | PASS | `results/learning/loopback-validate.log` (3/1/1 train/val/test splits, all 225 frames decoded & verified) |
+| ACT loader, forward, save/reload & CLI eval | PASS (fixture) | `results/learning/loopback-act.log`, `results/learning/prep-verify/summary.json` (`reload_max_abs_diff=0.0`), `results/learning/prep-verify-act-reload.log` (warm `3.64–4.18 ms`) |
+| GR00T N1.6 loader, frozen smoke & batch forward | PASS (fixture) | `results/learning/loopback-gr00t-inference.log`, `results/learning/loopback-gr00t-batch.log` (loss `1.305`, warm `~100 ms`) |
+| Autonomous inference entry point (`tools.learning.infer`) | PASS (dry-run only; live armed gated) | `results/learning/infer-act-dryrun.log` (4 steps, 0 stops, `4.18–4.73 ms`), `results/learning/infer-gr00t-dryrun.log` (4 steps, 0 stops, `103.92–107.10 ms`); `--operator-armed` fails closed pending controller integration |
+| Closed-loop ActionGate + 34-joint DFX mapping | PASS (fixture) | `results/learning/prep-verify/summary.json` (8 steps, 34 joints, 6/6 fault injections rejected, watchdog latch verified) |
+| Training CLI & fixture rejection | PASS | `TrainPipelineConfig` parsed via `@parser.wrap()`; `results/learning/fixture-train-rejection.log` |
+| G1_23 + DFX PhysX replay | PASS (fixture) | `results/learning/loopback-sim.log` (2,000 ticks, arm err `0.00737 rad`, finger err `0.01689 rad`, overshoot `0.000277 rad`) |
+
+### Commands (no hardcoded interface or IP)
+
+Set environment variables for your bench before running live commands:
+
+```bash
+export ROBOT_IFACE="<robot-dds-iface>"     # e.g. Jetson interface carrying G1 DDS
+export CAPTURE_IFACE="<capture-dds-iface>" # GB10 interface seeing robot DDS
+export CAMERA_IP="<teleimager-host-ip>"    # Host running TeleImager image server
+export GLOVE_PORT="<vrtrix-udp-port>"      # Jetson feat/unified-teleop VRTRIX UDP port
+```
+
+- **Teleoperation on Jetson (`feat/unified-teleop@9f1fcef`, `PYTHONNOUSERSITE=1` avoids `~/.local` `pinocchio 4.1.0` shadowing; requires operator approval):**
+  ```bash
+  # Pass --authorize-hardware-movement --confirm-hardware-mode G1_23 --enable-real-glove only after onsite approval
+  PYTHONNOUSERSITE=1 "$HOME/anaconda3/envs/tv/bin/python" \
+    "$HOME/Documents/jeng/xr_teleoperate/teleop/teleop_hand_and_arm.py" \
+    --arm G1_23 --input-mode controller --ee inspire_dfx --glove-port "$GLOVE_PORT" \
+    --locomotion-input none --quest-timeout 0.25 \
+    --network-interface "$ROBOT_IFACE" --img-server-ip "$CAMERA_IP"
+  ```
+- **Teleoperation alternative (GB10 `681de6f` + W4 SSH preview launcher):** see [doc/G1_LEARNING.md](doc/G1_LEARNING.md).
+- **Record on GB10 (read-only subscriber; keys `s` start, `e` success, `f` failure, `q` quit):**
+  ```bash
+  bash tools/learning/xr-python.sh -m tools.learning.record \
+    --interface "$CAPTURE_IFACE" --camera "$CAMERA_IP" --arm-topic rt/arm_sdk \
+    --output "$RAW" --fps 30 --task 'Pick up the bottle and place it in the box.'
+  ```
+- **Export, validate, convert for GR00T N1.6:**
+  ```bash
+  bash tools/learning/python.sh -m tools.learning.data export "$RAW" "$DATA"
+  bash tools/learning/python.sh -m tools.learning.data validate "$RAW" "$DATA"
+  LEARNING_LEROBOT_SRC=runtime/learning-sources/lerobot-v040/src \
+    bash tools/learning/python.sh -m tools.learning.convert_gr00t "$DATA" "$GR_DATA"
+  bash tools/learning/gr00t.sh -m tools.learning.gr00t "$GR_DATA" --split train --loader-smoke
+  ```
+- **Train (requires validated real demonstrations + separate explicit approval):**
+  ```bash
+  bash tools/learning/python.sh -m tools.learning.train act "$DATA" "$ACT_OUT" --steps "$STEPS" --approved
+  bash tools/learning/gr00t.sh -m tools.learning.train gr00t "$GR_DATA" "$GR_OUT" \
+    --base-model runtime/learning-gr00t-base --steps "$STEPS" --approved
+  ```
+- **Offline checkpoint evaluation / inference (GB10):**
+  ```bash
+  bash tools/learning/python.sh -m tools.learning.act "$DATA" --split test --checkpoint "$ACT_CHECKPOINT" --frames 32
+  bash tools/learning/gr00t.sh -m tools.learning.gr00t "$GR_DATA" --split test --checkpoint "$GR_CHECKPOINT" --frames 32
+  ```
+- **Guarded autonomous inference entry point (GB10; read-only dry-run verified only — `--operator-armed` fails closed until `kp`/`kd`/`mode`, velocity limiting, non-arm lock, and hold-on-stop are integrated via `G1_23_ArmController` / `Inspire_Controller_DFX`):**
+  ```bash
+  # Offline dataset dry-run (ACT / GR00T N1.6)
+  bash tools/learning/python.sh -m tools.learning.infer --policy act --checkpoint "$ACT_CHECKPOINT" --dataset "$DATA" --split test --max-steps 8
+  bash tools/learning/gr00t.sh -m tools.learning.infer --policy gr00t --checkpoint "$GR_CHECKPOINT" --dataset "$GR_DATA" --split test --task 'Pick up the bottle and place it in the box.' --max-steps 8
+  # Live read-only dry-run on GB10 (GR00T runtime has cyclonedds + unitree_sdk2py)
+  bash tools/learning/gr00t.sh -m tools.learning.infer --policy gr00t --checkpoint "$GR_CHECKPOINT" --interface "$CAPTURE_IFACE" --camera "$CAMERA_IP" --task 'Pick up the bottle and place it in the box.'
+  ```
+- **Fixture closed-loop safety & checkpoint reload check (no training, no hardware):**
+  ```bash
+  bash tools/learning/python.sh -m tools.learning.verify_closed_loop \
+    results/learning/loopback-lerobot results/learning/new-prep-verify --steps 8
+  bash tools/learning/sim.sh results/learning/loopback-actions.json results/learning/new-sim.jsonl
+  ```
+
+See [doc/G1_LEARNING.md](doc/G1_LEARNING.md) for pinned source revisions, overlay setup, and Windows W4 calibration details.
+
+## Post-OTA status — 2026-12-24
+
+## G1_23 + Inspire RH56 DFX manipulation status — 2026-12-24
+
+G1_23 is the primary simulated embodiment; G1_29 + Inspire remains the reference and fallback. The generated G1_23 + DFX composite under `assets/robots/g1-23-inspire-dfx/independent-drives/` passed the accepted articulation, hand-cycle, follower and contact checks. P2.05 passed five no-contact Cartesian targets per arm with the 20 mm threshold and gravity enabled using Pinocchio RNEA feedforward. P3.01 passed three seeded tabletop pregrasp trials.
+
+P3.02 is blocked before grasp closure. The measured G1_23 clearance check found 3.36 mm of cylinder overlap even when doubling the precontact ramp time. The cylinder-present retry, final approach, grasp, lift and Phases 3.03 through 5 remain gated. See the [recorded runs](results/v3/P3.02/measured-trajectory/status.json).
+
+The validated G1_23 asset, metrics, exact planner compatibility probe and current next step are tracked in [TASKS.md](TASKS.md), [progress.md](progress.md), and [HANDOFF.md](HANDOFF.md). Preserve the validated arm controller, gravity compensation, DFX drives and acceptance thresholds. No model training or real hardware control is authorized.
+
+## Current Phase 2.1 handoff
+
+### Consolidated workspace and current runtime
+
+Migration sources now live under `archive/`: the complete 12 GB phase1 tree,
+the separate Unitree simulation checkout (including its local USDS payload),
+and relocated originals. The source copy was checksum-compared with 32,518
+files and the saved model, action, evaluation, dataset and video hashes passed.
+`archive/phase1` contains the organized verified copy; `archive/originals/`
+contains the original directories. The duplicate originals are retained so no
+source material was discarded. The working main Git repository and its
+teleimager submodule are at this project root.
+
+The tested runtime remains Isaac Sim 5.1.0.0 / IsaacLab 0.54.4 from the existing
+`unt_sim` environment (Python 3.11.15, PyTorch 2.9.0+cu130,
+GB10 ARM64). It is the
+working fallback. Official Isaac Sim 6.1 ARM64 requirements list DGX OS 7 and
+driver 580.159.03; this machine reports Ubuntu 24.04.5 and driver 580.196.07.
+The driver is newer, but the OS differs from the listed DGX OS. Isaac Sim 5.1's
+ARM64 page also lists DGX OS 7.2.3. No system OS/driver changes were made. See
+`progress.md` for source links and compatibility details.
+
+The teleimager submodule source is available at `teleimager/src`. `sim_main.py`
+now puts it on `sys.path`, fixing the stale editable install that still pointed
+at the pre-migration directory. Python imports resolve from this project.
+
+Finite no-DDS headless entrypoint test, verified with exit code 0 for 120 steps:
+
+```bash
+cd /home/admin/Documents/jeng/humanoid-vla
+LD_PRELOAD=/lib/aarch64-linux-gnu/libgomp.so.1 \
+  /home/admin/miniconda3/envs/unt_sim/bin/python sim_main.py \
+  --offline_steps 120 --headless --enable_cameras --device cuda \
+  --task Isaac-PickPlace-Cylinder-G129-Inspire-Joint
+```
+
+The same command without `--headless` is the GUI launch form for a terminal
+with a working X display; GUI was unavailable in this session (`DISPLAY` and
+`WAYLAND_DISPLAY` unset), so that GUI launch was unverified. The post-OTA
+simulation video was generated by the native Pink IK baseline in `results/`.
+`--offline_steps`
+does not start the normal DDS/image-server loop and cannot command real hardware.
+The normal `sim_main.py` control path still starts DDS; do not run it on a
+network shared with hardware for this simulation-only phase.
+
+The GR00T checkout is under `archive/source-Isaac-GR00T`; its source Git state
+and submodules were preserved. Re-running the preserved N1.6 offline script
+with that source and migrated checkpoint passed all four sample anchors, with
+warm median 109.71 ms and model output shape 1x50x128 before processor decode.
+The phase3 check passed in-sample action comparison over 120 aligned frames.
+This is not held-out performance or closed-loop manipulation. Results and
+hashes are under `archive/phase1/phase2` and `archive/phase1/phase3`.
+The N1.6 Hugging Face base-model cache is also under `archive/models/`; the
+inspected XR repository snapshot with G1_29 IK is at `archive/source-xr_teleoperate`.
+
+Reproduce the offline GR00T inference against the migrated files:
+
+```bash
+cd /home/admin/Documents/jeng/humanoid-vla
+PYTHONPATH="$PWD/archive/source-Isaac-GR00T" \
+NO_ALBUMENTATIONS_UPDATE=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
+PYTHONUNBUFFERED=1 LD_PRELOAD=/lib/aarch64-linux-gnu/libgomp.so.1 \
+  archive/phase1/runtime/gr00t-cu130/bin/python \
+  archive/phase1/phase2/offline_inference.py
+```
+
+The consolidated project directory is `/home/admin/Documents/jeng/humanoid-vla`.
+The original Unitree IsaacLab repository, Git history, assets and nested
+teleimager submodule were moved here intact. Shared IsaacLab and robotics
+repositories remain beside it in `/home/admin/Documents/jeng`.
+
+Launch the existing G1 29 DoF + Inspire pick/place scene from a desktop session:
+
+```bash
+cd /home/admin/Documents/jeng/humanoid-vla
+conda activate /home/admin/miniconda3/envs/unt_sim
+./sim_main.py --device cuda --enable_cameras --task Isaac-PickPlace-Cylinder-G129-Inspire-Joint
+```
+
+Run the headless task/mapping and Inspire gesture smoke checks:
+
+```bash
+cd /home/admin/Documents/jeng/humanoid-vla
+PYTHON_BIN=/home/admin/miniconda3/envs/unt_sim/bin/python ./scripts/validate_g1_inspire_dgx.sh
+```
+
+Validation passed on 2026-12-24: GPU/driver, Python/Isaac Sim/IsaacLab imports,
+G1 + Inspire and table assets, Gym task registration, runtime Inspire joint
+mapping, and Inspire gesture smoke test. This does not establish Cartesian IK
+tracking, physical grasp, stable lift, release, or repeatability. The headless
+runtime emitted warnings for absent display, Torch CUDA capability 12.1, and
+shared-memory cleanup; the validator nevertheless exited successfully. A
+separate post-OTA Pink IK simulation/video repeat is documented above and in
+`progress.md`; it failed the stable grasp/lift gate.
+
+See [progress.md](progress.md) and [HANDOFF.md](HANDOFF.md) for evidence and
+remaining Phase 2.1 work. The execution plan is the pinned Master Plan v2.0
+(commit `9bfeef1b4a55e54384dbc3cc98a32247baef0309`).
+
+The hand test supports individual `--gesture open` and `--gesture close` runs.
+Open-only exited successfully with the measured-motion check. The close-only
+run is inconclusive. The current task still has no Cartesian IK action
+configured; independent left/right reach and repeatability are unverified. The
+post-OTA native Pink IK trial did not pass physical grasp/lift, so Phase 2.1 is
+not PASS.
+
+`sim_main.py` now resolves the moved `teleimager` submodule directly from
+`teleimager/src`, even though the environment’s editable-install metadata still
+points to the former project directory. Verify the entrypoint import/options with:
+
+```bash
+cd /home/admin/Documents/jeng/humanoid-vla
+LD_PRELOAD=/lib/aarch64-linux-gnu/libgomp.so.1 \
+  /home/admin/miniconda3/envs/unt_sim/bin/python sim_main.py --help
+```
+
 ## Important Notes First
 - Please use the [officially recommended](https://isaac-sim.github.io/IsaacLab/main/source/setup/installation/index.html) hardware resources for deployment
 - The simulator may take some time to load resources during its first startup, and the waiting time depends on hardware performance and network environment

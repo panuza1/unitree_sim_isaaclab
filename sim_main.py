@@ -4,14 +4,20 @@
 #!/usr/bin/env python3
 # main.py
 import os
+import sys
 
 project_root = os.path.dirname(os.path.abspath(__file__))
 os.environ["PROJECT_ROOT"] = project_root
+teleimager_source = os.path.join(project_root, "teleimager", "src")
+# The existing unt_sim editable install still points to the pre-consolidation
+# directory. Put the preserved submodule source first so imports are stable
+# after moving the project without reinstalling dependencies.
+if teleimager_source not in sys.path:
+    sys.path.insert(0, teleimager_source)
 
 import argparse
 import contextlib
 import time
-import sys
 import signal
 import torch
 import gymnasium as gym
@@ -20,8 +26,6 @@ from pathlib import Path
 # Isaac Lab AppLauncher
 from isaaclab.app import AppLauncher
 
-from teleimager.image_server import run_isaacsim_server
-from dds.dds_create import create_dds_objects,create_dds_objects_replay
 # add command line arguments
 parser = argparse.ArgumentParser(description="Unitree Simulation")
 parser.add_argument("--task", type=str, default="Isaac-PickPlace-Cylinder-G129-Inspire-Joint", help="task name")
@@ -89,6 +93,12 @@ parser.add_argument("--camera_exclude", type=str, default="world_camera", help="
 
 parser.add_argument("--env_reward_interval", type=int, default=5, help="environment reward compute interval (steps)")
 parser.add_argument("--seed", type=int, default=42, help="environment seed")
+parser.add_argument(
+    "--offline_steps",
+    type=int,
+    default=None,
+    help="run a finite no-DDS scene check for this many steps; omit for the normal DDS control loop",
+)
 # add AppLauncher parameters
 AppLauncher.add_app_launcher_args(parser)
 args_cli = parser.parse_args()
@@ -371,6 +381,24 @@ def main():
         )
     env.sim.reset()
     env.reset()
+
+    # A local finite run is useful for validating this entry point without
+    # creating DDS publishers/subscribers or starting the teleimager server.
+    if args_cli.offline_steps is not None:
+        if args_cli.offline_steps < 1:
+            raise ValueError("--offline_steps must be a positive integer")
+        action = torch.zeros(
+            (env.num_envs, env.action_manager.total_action_dim),
+            device=env.device,
+        )
+        with torch.inference_mode():
+            for step in range(args_cli.offline_steps):
+                env.step(action)
+                if (step + 1) % 25 == 0 or step + 1 == args_cli.offline_steps:
+                    print(f"[offline] completed {step + 1}/{args_cli.offline_steps} steps", flush=True)
+        env.close()
+        simulation_app.close()
+        return
     
     # create simplified control configuration
     try:    
@@ -387,6 +415,8 @@ def main():
     if not args_cli.replay_data:
         print("========= create image server =========")
         try:
+            from teleimager.image_server import run_isaacsim_server
+
             image_server = run_isaacsim_server()
         except Exception as e:
             print(f"Failed to create image server: {e}")
@@ -394,6 +424,8 @@ def main():
         print("========= create image server success =========")
         print("========= create dds =========")
         try:
+            from dds.dds_create import create_dds_objects
+
             reset_pose_dds,sim_state_dds,dds_manager = create_dds_objects(args_cli,env)
         except Exception as e:
             print(f"Failed to create dds: {e}")
@@ -402,6 +434,8 @@ def main():
     else:
         print("========= create dds =========")
         try:
+            from dds.dds_create import create_dds_objects_replay
+
             create_dds_objects_replay(args_cli,env)
         except Exception as e:
             print(f"Failed to create dds: {e}")
