@@ -67,7 +67,7 @@ flowchart TB
 | LeRobot v3 export & replay validation | PASS | `results/learning/loopback-validate.log` (3/1/1 train/val/test splits, all 225 frames decoded & verified) |
 | ACT loader, forward, save/reload & CLI eval | PASS (fixture) | `results/learning/loopback-act.log`, `results/learning/prep-verify/summary.json` (`reload_max_abs_diff=0.0`), `results/learning/prep-verify-act-reload.log` (warm `3.64–4.18 ms`) |
 | GR00T N1.6 loader, frozen smoke & batch forward | PASS (fixture) | `results/learning/loopback-gr00t-inference.log`, `results/learning/loopback-gr00t-batch.log` (loss `1.305`, warm `~100 ms`) |
-| Autonomous inference entry point (`tools.learning.infer`) | PASS (dry-run only; live armed gated) | `results/learning/infer-act-dryrun.log` (4 steps, 0 stops, `4.18–4.73 ms`), `results/learning/infer-gr00t-dryrun.log` (4 steps, 0 stops, `103.92–107.10 ms`); `--operator-armed` fails closed pending controller integration |
+| Autonomous inference (`tools.learning.infer` + `RobotControllerBridge`) | PASS (mock + loopback DDS + dry-run; live HW disabled) | `tools/learning/test_infer_integration.py` (4/4 mock controller tests, `0.093 s`), `PHASE5_LOOPBACK_DDS_PASS` (`arm_cmds=67`, `hand_cmds=1`, `hold_confirmed=True`), `results/learning/infer-act-dryrun.log` (`3.87–4.80 ms`), `results/learning/infer-gr00t-dryrun.log` (`103.92–107.10 ms`); `REAL_AUTONOMOUS_EXECUTION_ENABLED=False` |
 | Closed-loop ActionGate + 34-joint DFX mapping | PASS (fixture) | `results/learning/prep-verify/summary.json` (8 steps, 34 joints, 6/6 fault injections rejected, watchdog latch verified) |
 | Training CLI & fixture rejection | PASS | `TrainPipelineConfig` parsed via `@parser.wrap()`; `results/learning/fixture-train-rejection.log` |
 | G1_23 + DFX PhysX replay | PASS (fixture) | `results/learning/loopback-sim.log` (2,000 ticks, arm err `0.00737 rad`, finger err `0.01689 rad`, overshoot `0.000277 rad`) |
@@ -118,11 +118,13 @@ export GLOVE_PORT="<vrtrix-udp-port>"      # Jetson feat/unified-teleop VRTRIX U
   bash tools/learning/python.sh -m tools.learning.act "$DATA" --split test --checkpoint "$ACT_CHECKPOINT" --frames 32
   bash tools/learning/gr00t.sh -m tools.learning.gr00t "$GR_DATA" --split test --checkpoint "$GR_CHECKPOINT" --frames 32
   ```
-- **Guarded autonomous inference entry point (GB10; read-only dry-run verified only — `--operator-armed` fails closed until `kp`/`kd`/`mode`, velocity limiting, non-arm lock, and hold-on-stop are integrated via `G1_23_ArmController` / `Inspire_Controller_DFX`):**
+- **Guarded autonomous inference entry point (GB10; connected to frozen `G1_23_ArmController` + `Inspire_Controller_DFX` via `RobotControllerBridge`; real hardware execution remains disabled via `REAL_AUTONOMOUS_EXECUTION_ENABLED=False` until hardware validation and operator approval):**
   ```bash
   # Offline dataset dry-run (ACT / GR00T N1.6)
   bash tools/learning/python.sh -m tools.learning.infer --policy act --checkpoint "$ACT_CHECKPOINT" --dataset "$DATA" --split test --max-steps 8
   bash tools/learning/gr00t.sh -m tools.learning.infer --policy gr00t --checkpoint "$GR_CHECKPOINT" --dataset "$GR_DATA" --split test --task 'Pick up the bottle and place it in the box.' --max-steps 8
+  # Phase 5 mock controller integration tests (G1_23_ArmController + Inspire_Controller_DFX)
+  bash tools/learning/xr-python.sh -m unittest tools.learning.test_infer_integration -v
   # Live read-only dry-run on GB10 (GR00T runtime has cyclonedds + unitree_sdk2py)
   bash tools/learning/gr00t.sh -m tools.learning.infer --policy gr00t --checkpoint "$GR_CHECKPOINT" --interface "$CAPTURE_IFACE" --camera "$CAMERA_IP" --task 'Pick up the bottle and place it in the box.'
   ```

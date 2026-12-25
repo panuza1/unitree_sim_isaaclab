@@ -1,11 +1,19 @@
 """Guarded autonomous policy inference entry point for G1_23 + Inspire RH56 DFX.
 
 Runs on GB10 only. Defaults to read-only dry-run (no DDS command publication).
-Live DDS publishing requires explicit --operator-armed, --interface, and --camera.
+Armed controller execution reuses the frozen feat/unified-teleop@9f1fcef
+G1_23_ArmController and Inspire_Controller_DFX (motion limits, watchdogs,
+arm-stop-blocks-DFX coupling, and hold-current-position safe stop).
+
+Real hardware autonomous execution remains disabled until hardware validation
+and explicit operator approval.
 """
 import argparse
 import json
+from multiprocessing import Value
+import os
 from pathlib import Path
+import sys
 from threading import Lock
 import time
 
@@ -17,6 +25,143 @@ from .guard import ActionGate
 
 ARM_IDS = (15, 16, 17, 18, 19, 22, 23, 24, 25, 26)
 HAND_IDS = tuple(range(6, 12)) + tuple(range(6))
+
+# Keep real hardware autonomous execution disabled until hardware validation
+# and explicit operator approval. Simulation/mock validation uses --sim.
+REAL_AUTONOMOUS_EXECUTION_ENABLED = False
+
+
+def _import_controllers():
+    """Import G1_23_ArmController and Inspire_Controller_DFX from frozen xr_teleoperate."""
+    root = Path(__file__).resolve().parents[2]
+    xr_dir = Path(os.environ.get("XR_TELEOP_DIR", root.parent / "xr_teleoperate"))
+    for candidate in (root / "runtime/learning-xr-overlay", xr_dir):
+        if candidate.is_dir() and str(candidate) not in sys.path:
+            sys.path.insert(0, str(candidate))
+    from teleop.robot_control.robot_arm import (
+        G1_23_ARM_POSITION_LIMITS,
+        G1_23_ArmController,
+    )
+    from teleop.robot_control.robot_hand_inspire import Inspire_Controller_DFX
+
+    return G1_23_ArmController, G1_23_ARM_POSITION_LIMITS, Inspire_Controller_DFX
+
+
+class RobotControllerBridge:
+    """Connect validated 22-channel policy actions to G1_23_ArmController + Inspire_Controller_DFX."""
+
+    def __init__(
+        self,
+        *,
+        arm_topic="rt/arm_sdk",
+        simulation_mode=True,
+        watchdog_timeout=0.25,
+        arm_cls=None,
+        hand_cls=None,
+        arm_limits=None,
+        hand_fps=100.0,
+    ):
+        if arm_cls is None or hand_cls is None or arm_limits is None:
+            default_arm_cls, default_limits, default_hand_cls = _import_controllers()
+            arm_cls = arm_cls or default_arm_cls
+            hand_cls = hand_cls or default_hand_cls
+            arm_limits = default_limits if arm_limits is None else arm_limits
+
+        self.arm_limits = np.asarray(arm_limits, dtype=np.float64)
+        self.stopped = False
+        self.hold_confirmed = False
+        self.arm_ctrl = None
+        self.hand_ctrl = None
+        self._glove_authorized = Value("b", False, lock=True)
+
+        try:
+            self.arm_ctrl = arm_cls(
+                motion_mode=(arm_topic == "rt/arm_sdk"),
+                simulation_mode=simulation_mode,
+                lowcmd_topic=arm_topic,
+                watchdog_timeout=watchdog_timeout,
+            )
+            self.hand_ctrl = hand_cls(
+                left_hand_array=None,
+                right_hand_array=None,
+                fps=hand_fps,
+                simulation_mode=simulation_mode,
+                glove_input=True,
+                glove_authorized_in=self._glove_authorized,
+                arm_stop_event=self.arm_ctrl._stop_event,
+            )
+            # Wait briefly for Inspire_Controller_DFX worker to initialize hand_msg.
+            deadline = time.monotonic() + 1.0
+            while getattr(self.hand_ctrl, "hand_msg", None) is None and time.monotonic() < deadline:
+                if self.hand_ctrl._stop_event.is_set() or self.arm_ctrl._stop_event.is_set():
+                    break
+                time.sleep(0.005)
+            if getattr(self.hand_ctrl, "hand_msg", None) is None:
+                raise RuntimeError("Inspire_Controller_DFX did not initialize hand_msg before arming")
+        except BaseException:
+            self.safe_stop()
+            raise
+
+    def send(self, named_action):
+        """Send a validated 22-channel named action through both controllers."""
+        if self.stopped or self.arm_ctrl is None or self.hand_ctrl is None:
+            raise RuntimeError("Controller bridge is stopped")
+        if (
+            self.arm_ctrl._stop_event.is_set()
+            or getattr(self.arm_ctrl, "watchdog_fault", False)
+            or self.hand_ctrl._stop_event.is_set()
+        ):
+            self.safe_stop()
+            raise RuntimeError("Arm or hand controller watchdog stopped publication")
+
+        arm_q = np.asarray([float(named_action[name]) for name in NAMES[:10]], dtype=np.float64)
+        left_q = np.asarray([float(named_action[name]) for name in NAMES[10:16]], dtype=np.float64)
+        right_q = np.asarray([float(named_action[name]) for name in NAMES[16:22]], dtype=np.float64)
+
+        if (
+            not np.isfinite(arm_q).all()
+            or np.any(arm_q < self.arm_limits[:, 0])
+            or np.any(arm_q > self.arm_limits[:, 1])
+        ):
+            self.safe_stop()
+            raise ValueError("Arm target violates G1_23_ARM_POSITION_LIMITS")
+        if (
+            not np.isfinite(left_q).all()
+            or not np.isfinite(right_q).all()
+            or np.any((left_q < 0.0) | (left_q > 1.0))
+            or np.any((right_q < 0.0) | (right_q > 1.0))
+        ):
+            self.safe_stop()
+            raise ValueError("Hand target outside normalized [0, 1] DFX range")
+
+        self.arm_ctrl.ctrl_dual_arm(arm_q, np.zeros(10, dtype=np.float64))
+        self.hand_ctrl.ctrl_dual_hand(left_q, right_q)
+
+    def safe_stop(self):
+        """Hold measured arm pose briefly (never home implicitly), then stop both controllers."""
+        if self.stopped:
+            return
+        self.stopped = True
+        with self._glove_authorized.get_lock():
+            self._glove_authorized.value = False
+
+        if self.arm_ctrl is not None:
+            try:
+                if not self.arm_ctrl._stop_event.is_set() and self.arm_ctrl.hold_current_position():
+                    self.hold_confirmed = True
+                    time.sleep(max(0.02, 3.0 * getattr(self.arm_ctrl, "control_dt", 0.01)))
+            except Exception:
+                pass
+            try:
+                self.arm_ctrl.stop()
+            except Exception:
+                pass
+
+        if self.hand_ctrl is not None:
+            try:
+                self.hand_ctrl.stop()
+            except Exception:
+                pass
 
 
 def load_policy(kind, checkpoint, task):
@@ -79,7 +224,6 @@ def run_dataset_dry_run(kind, predict, dataset, split, max_steps, timeout_s):
         from .data import REPO
 
         ds = LeRobotDataset(f"{REPO}-{split}", root=dataset / split, video_backend="pyav")
-        # Warm up CUDA kernels before starting the real-time ActionGate watchdog.
         w_item = ds[0]
         w_rgb = np.clip(w_item[VISION].numpy().transpose(1, 2, 0) * 255.0, 0, 255).astype(np.uint8)
         predict(w_rgb, w_item["observation.state"].numpy())
@@ -125,25 +269,20 @@ def run_dataset_dry_run(kind, predict, dataset, split, max_steps, timeout_s):
 
 
 def run_live(predict, args):
-    """Subscribe to live (or loopback) DDS + ZMQ head camera and run guarded inference."""
+    """Subscribe to DDS + ZMQ head camera and run guarded inference via RobotControllerBridge."""
     import zmq
-    from unitree_sdk2py.core.channel import (
-        ChannelFactoryInitialize, ChannelPublisher, ChannelSubscriber,
-    )
-    from unitree_sdk2py.idl.default import (
-        unitree_go_msg_dds__MotorCmd_, unitree_hg_msg_dds__LowCmd_,
-    )
-    from unitree_sdk2py.idl.unitree_go.msg.dds_ import MotorCmds_, MotorStates_
-    from unitree_sdk2py.idl.unitree_hg.msg.dds_ import LowCmd_, LowState_
-    from unitree_sdk2py.utils.crc import CRC
+    from unitree_sdk2py.core.channel import ChannelFactoryInitialize, ChannelSubscriber
+    from unitree_sdk2py.idl.unitree_go.msg.dds_ import MotorStates_
+    from unitree_sdk2py.idl.unitree_hg.msg.dds_ import LowState_
 
     fixture = args.fixture_camera_port is not None
-    if fixture and (args.interface != "lo" or args.camera != "127.0.0.1" or args.operator_armed):
-        raise ValueError("Loopback fixture mode requires --interface lo --camera 127.0.0.1 and dry-run only")
+    if fixture and (args.interface != "lo" or args.camera != "127.0.0.1"):
+        raise ValueError("Loopback fixture mode requires --interface lo --camera 127.0.0.1")
     if fixture:
         zmq_port = args.fixture_camera_port
     else:
         from teleimager.image_client import ImageConfigClient
+
         cfg_client = ImageConfigClient(args.camera)
         try:
             head = cfg_client.get_cam_config()["head_camera"]
@@ -153,14 +292,13 @@ def run_live(predict, args):
             raise ValueError("Head camera must provide TeleImager ZMQ JPEG stream")
         zmq_port = head["zmq_port"]
 
-    ChannelFactoryInitialize(173 if fixture else 0, args.interface)
+    ChannelFactoryInitialize(173 if fixture else (1 if args.sim else 0), args.interface)
     latest, lock = {}, Lock()
 
     def on_arm(msg):
         if len(msg.motor_state) > max(ARM_IDS):
             with lock:
                 latest["arm"] = (time.monotonic(), [float(msg.motor_state[i].q) for i in ARM_IDS])
-                latest["mode_machine"] = getattr(msg, "mode_machine", 0)
 
     def on_hand(msg):
         if len(msg.states) > max(HAND_IDS):
@@ -172,12 +310,13 @@ def run_live(predict, args):
     arm_sub.Init(on_arm, 1)
     hand_sub.Init(on_hand, 1)
 
-    arm_pub = hand_pub = None
+    bridge = None
     if args.operator_armed:
-        arm_pub = ChannelPublisher(args.arm_topic, LowCmd_)
-        hand_pub = ChannelPublisher("rt/inspire/cmd", MotorCmds_)
-        arm_pub.Init()
-        hand_pub.Init()
+        bridge = RobotControllerBridge(
+            arm_topic=args.arm_topic,
+            simulation_mode=args.sim,
+            watchdog_timeout=args.timeout,
+        )
 
     ctx = zmq.Context()
     cam = ctx.socket(zmq.SUB)
@@ -185,30 +324,21 @@ def run_live(predict, args):
     cam.setsockopt(zmq.CONFLATE, 1)
     cam.connect(f"tcp://{args.camera}:{zmq_port}")
 
-    crc = CRC()
     sent, stops, latencies = [], [], []
 
     def send_action(named):
+        if bridge is not None:
+            bridge.send(named)
         sent.append(named)
-        if not args.operator_armed:
-            return
-        arm_msg = unitree_hg_msg_dds__LowCmd_()
-        arm_msg.mode_pr = 0
-        with lock:
-            arm_msg.mode_machine = latest.get("mode_machine", 0)
-        for joint_id, name in zip(ARM_IDS, NAMES[:10]):
-            arm_msg.motor_cmd[joint_id].q = float(named[name])
-        arm_msg.crc = crc.Crc(arm_msg)
-        hand_msg = MotorCmds_()
-        hand_msg.cmds = [unitree_go_msg_dds__MotorCmd_() for _ in range(12)]
-        for idx, name in zip(HAND_IDS, NAMES[10:]):
-            hand_msg.cmds[idx].q = float(named[name])
-        if arm_pub.Write(arm_msg) is False or hand_pub.Write(hand_msg) is False:
-            raise RuntimeError("DDS command write failed")
+
+    def on_stop():
+        stops.append(time.monotonic())
+        if bridge is not None:
+            bridge.safe_stop()
 
     # Warm up policy CUDA kernels before starting the real-time ActionGate watchdog.
     predict(np.zeros((96, 128, 3), dtype=np.uint8), np.array([0.0] * 10 + [0.7] * 12, dtype=np.float32))
-    gate = ActionGate(send_action, lambda: stops.append(time.monotonic()), timeout_s=args.timeout)
+    gate = ActionGate(send_action, on_stop, timeout_s=args.timeout)
     period = 1.0 / args.fps
     try:
         while args.max_steps is None or len(sent) < args.max_steps:
@@ -239,19 +369,18 @@ def run_live(predict, args):
             if rem > 0:
                 time.sleep(rem)
     finally:
+        if bridge is not None:
+            bridge.safe_stop()
         cam.close(linger=0)
         ctx.term()
         arm_sub.Close()
         hand_sub.Close()
-        if arm_pub is not None:
-            arm_pub.Close()
-        if hand_pub is not None:
-            hand_pub.Close()
 
     return {
-        "mode": "live_armed" if args.operator_armed else "live_dry_run",
+        "mode": ("sim_armed" if args.sim else "live_armed") if args.operator_armed else "live_dry_run",
         "steps": len(sent),
         "stops": len(stops),
+        "hold_confirmed": bridge.hold_confirmed if bridge is not None else False,
         "latency_ms": latencies,
     }
 
@@ -263,27 +392,27 @@ def main():
     p.add_argument("--task", default="")
     p.add_argument("--dataset", type=Path, help="Run offline guarded dry-run on a LeRobot dataset root")
     p.add_argument("--split", default="test", choices=("train", "validation", "test"))
-    p.add_argument("--interface", help="GB10 DDS network interface (live mode)")
-    p.add_argument("--camera", help="TeleImager host IP (live mode)")
+    p.add_argument("--interface", help="GB10 DDS network interface (live/sim mode)")
+    p.add_argument("--camera", help="TeleImager host IP (live/sim mode)")
     p.add_argument("--arm-topic", default="rt/arm_sdk", choices=("rt/arm_sdk", "rt/lowcmd"))
     p.add_argument("--fps", type=int, default=10)
     p.add_argument("--timeout", type=float, default=0.25)
     p.add_argument("--max-steps", type=int)
     p.add_argument("--fixture-camera-port", type=int, help="Loopback-only ZMQ camera port")
+    p.add_argument("--sim", action="store_true", help="Simulation mode (required for armed controller tests)")
     p.add_argument("--operator-armed", action="store_true",
-                   help="Explicitly arm live DDS publication (default is read-only dry-run)")
+                   help="Arm RobotControllerBridge (requires --sim while real hardware execution is disabled)")
     args = p.parse_args()
     if not 1 <= args.fps <= 30:
         p.error("--fps must be between 1 and 30")
     if args.dataset is None and (not args.interface or not args.camera):
-        p.error("Provide --dataset for offline dry-run, or --interface and --camera for live mode")
+        p.error("Provide --dataset for offline dry-run, or --interface and --camera for live/sim mode")
     if args.dataset is not None and args.operator_armed:
         p.error("--operator-armed cannot be used with --dataset")
-    if args.operator_armed:
+    if args.operator_armed and not args.sim and not REAL_AUTONOMOUS_EXECUTION_ENABLED:
         p.error(
-            "Live --operator-armed hardware publishing is gated until kp/kd/mode, "
-            "velocity limiting, non-arm joint lock, and hold-on-stop are integrated "
-            "with G1_23_ArmController and Inspire_Controller_DFX."
+            "Real hardware autonomous execution is disabled until hardware validation "
+            "and explicit operator approval. Use dry-run (omit --operator-armed) or --sim."
         )
     predict = load_policy(args.policy, args.checkpoint, args.task)
     if args.dataset is not None:
