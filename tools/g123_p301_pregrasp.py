@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """P3.01: seeded G1_23 + DFX tabletop reset and no-contact pregrasp check."""
 import argparse
+from contextlib import ExitStack
 import json
 import math
+import os
 import random
 import sys
 from pathlib import Path
@@ -35,7 +37,11 @@ parser.add_argument("--staged-pregrasp-local-y", type=float, default=0.0,
                     help="first approach from this extra distance along hand-local +Y")
 parser.add_argument("--staged-pregrasp-world-z", type=float, default=0.0,
                     help="first approach this far above the grasp pose in world Z")
+parser.add_argument("--vision", type=Path, help="JSON configuration for RGB-D pre-grasp trials")
 args = parser.parse_args()
+vision = json.loads(args.vision.read_text()) if args.vision else None
+if vision is not None and (args.grasp_lift or args.diagnostic_only or args.physics_gravity != -9.81):
+    parser.error("Vision trials require the standard gravity and stop at pre-grasp")
 
 args.table_usd = args.table_usd.resolve()
 args.trace.parent.mkdir(parents=True, exist_ok=True)
@@ -51,6 +57,7 @@ app = AppLauncher(headless=True, enable_cameras=True, device="cuda:0").app
 writer = None
 try:
     import cv2
+    import numpy as np
     import warp as wp
     import isaaclab.sim as sim_utils
     from isaaclab.actuators import ImplicitActuatorCfg
@@ -84,6 +91,14 @@ try:
             visual_material=sim_utils.PreviewSurfaceCfg(diffuse_color=(0.85, 0.12, 0.08)),
         ),
     )
+    if vision is not None:
+        from tools.g123_rgbd import BOTTLE_HEIGHT_M, PREGRASP_ABOVE_CAP_M, BottleDetector, localize
+
+        scale = BOTTLE_HEIGHT_M / 0.204
+        object_cfg.spawn = UsdFileCfg(
+            usd_path=str((Path(os.environ.get("G123_SHARED_ROOT", ".")) / vision["bottle_usd"]).resolve()),
+            scale=(scale, scale, scale),
+        )
     obj = RigidObject(object_cfg)
     robot_cfg = ArticulationCfg(
         prim_path="/World/Robot",
@@ -102,6 +117,26 @@ try:
     )
     robot = Articulation(robot_cfg)
     stage = robot.stage
+    if vision is not None:
+        from pxr import UsdShade
+
+        # Override the glass appearance for stable RGB-D returns in this fixture.
+        for mesh, color in (("liquid", (0.035, 0.18, 0.085)), ("cap", (0.07, 0.26, 0.13))):
+            material_path = f"/World/VisionMaterials/{mesh}"
+            material_cfg = sim_utils.PreviewSurfaceCfg(diffuse_color=color, roughness=0.48)
+            material_cfg.func(material_path, material_cfg)
+            binding = UsdShade.MaterialBindingAPI.Apply(stage.GetPrimAtPath(f"/World/Object/visual/{mesh}"))
+            binding.Bind(UsdShade.Material.Get(stage, material_path))
+        # Hide the imported wrist coordinate markers in this render session.
+        for wrist in Usd.PrimRange(stage.GetPrimAtPath("/World/Robot")):
+            if wrist.GetName() not in ("left_wrist_roll_rubber_hand", "right_wrist_roll_rubber_hand"):
+                continue
+            for child in wrist.GetChildren():
+                binding = child.GetRelationship("material:binding")
+                if (child.GetTypeName() in ("Cylinder", "Sphere") and binding
+                    and any(path.name in ("red", "green", "blue") for path in binding.GetTargets())
+                    and not child.HasAPI(UsdPhysics.CollisionAPI)):
+                    UsdGeom.Imageable(child).MakeInvisible()
     contact_sensor = None
     wrist_object_sensor = None
     hand_paths = []
@@ -125,6 +160,12 @@ try:
         prim_path="/World/P301Camera", width=800, height=600, data_types=["rgb"],
         spawn=sim_utils.PinholeCameraCfg(focal_length=24.0),
     ))
+    if vision is not None:
+        rgbd = Camera(CameraCfg(
+            prim_path="/World/ReachRGBD", width=960, height=720,
+            data_types=["rgb", "distance_to_image_plane"],
+            spawn=sim_utils.PinholeCameraCfg(focal_length=24.0, clipping_range=(0.05, 4.0)),
+        ))
     writer = cv2.VideoWriter(str(args.video), cv2.CAP_OPENCV_MJPEG,
                              cv2.VideoWriter_fourcc(*"MJPG"), 20, (800, 600))
     if not writer.isOpened():
@@ -150,10 +191,22 @@ try:
     print(f"P301_TABLE_BOUNDS z_top={table_top_z:.6f}", flush=True)
     dt = sim.get_physics_dt()
     seeds = [int(s) for s in args.seeds.split(",")]
-    if len(seeds) != 3 or len(set(seeds)) != 3:
+    if vision is None and (len(seeds) != 3 or len(set(seeds)) != 3):
         raise ValueError("P3.01 requires exactly three distinct deterministic seeds")
 
-    with G123IkBridge(record) as bridge:
+    with ExitStack() as stack:
+        bridge = stack.enter_context(G123IkBridge(record))
+        trials = list(seeds)
+        if vision is not None:
+            detector = stack.enter_context(BottleDetector(vision["detector_python"], vision["weights"]))
+            trials = vision["positions_xy_m"]
+            if not trials:
+                raise ValueError("No vision trials configured")
+            rgbd.set_world_poses_from_view(nominal.new_tensor([vision["camera_eye_world_m"]]),
+                                           nominal.new_tensor([vision["camera_look_at_world_m"]]))
+            record(type="vision_config", config=vision)
+        vision_passes = 0
+        video_frames = 0
         joint_index = {name: names.index(name) for name in bridge.names}
         arm_indices = [joint_index[name] for name in bridge.names]
         feedforward_mode = "pinocchio"
@@ -204,6 +257,20 @@ try:
                        for value, index in zip(values, indices)]
             return float(norms.max()), details
 
+        def vision_video_frame(index, phase, inset=None):
+            camera.update(0.05, force_recompute=True)
+            frame = cv2.cvtColor(camera.data.output["rgb"].torch[0, ..., :3].cpu().numpy(), cv2.COLOR_RGB2BGR)
+            if inset is not None:
+                frame[38:218, 552:792] = cv2.resize(inset, (240, 180))
+            cv2.putText(frame, f"GB10 | Trial {index + 1} | {phase}", (10, 27),
+                        cv2.FONT_HERSHEY_SIMPLEX, 0.65, (255, 255, 255), 2)
+            writer.write(frame)
+            return 1
+
+        if vision is not None:
+            camera.set_world_poses_from_view(nominal.new_tensor([[0.83, -0.59, 1.52]]),
+                                             nominal.new_tensor([[0.04, 0.18, 1.09]]))
+
         def camera_frame(focus):
             # Keep the object and grasp region in frame from above tabletop level.
             focus = focus.reshape(1, 3)
@@ -221,7 +288,9 @@ try:
                         robot.data.body_link_quat_w.torch[0, base_index])
             return base @ sim_palms(robot, mounts)[side]
 
-        for trial, seed in enumerate(seeds):
+        for trial, fixture in enumerate(trials):
+            seed = fixture if vision is None else trial
+            first_video_frame = video_frames
             rng = random.Random(seed)
             offset = (rng.uniform(-0.005, 0.005), rng.uniform(-0.005, 0.005))
             # The source scene pose was outside this G1_23 arm's measured
@@ -230,7 +299,11 @@ try:
             # Small seeded offsets remain inside that reachable tabletop region.
             object_xyz = (args.object_x + offset[0], args.object_y + offset[1],
                           args.table_collision_top_z + 0.175 + 0.003)
-            object_pose = torch.tensor([[*object_xyz, 1.0, 0.0, 0.0, 0.0]], device=nominal.device)
+            if vision is None:
+                object_pose = nominal.new_tensor([[*object_xyz, 1.0, 0.0, 0.0, 0.0]])
+            else:
+                x, y = fixture
+                object_pose = nominal.new_tensor([[x, y, args.table_collision_top_z + 0.003, 0, 0, 0, 1]])
             obj.write_root_pose_to_sim(object_pose)
             obj.write_root_velocity_to_sim(torch.zeros((1, 6), device=nominal.device))
             robot.write_joint_state_to_sim_index(position=nominal, velocity=torch.zeros_like(nominal))
@@ -243,7 +316,15 @@ try:
                 sim.step(render=step % 10 == 0)
                 robot.update(dt)
                 obj.update(dt)
-                if step % 10 == 0:
+                if vision is not None:
+                    reset_contact, links = robot_contact_sample()
+                    if reset_contact > 1e-5:
+                        record(type="vision_safety_abort", trial=trial, phase="reset",
+                               peak_contact_force_N=reset_contact, links=links)
+                        raise RuntimeError("Contact during vision trial reset")
+                    if step % 10 == 0:
+                        video_frames += vision_video_frame(trial, "settle")
+                elif step % 10 == 0:
                     focus = torch.tensor([[-0.20, 0.40, 0.88]], device=nominal.device)
                     camera_frame(focus[0])
 
@@ -255,7 +336,7 @@ try:
             robot_force = float(force.norm(dim=-1).max())
             object_state = obj.data.root_state_w.torch[0]
             robot_state = robot.data.joint_pos.torch[0]
-            object_bottom_z = float(object_state[2] - 0.175)
+            object_bottom_z = float(object_state[2] - (0.175 if vision is None else 0.0))
             force_norm = force.norm(dim=-1)
             top_count = min(5, force_norm.numel())
             top_values, top_indices = torch.topk(force_norm, top_count)
@@ -274,7 +355,7 @@ try:
                 raise RuntimeError(f"Seed {seed}: non-finite reset state")
             if robot_force > 1e-5:
                 raise RuntimeError(f"Seed {seed}: robot has unintended contact during reset: {robot_force} N; links={contact_links}")
-            if abs(object_bottom_z - args.table_collision_top_z) > 0.03:
+            if vision is None and abs(object_bottom_z - args.table_collision_top_z) > 0.03:
                 raise RuntimeError(f"Seed {seed}: object is not settled on tabletop; bottom={object_bottom_z:g} measured collision top={args.table_collision_top_z:g}")
             object_start_pos = object_state[:3].clone()
 
@@ -284,10 +365,66 @@ try:
             ready_fk = bridge.call("fk", joints_rad=named(nominal[0]))["palms"]
             ready_base = {side: nominal.new_tensor(matrix) for side, matrix in ready_fk.items()}
             target_world = base_world @ ready_base["left"]
-            target_world[:3, 3] = object_state[:3] + nominal.new_tensor([0.0, 0.0, 0.255])
+            if vision is None:
+                target_world[:3, 3] = object_state[:3] + nominal.new_tensor([0.0, 0.0, 0.255])
+            else:
+                # Both rendered streams come from one paused simulation tick.
+                rgbd.update(dt, force_recompute=True)
+                bgr = cv2.cvtColor(rgbd.data.output["rgb"].torch[0, ..., :3].cpu().numpy(), cv2.COLOR_RGB2BGR)
+                image = args.trace.parent / f"trial-{trial + 1:02d}-rgb.png"
+                if not cv2.imwrite(str(image), bgr):
+                    raise OSError(f"Could not save {image}")
+                depth_snapshot = rgbd.data
+                np.savez_compressed(
+                    image.with_name(image.stem.replace("-rgb", "-depth") + ".npz"),
+                    depth_m=depth_snapshot.output["distance_to_image_plane"].torch[0].cpu().numpy(),
+                    intrinsics=depth_snapshot.intrinsic_matrices.torch[0].cpu().numpy(),
+                    camera_world_position_m=depth_snapshot.pos_w.torch[0].cpu().numpy(),
+                    camera_optical_to_world_xyzw=depth_snapshot.quat_w_ros.torch[0].cpu().numpy(),
+                )
+                prediction = detector.detect(image)
+                detections = prediction["detections"]
+                evidence = {"trial": trial, "fixture_xy_m": fixture, **prediction}
+                try:
+                    if len(detections) != 1:
+                        raise ValueError(f"Expected one bottle detection, found {len(detections)}")
+                    box = detections[0]["box_xyxy"]
+                    x1, y1, x2, y2 = map(round, box)
+                    cv2.rectangle(bgr, (x1, y1), (x2, y2), (0, 255, 0), 3)
+                    estimate, calibration = localize(rgbd, box)
+                    bottle_world = object_pose_world()
+                    bottle_axis = bottle_world[:3, 2]
+                    truth_center = object_start_pos + bottle_axis * (BOTTLE_HEIGHT_M / 2)
+                    target_offset = nominal.new_tensor([0, 0, BOTTLE_HEIGHT_M / 2 + PREGRASP_ABOVE_CAP_M])
+                    # Evaluation references have no input to the IK request.
+                    vision_error = float((estimate - truth_center).norm())
+                    evidence.update(estimated_center_world_m=estimate.tolist(),
+                                    ground_truth_center_world_m=truth_center.tolist(),
+                                    localization_error_m=vision_error,
+                                    localization_xyz_error_m=(estimate - truth_center).tolist(),
+                                    camera_optical_to_base=(base_inverse @ pose(
+                                        rgbd.data.pos_w.torch[0], rgbd.data.quat_w_ros.torch[0])).tolist(),
+                                    **calibration)
+                    target_world[:3, 3] = estimate + target_offset
+                except ValueError as exc:
+                    video_frames += vision_video_frame(trial, "perception rejected", bgr)
+                    record(type="vision_trial", status="perception_rejected", reason=str(exc),
+                           video_frames=[first_video_frame, video_frames], **evidence)
+                    print(f"VISION_TRIAL {trial + 1}: {exc}", flush=True)
+                    continue
+                video_frames += vision_video_frame(trial, "bottle localized", bgr)
+                bridge.call("reset_filter", joints_rad=named(robot.data.joint_pos.torch[0]))
             target_base = base_inverse @ target_world
             palms = {"left": target_base.tolist(), "right": ready_base["right"].tolist()}
-            reply = bridge.call("solve", joints_rad=named(robot.data.joint_pos.torch[0]), palms=palms)
+            try:
+                reply = bridge.call("solve", joints_rad=named(robot.data.joint_pos.torch[0]), palms=palms)
+            except RuntimeError as exc:
+                if vision is None:
+                    raise
+                video_frames += vision_video_frame(trial, "IK rejected", bgr)
+                record(type="vision_trial", status="ik_rejected", reason=str(exc),
+                       video_frames=[first_video_frame, video_frames], **evidence)
+                continue
             finish = nominal.clone()
             limits = robot.data.joint_pos_limits.torch[0]
             for name, value in reply["joints_rad"].items():
@@ -298,6 +435,12 @@ try:
             desired = {side: nominal.new_tensor(palms[side]) for side in ("left", "right")}
             ik_residual = {side: errors(nominal.new_tensor(reply["palms"][side]), desired[side])
                            for side in ("left", "right")}
+            if vision is not None and max(value[0] for value in ik_residual.values()) >= 0.02:
+                video_frames += vision_video_frame(trial, "IK residual rejected", bgr)
+                record(type="vision_trial", status="ik_rejected",
+                       solver_residual_m={side: value[0] for side, value in ik_residual.items()},
+                       video_frames=[first_video_frame, video_frames], **evidence)
+                continue
             peak_contact = 0.0
             peak_contact_links = []
             for step in range(70 + 200):
@@ -319,7 +462,16 @@ try:
                     top_values, top_indices = torch.topk(force_norm, min(5, force_norm.numel()))
                     peak_contact_links = [{"path": body_paths[int(index)], "force_N": float(value)}
                                           for value, index in zip(top_values, top_indices)]
-                if step % 10 == 0:
+                if vision is not None:
+                    if current_peak > 1e-5:
+                        video_frames += vision_video_frame(trial, "contact abort", bgr)
+                        record(type="vision_trial", status="contact_abort", peak_contact_force_N=peak_contact,
+                               top_contact_links=peak_contact_links,
+                               video_frames=[first_video_frame, video_frames], **evidence)
+                        raise RuntimeError("Contact during vision-guided reach")
+                    if step % 10 == 0:
+                        video_frames += vision_video_frame(trial, "reach" if step < 70 else "pre-grasp hold", bgr)
+                elif step % 10 == 0:
                     actual = sim_palms(robot, mounts)
                     focus = torch.stack([actual["left"][:3, 3], actual["right"][:3, 3]]).mean(0)
                     camera.set_world_poses_from_view(focus[None] + focus.new_tensor([[0.65, -0.55, 0.35]]), focus[None])
@@ -328,6 +480,27 @@ try:
             actual = sim_palms(robot, mounts)
             position_error = {side: errors(actual[side], desired[side])[0] for side in ("left", "right")}
             orientation_error = {side: errors(actual[side], desired[side])[1] for side in ("left", "right")}
+            if vision is not None:
+                achieved = (base_world @ actual["left"])[:3, 3]
+                truth_target = truth_center + bottle_axis * (BOTTLE_HEIGHT_M / 2)
+                truth_target[2] += PREGRASP_ABOVE_CAP_M
+                task_error = float((achieved - truth_target).norm())
+                object_drift = float((obj.data.root_state_w.torch[0, :3] - object_start_pos).norm())
+                passed = (vision_error < 0.02 and max(position_error.values()) < 0.02
+                          and task_error < 0.02 and object_drift < 0.002)
+                vision_passes += int(passed)
+                video_frames += vision_video_frame(trial, f"pre-grasp | error {task_error * 1000:.1f} mm", bgr)
+                record(type="vision_trial", status="pass" if passed else "evaluation_failed",
+                       desired_pregrasp_world_m=target_world[:3, 3].tolist(),
+                       ground_truth_pregrasp_world_m=truth_target.tolist(),
+                       achieved_palm_world_m=achieved.tolist(), task_reach_error_m=task_error,
+                       command_tracking_error_m=position_error, orientation_error_deg=orientation_error,
+                       solver_residual_m={side: value[0] for side, value in ik_residual.items()},
+                       peak_contact_force_N=peak_contact, object_drift_m=object_drift,
+                       video_frames=[first_video_frame, video_frames], **evidence)
+                print(f"VISION_TRIAL {trial + 1}: pass={passed} "
+                      f"localization_mm={vision_error * 1000:.2f} reach_mm={task_error * 1000:.2f}", flush=True)
+                continue
             if peak_contact > 1e-5:
                 record(type="p301_pregrasp_contact_failure", seed=seed, peak_contact_force_N=peak_contact,
                        top_contact_links=peak_contact_links, object_world_m=object_pose_world()[:3, 3].tolist())
@@ -850,7 +1023,11 @@ try:
                 print(f"P302_TRIAL seed={seed} passed={int(trial_pass)} lift_m={final_lift_m:.4f} drift_m={max_relative_drift:.4f} contact_samples={close_contact_samples}/{lift_contact_samples}", flush=True)
                 if not trial_pass:
                     raise RuntimeError(f"Seed {seed}: P3.02 grasp/lift/hold gate failed")
-    print("P301_PASS seeds=3 pregrasp_position_m<0.02 no_robot_contact=1", flush=True)
+    if vision is not None:
+        record(type="vision_summary", passed=vision_passes, trials=len(trials), success_rate=vision_passes / len(trials))
+        print(f"VISION_RESULT pass={vision_passes}/{len(trials)}", flush=True)
+    else:
+        print("P301_PASS seeds=3 pregrasp_position_m<0.02 no_robot_contact=1", flush=True)
     if args.grasp_lift:
         print("P302_PASS consecutive_trials=3 lift_m>=0.06 hold_s>=1 drift_m<=0.05", flush=True)
 except Exception as exc:
