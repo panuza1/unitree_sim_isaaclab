@@ -1,0 +1,409 @@
+{
+  "source": {
+    "link_count": 18,
+    "mass_kg": 0.1917971,
+    "mesh_files": {
+      "L_hand_base_link": [
+        "L_hand_base_link.STL"
+      ],
+      "L_thumb_proximal_base": [
+        "Link11_L.STL"
+      ],
+      "L_thumb_proximal": [
+        "Link12_L.STL"
+      ],
+      "L_thumb_intermediate": [
+        "Link13_L.STL"
+      ],
+      "L_thumb_distal": [
+        "Link14_L.STL"
+      ],
+      "L_index_proximal": [
+        "Link15_L.STL"
+      ],
+      "L_thumb_tip": [],
+      "L_index_intermediate": [
+        "Link16_L.STL"
+      ],
+      "L_index_tip": [],
+      "L_middle_proximal": [
+        "Link17_L.STL"
+      ],
+      "L_middle_intermediate": [
+        "Link18_L.STL"
+      ],
+      "L_middle_tip": [],
+      "L_ring_proximal": [
+        "Link19_L.STL"
+      ],
+      "L_ring_intermediate": [
+        "Link20_L.STL"
+      ],
+      "L_ring_tip": [],
+      "L_pinky_proximal": [
+        "Link21_L.STL"
+      ],
+      "L_pinky_intermediate": [
+        "Link22_L.STL"
+      ],
+      "L_pinky_tip": []
+    },
+    "revolute_limits": {
+      "L_thumb_proximal_yaw_joint": {
+        "lower": "-0.1",
+        "upper": "1.3",
+        "effort": "1",
+        "velocity": "0.5"
+      },
+      "L_thumb_proximal_pitch_joint": {
+        "lower": "0.0",
+        "upper": "0.5",
+        "effort": "1",
+        "velocity": "0.5"
+      },
+      "L_thumb_intermediate_joint": {
+        "lower": "0",
+        "upper": "0.8",
+        "effort": "1",
+        "velocity": "0.5"
+      },
+      "L_thumb_distal_joint": {
+        "lower": "0",
+        "upper": "1.2",
+        "effort": "1",
+        "velocity": "0.5"
+      },
+      "L_index_proximal_joint": {
+        "lower": "0",
+        "upper": "1.7",
+        "effort": "1",
+        "velocity": "0.5"
+      },
+      "L_index_intermediate_joint": {
+        "lower": "0",
+        "upper": "1.7",
+        "effort": "1",
+        "velocity": "0.5"
+      },
+      "L_middle_proximal_joint": {
+        "lower": "0",
+        "upper": "1.7",
+        "effort": "1",
+        "velocity": "0.5"
+      },
+      "L_middle_intermediate_joint": {
+        "lower": "0",
+        "upper": "1.7",
+        "effort": "1",
+        "velocity": "0.5"
+      },
+      "L_ring_proximal_joint": {
+        "lower": "0",
+        "upper": "1.7",
+        "effort": "1",
+        "velocity": "0.5"
+      },
+      "L_ring_intermediate_joint": {
+        "lower": "0",
+        "upper": "1.7",
+        "effort": "1",
+        "velocity": "0.5"
+      },
+      "L_pinky_proximal_joint": {
+        "lower": "0",
+        "upper": "1.7",
+        "effort": "1",
+        "velocity": "0.5"
+      },
+      "L_pinky_intermediate_joint": {
+        "lower": "0",
+        "upper": "1.7",
+        "effort": "1",
+        "velocity": "0.5"
+      }
+    },
+    "mimics": {
+      "L_thumb_intermediate_joint": {
+        "joint": "L_thumb_proximal_pitch_joint",
+        "multiplier": "1.6",
+        "offset": "0"
+      },
+      "L_thumb_distal_joint": {
+        "joint": "L_thumb_proximal_pitch_joint",
+        "multiplier": "2.4",
+        "offset": "0"
+      },
+      "L_index_intermediate_joint": {
+        "joint": "L_index_proximal_joint",
+        "multiplier": "1",
+        "offset": "0"
+      },
+      "L_middle_intermediate_joint": {
+        "joint": "L_middle_proximal_joint",
+        "multiplier": "1",
+        "offset": "0"
+      },
+      "L_ring_intermediate_joint": {
+        "joint": "L_ring_proximal_joint",
+        "multiplier": "1",
+        "offset": "0"
+      },
+      "L_pinky_intermediate_joint": {
+        "joint": "L_pinky_proximal_joint",
+        "multiplier": "1",
+        "offset": "0"
+      }
+    }
+  },
+  "standalone": {
+    "link_count": 18,
+    "mass_kg": 0.1917971,
+    "mesh_files": {
+      "L_hand_base_link": [
+        "L_hand_base_link.STL"
+      ],
+      "L_thumb_proximal_base": [
+        "Link11_L.STL"
+      ],
+      "L_thumb_proximal": [
+        "Link12_L.STL"
+      ],
+      "L_thumb_intermediate": [
+        "Link13_L.STL"
+      ],
+      "L_thumb_distal": [
+        "Link14_L.STL"
+      ],
+      "L_index_proximal": [
+        "Link15_L.STL"
+      ],
+      "L_thumb_tip": [],
+      "L_index_intermediate": [
+        "Link16_L.STL"
+      ],
+      "L_index_tip": [],
+      "L_middle_proximal": [
+        "Link17_L.STL"
+      ],
+      "L_middle_intermediate": [
+        "Link18_L.STL"
+      ],
+      "L_middle_tip": [],
+      "L_ring_proximal": [
+        "Link19_L.STL"
+      ],
+      "L_ring_intermediate": [
+        "Link20_L.STL"
+      ],
+      "L_ring_tip": [],
+      "L_pinky_proximal": [
+        "Link21_L.STL"
+      ],
+      "L_pinky_intermediate": [
+        "Link22_L.STL"
+      ],
+      "L_pinky_tip": []
+    },
+    "revolute_limits": {
+      "L_thumb_proximal_yaw_joint": {
+        "lower": "-0.1",
+        "upper": "1.3",
+        "effort": "1",
+        "velocity": "0.5"
+      },
+      "L_thumb_proximal_pitch_joint": {
+        "lower": "0.0",
+        "upper": "0.5",
+        "effort": "1",
+        "velocity": "0.5"
+      },
+      "L_thumb_intermediate_joint": {
+        "lower": "0",
+        "upper": "0.8",
+        "effort": "1",
+        "velocity": "0.5"
+      },
+      "L_thumb_distal_joint": {
+        "lower": "0",
+        "upper": "1.2",
+        "effort": "1",
+        "velocity": "0.5"
+      },
+      "L_index_proximal_joint": {
+        "lower": "0",
+        "upper": "1.7",
+        "effort": "1",
+        "velocity": "0.5"
+      },
+      "L_index_intermediate_joint": {
+        "lower": "0",
+        "upper": "1.7",
+        "effort": "1",
+        "velocity": "0.5"
+      },
+      "L_middle_proximal_joint": {
+        "lower": "0",
+        "upper": "1.7",
+        "effort": "1",
+        "velocity": "0.5"
+      },
+      "L_middle_intermediate_joint": {
+        "lower": "0",
+        "upper": "1.7",
+        "effort": "1",
+        "velocity": "0.5"
+      },
+      "L_ring_proximal_joint": {
+        "lower": "0",
+        "upper": "1.7",
+        "effort": "1",
+        "velocity": "0.5"
+      },
+      "L_ring_intermediate_joint": {
+        "lower": "0",
+        "upper": "1.7",
+        "effort": "1",
+        "velocity": "0.5"
+      },
+      "L_pinky_proximal_joint": {
+        "lower": "0",
+        "upper": "1.7",
+        "effort": "1",
+        "velocity": "0.5"
+      },
+      "L_pinky_intermediate_joint": {
+        "lower": "0",
+        "upper": "1.7",
+        "effort": "1",
+        "velocity": "0.5"
+      }
+    },
+    "mimics": {}
+  },
+  "mounted_left": {
+    "link_count": 18,
+    "mass_kg": 0.1917971,
+    "mesh_files": {
+      "L_hand_base_link": [
+        "L_hand_base_link.STL"
+      ],
+      "L_thumb_proximal_base": [
+        "Link11_L.STL"
+      ],
+      "L_thumb_proximal": [
+        "Link12_L.STL"
+      ],
+      "L_thumb_intermediate": [
+        "Link13_L.STL"
+      ],
+      "L_thumb_distal": [
+        "Link14_L.STL"
+      ],
+      "L_index_proximal": [
+        "Link15_L.STL"
+      ],
+      "L_thumb_tip": [],
+      "L_index_intermediate": [
+        "Link16_L.STL"
+      ],
+      "L_index_tip": [],
+      "L_middle_proximal": [
+        "Link17_L.STL"
+      ],
+      "L_middle_intermediate": [
+        "Link18_L.STL"
+      ],
+      "L_middle_tip": [],
+      "L_ring_proximal": [
+        "Link19_L.STL"
+      ],
+      "L_ring_intermediate": [
+        "Link20_L.STL"
+      ],
+      "L_ring_tip": [],
+      "L_pinky_proximal": [
+        "Link21_L.STL"
+      ],
+      "L_pinky_intermediate": [
+        "Link22_L.STL"
+      ],
+      "L_pinky_tip": []
+    },
+    "revolute_limits": {
+      "L_thumb_proximal_yaw_joint": {
+        "lower": "-0.1",
+        "upper": "1.3",
+        "effort": "1",
+        "velocity": "0.5"
+      },
+      "L_thumb_proximal_pitch_joint": {
+        "lower": "0.0",
+        "upper": "0.5",
+        "effort": "1",
+        "velocity": "0.5"
+      },
+      "L_thumb_intermediate_joint": {
+        "lower": "0",
+        "upper": "0.8",
+        "effort": "1",
+        "velocity": "0.5"
+      },
+      "L_thumb_distal_joint": {
+        "lower": "0",
+        "upper": "1.2",
+        "effort": "1",
+        "velocity": "0.5"
+      },
+      "L_index_proximal_joint": {
+        "lower": "0",
+        "upper": "1.7",
+        "effort": "1",
+        "velocity": "0.5"
+      },
+      "L_index_intermediate_joint": {
+        "lower": "0",
+        "upper": "1.7",
+        "effort": "1",
+        "velocity": "0.5"
+      },
+      "L_middle_proximal_joint": {
+        "lower": "0",
+        "upper": "1.7",
+        "effort": "1",
+        "velocity": "0.5"
+      },
+      "L_middle_intermediate_joint": {
+        "lower": "0",
+        "upper": "1.7",
+        "effort": "1",
+        "velocity": "0.5"
+      },
+      "L_ring_proximal_joint": {
+        "lower": "0",
+        "upper": "1.7",
+        "effort": "1",
+        "velocity": "0.5"
+      },
+      "L_ring_intermediate_joint": {
+        "lower": "0",
+        "upper": "1.7",
+        "effort": "1",
+        "velocity": "0.5"
+      },
+      "L_pinky_proximal_joint": {
+        "lower": "0",
+        "upper": "1.7",
+        "effort": "1",
+        "velocity": "0.5"
+      },
+      "L_pinky_intermediate_joint": {
+        "lower": "0",
+        "upper": "1.7",
+        "effort": "1",
+        "velocity": "0.5"
+      }
+    },
+    "mimics": {}
+  },
+  "isolated_usd_convex_hulls": 13
+}

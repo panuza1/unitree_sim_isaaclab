@@ -1,5 +1,9 @@
 # Humanoid VLA progress
 
+## GB10 Step 3J · Inspire RH56 DFX model validation
+
+Inspire specifies six controlled axes, 12 moving joints, and 540 g for the no-wrist RH56DFX. The source, mounted, and standalone left-hand assets agree on 191.797 g. The generated assets retain the source mesh names and joint limits while replacing the authored mimic coupling with independent drive targets. A fixed-cylinder replay of the Step 3H closure at the original 1 N·m limits maintained 40/40 opposition and measured 0.476–0.487 N of settled upward bound against the 3.924 N requirement. Tracking errors and estimated drive saturation persisted with the palm and cylinder constrained. [Evidence and manufacturer comparison](results/v3/P3.02/step3j-dfx-validation/report.md)
+
 ## GB10 Step 3I · Bounded grasp-pose search
 
 Screened 252 palm-pose requests against existing joint limits and collision constraints. Seven seed-0 Isaac Sim replays used the original 1 N·m effort limits and the original lift and hold gates. The Step 3H tighter closure remains best with 0.902 N minimum settled upward bound against 3.924 N bottle weight. The only new trial with full settled opposition reached 0.303 N. The lower-wrench configuration hit the thumb pitch guard at −0.002328 rad before settling. No trial qualified for lift. [Search, metrics, and seven verified videos](results/v3/P3.02/step3i-search/report.md)

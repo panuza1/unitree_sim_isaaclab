@@ -1,0 +1,287 @@
+{
+  "setup": {
+    "fixture": "fixed cylinder, fixed palm, Step 3H measured preclose pose",
+    "dt_s": 0.005,
+    "reported_fixed_base": false,
+    "paths": [
+      "/World/Hand/Geometry/L_hand_base_link",
+      "/World/Hand/Geometry/L_hand_base_link/L_thumb_proximal_base",
+      "/World/Hand/Geometry/L_hand_base_link/L_thumb_proximal_base/L_thumb_proximal",
+      "/World/Hand/Geometry/L_hand_base_link/L_thumb_proximal_base/L_thumb_proximal/L_thumb_intermediate",
+      "/World/Hand/Geometry/L_hand_base_link/L_thumb_proximal_base/L_thumb_proximal/L_thumb_intermediate/L_thumb_distal",
+      "/World/Hand/Geometry/L_hand_base_link/L_index_proximal",
+      "/World/Hand/Geometry/L_hand_base_link/L_index_proximal/L_index_intermediate",
+      "/World/Hand/Geometry/L_hand_base_link/L_middle_proximal",
+      "/World/Hand/Geometry/L_hand_base_link/L_middle_proximal/L_middle_intermediate",
+      "/World/Hand/Geometry/L_hand_base_link/L_ring_proximal",
+      "/World/Hand/Geometry/L_hand_base_link/L_ring_proximal/L_ring_intermediate",
+      "/World/Hand/Geometry/L_hand_base_link/L_pinky_proximal",
+      "/World/Hand/Geometry/L_hand_base_link/L_pinky_proximal/L_pinky_intermediate"
+    ],
+    "joint_names": [
+      "L_thumb_proximal_yaw_joint",
+      "L_index_proximal_joint",
+      "L_middle_proximal_joint",
+      "L_ring_proximal_joint",
+      "L_pinky_proximal_joint",
+      "L_thumb_proximal_pitch_joint",
+      "L_index_intermediate_joint",
+      "L_middle_intermediate_joint",
+      "L_ring_intermediate_joint",
+      "L_pinky_intermediate_joint",
+      "L_thumb_intermediate_joint",
+      "L_thumb_distal_joint"
+    ],
+    "gravity": [
+      0.0,
+      0.0,
+      -9.81
+    ],
+    "effort_Nm": [
+      [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    ],
+    "stiffness": [
+      [
+        80.0,
+        80.0,
+        80.0,
+        80.0,
+        80.0,
+        80.0,
+        80.0,
+        80.0,
+        80.0,
+        80.0,
+        80.0,
+        80.0
+      ]
+    ],
+    "damping": [
+      [
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0
+      ]
+    ],
+    "materials": {
+      "/World/Hand/Geometry/L_hand_base_link": [
+        [
+          0.5,
+          0.5,
+          0.0
+        ]
+      ],
+      "/World/Hand/Geometry/L_hand_base_link/L_thumb_proximal_base": [
+        [
+          0.5,
+          0.5,
+          0.0
+        ]
+      ],
+      "/World/Hand/Geometry/L_hand_base_link/L_thumb_proximal_base/L_thumb_proximal": [
+        [
+          0.5,
+          0.5,
+          0.0
+        ]
+      ],
+      "/World/Hand/Geometry/L_hand_base_link/L_thumb_proximal_base/L_thumb_proximal/L_thumb_intermediate": [
+        [
+          0.5,
+          0.5,
+          0.0
+        ]
+      ],
+      "/World/Hand/Geometry/L_hand_base_link/L_thumb_proximal_base/L_thumb_proximal/L_thumb_intermediate/L_thumb_distal": [
+        [
+          0.5,
+          0.5,
+          0.0
+        ]
+      ],
+      "/World/Hand/Geometry/L_hand_base_link/L_index_proximal": [
+        [
+          0.5,
+          0.5,
+          0.0
+        ]
+      ],
+      "/World/Hand/Geometry/L_hand_base_link/L_index_proximal/L_index_intermediate": [
+        [
+          0.5,
+          0.5,
+          0.0
+        ]
+      ],
+      "/World/Hand/Geometry/L_hand_base_link/L_middle_proximal": [
+        [
+          0.5,
+          0.5,
+          0.0
+        ]
+      ],
+      "/World/Hand/Geometry/L_hand_base_link/L_middle_proximal/L_middle_intermediate": [
+        [
+          0.5,
+          0.5,
+          0.0
+        ]
+      ],
+      "/World/Hand/Geometry/L_hand_base_link/L_ring_proximal": [
+        [
+          0.5,
+          0.5,
+          0.0
+        ]
+      ],
+      "/World/Hand/Geometry/L_hand_base_link/L_ring_proximal/L_ring_intermediate": [
+        [
+          0.5,
+          0.5,
+          0.0
+        ]
+      ],
+      "/World/Hand/Geometry/L_hand_base_link/L_pinky_proximal": [
+        [
+          0.5,
+          0.5,
+          0.0
+        ]
+      ],
+      "/World/Hand/Geometry/L_hand_base_link/L_pinky_proximal/L_pinky_intermediate": [
+        [
+          0.5,
+          0.5,
+          0.0
+        ]
+      ],
+      "/World/FixedCylinder": [
+        [
+          1.5,
+          1.5,
+          0.0
+        ]
+      ]
+    },
+    "hand_mass_kg": 0.19179712235927582,
+    "effective_velocity_rad_s": [
+      [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ]
+    ]
+  },
+  "completed_close": true,
+  "closed_ticks": 1081,
+  "peak_bound_N": 0.5019714832305908,
+  "maximum_palm_shift_mm": 0.04253246879670769,
+  "peak_penetration_mm": 0.029233295208541676,
+  "max_joint_excursion_rad": 0.00010079913045046851,
+  "settled_bound_N": [
+    0.4762822389602661,
+    0.48209055215120317,
+    0.48707136511802673
+  ],
+  "settled_normal_magnitudes_N": {
+    "thumb": 0.1781266652996652,
+    "index": 0.0,
+    "middle": 0.0470633517861561,
+    "ring": 0.051857328800103804,
+    "pinky": 0.044283568351528614
+  },
+  "settled_opposition_ticks": 40,
+  "final_joints": {
+    "L_thumb_proximal_yaw_joint": {
+      "actual_rad": 0.4715316593647003,
+      "target_rad": 0.6000000238418579,
+      "estimated_torque_Nm": 1.0
+    },
+    "L_index_proximal_joint": {
+      "actual_rad": -7.437088061124086e-05,
+      "target_rad": 0.0,
+      "estimated_torque_Nm": 0.022096507251262665
+    },
+    "L_middle_proximal_joint": {
+      "actual_rad": 1.0038357973098755,
+      "target_rad": 1.024999976158142,
+      "estimated_torque_Nm": 1.0
+    },
+    "L_ring_proximal_joint": {
+      "actual_rad": 1.0224403142929077,
+      "target_rad": 1.0750000476837158,
+      "estimated_torque_Nm": 1.0
+    },
+    "L_pinky_proximal_joint": {
+      "actual_rad": 1.073197841644287,
+      "target_rad": 1.100000023841858,
+      "estimated_torque_Nm": 1.0
+    },
+    "L_thumb_proximal_pitch_joint": {
+      "actual_rad": 0.49057430028915405,
+      "target_rad": 0.5,
+      "estimated_torque_Nm": 0.9743945598602295
+    },
+    "L_index_intermediate_joint": {
+      "actual_rad": -4.76116911158897e-05,
+      "target_rad": 0.0,
+      "estimated_torque_Nm": 0.04832929000258446
+    },
+    "L_middle_intermediate_joint": {
+      "actual_rad": 0.9589493870735168,
+      "target_rad": 1.024999976158142,
+      "estimated_torque_Nm": 1.0
+    },
+    "L_ring_intermediate_joint": {
+      "actual_rad": 1.0186481475830078,
+      "target_rad": 1.0750000476837158,
+      "estimated_torque_Nm": 1.0
+    },
+    "L_pinky_intermediate_joint": {
+      "actual_rad": 1.0186752080917358,
+      "target_rad": 1.100000023841858,
+      "estimated_torque_Nm": 1.0
+    },
+    "L_thumb_intermediate_joint": {
+      "actual_rad": 0.7691496014595032,
+      "target_rad": 0.800000011920929,
+      "estimated_torque_Nm": 1.0
+    },
+    "L_thumb_distal_joint": {
+      "actual_rad": 1.1999967098236084,
+      "target_rad": 1.2000000476837158,
+      "estimated_torque_Nm": -0.008684538304805756
+    }
+  }
+}
