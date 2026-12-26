@@ -1,0 +1,961 @@
+{
+  "passed": true,
+  "approach": {
+    "target_base": [
+      [
+        0.3488749296292084,
+        -0.9188795490283663,
+        0.1842461881658366,
+        0.2738730358488337
+      ],
+      [
+        0.8891491659262982,
+        0.38666340022102647,
+        0.2447553383730009,
+        0.31479808890184896
+      ],
+      [
+        -0.29614193254043375,
+        0.07843334308149973,
+        0.9519181511476064,
+        0.01965843239513705
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "achieved_base": [
+      [
+        0.31014180909696326,
+        -0.9390151956581687,
+        0.14853457702876416,
+        0.27455913541228333
+      ],
+      [
+        0.9081953186105444,
+        0.33882989779164885,
+        0.24571439440210374,
+        0.31479482683709925
+      ],
+      [
+        -0.2810575056887018,
+        0.058692100708287676,
+        0.9578945222781543,
+        0.019964896225097763
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "joints": {
+      "waist_yaw_joint": -1.0959186820280704,
+      "left_shoulder_pitch_joint": -0.2666224159409665,
+      "left_shoulder_roll_joint": 0.16448464475939897,
+      "left_shoulder_yaw_joint": 2.464838200529831,
+      "left_elbow_joint": 0.20134070187063519,
+      "left_wrist_roll_joint": 0.36742160979669247,
+      "right_shoulder_pitch_joint": 0.0,
+      "right_shoulder_roll_joint": 0.0,
+      "right_shoulder_yaw_joint": 0.0,
+      "right_elbow_joint": 0.0,
+      "right_wrist_roll_joint": 0.0
+    },
+    "e1_mm": 0.7514408367305921,
+    "alignment_deg": 23.058190947690715,
+    "upright_deg": 16.6856327051226,
+    "limits_pass": true,
+    "cylinder_min_m": 0.02492136342374065,
+    "closest": "/World/Robot/Geometry/pelvis/torso_link/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link/left_elbow_link/left_wrist_roll_rubber_hand/L_hand_base_link_1/L_hand_base_link",
+    "table_min_m": 0.015493423682230348,
+    "palm_gap_m": 0.02492136342374065
+  },
+  "lift_samples": [
+    {
+      "target_base": [
+        [
+          0.3488749296292084,
+          -0.9188795490283663,
+          0.1842461881658366,
+          0.2738730358488337
+        ],
+        [
+          0.8891491659262982,
+          0.38666340022102647,
+          0.2447553383730009,
+          0.31479808890184896
+        ],
+        [
+          -0.29614193254043375,
+          0.07843334308149973,
+          0.9519181511476064,
+          0.024658432395137053
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "achieved_base": [
+        [
+          0.3054844494197745,
+          -0.9409051226294244,
+          0.14620807560598423,
+          0.27455499499536895
+        ],
+        [
+          0.913762607413037,
+          0.3328620497705921,
+          0.23289644290166417,
+          0.31479901959315326
+        ],
+        [
+          -0.26780057590756867,
+          0.06245323075892781,
+          0.9614480981890532,
+          0.024909960120627017
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "joints": {
+        "waist_yaw_joint": -1.080994443211577,
+        "left_shoulder_pitch_joint": -0.2914010880130729,
+        "left_shoulder_roll_joint": 0.1631392278259757,
+        "left_shoulder_yaw_joint": 2.4581855979015,
+        "left_elbow_joint": 0.17075837654589196,
+        "left_wrist_roll_joint": 0.3858454724588892,
+        "right_shoulder_pitch_joint": 0.0,
+        "right_shoulder_roll_joint": 0.0,
+        "right_shoulder_yaw_joint": 0.0,
+        "right_elbow_joint": 0.0,
+        "right_wrist_roll_joint": 0.0
+      },
+      "e1_mm": 0.7268667968889,
+      "alignment_deg": 22.15805266030088,
+      "upright_deg": 15.961207410584173,
+      "limits_pass": true,
+      "cylinder_min_m": 0.026078736157883062,
+      "closest": "/World/Robot/Geometry/pelvis/torso_link/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link/left_elbow_link/left_wrist_roll_rubber_hand/L_hand_base_link_1/L_hand_base_link",
+      "table_min_m": 0.015493423682230348,
+      "palm_gap_m": 0.026078736157883062
+    },
+    {
+      "target_base": [
+        [
+          0.3488749296292084,
+          -0.9188795490283663,
+          0.1842461881658366,
+          0.2738730358488337
+        ],
+        [
+          0.8891491659262982,
+          0.38666340022102647,
+          0.2447553383730009,
+          0.31479808890184896
+        ],
+        [
+          -0.29614193254043375,
+          0.07843334308149973,
+          0.9519181511476064,
+          0.029658432395137053
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "achieved_base": [
+        [
+          0.3030421932064517,
+          -0.9422709394299625,
+          0.14244615067596406,
+          0.27455240232178635
+        ],
+        [
+          0.9182592366444927,
+          0.32870010465262056,
+          0.2208080965871264,
+          0.314800120692178
+        ],
+        [
+          -0.25488311723944596,
+          0.06388832371515239,
+          0.964858994174367,
+          0.02986102563369608
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "joints": {
+        "waist_yaw_joint": -1.0586779831630508,
+        "left_shoulder_pitch_joint": -0.31984262907970906,
+        "left_shoulder_roll_joint": 0.15654248346485075,
+        "left_shoulder_yaw_joint": 2.442158368732536,
+        "left_elbow_joint": 0.13786999084014345,
+        "left_wrist_roll_joint": 0.40170652789382055,
+        "right_shoulder_pitch_joint": 0.0,
+        "right_shoulder_roll_joint": 0.0,
+        "right_shoulder_yaw_joint": 0.0,
+        "right_elbow_joint": 0.0,
+        "right_wrist_roll_joint": 0.0
+      },
+      "e1_mm": 0.708933673240227,
+      "alignment_deg": 21.408112524958725,
+      "upright_deg": 15.234380323519149,
+      "limits_pass": true,
+      "cylinder_min_m": 0.026984266795050303,
+      "closest": "/World/Robot/Geometry/pelvis/torso_link/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link/left_elbow_link/left_wrist_roll_rubber_hand/L_hand_base_link_1/L_hand_base_link",
+      "table_min_m": 0.015493423682230348,
+      "palm_gap_m": 0.026984266795050303
+    },
+    {
+      "target_base": [
+        [
+          0.3488749296292084,
+          -0.9188795490283663,
+          0.1842461881658366,
+          0.2738730358488337
+        ],
+        [
+          0.8891491659262982,
+          0.38666340022102647,
+          0.2447553383730009,
+          0.31479808890184896
+        ],
+        [
+          -0.29614193254043375,
+          0.07843334308149973,
+          0.9519181511476064,
+          0.03465843239513705
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "achieved_base": [
+        [
+          0.30090252160666625,
+          -0.9434804363009601,
+          0.13893285719404116,
+          0.27454992879294676
+        ],
+        [
+          0.9221424356420316,
+          0.3249965687323735,
+          0.20983459843497002,
+          0.3148006896516159
+        ],
+        [
+          -0.24312754035471038,
+          0.06497612353421504,
+          0.9678156345562596,
+          0.03481747818477921
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "joints": {
+        "waist_yaw_joint": -1.0296622991650124,
+        "left_shoulder_pitch_joint": -0.3532376870286116,
+        "left_shoulder_roll_joint": 0.14718165625925902,
+        "left_shoulder_yaw_joint": 2.4204593607899407,
+        "left_elbow_joint": 0.10361798684968256,
+        "left_wrist_roll_joint": 0.42028873732488337,
+        "right_shoulder_pitch_joint": 0.0,
+        "right_shoulder_roll_joint": 0.0,
+        "right_shoulder_yaw_joint": 0.0,
+        "right_elbow_joint": 0.0,
+        "right_wrist_roll_joint": 0.0
+      },
+      "e1_mm": 0.6953318523498555,
+      "alignment_deg": 20.74090651475357,
+      "upright_deg": 14.575780888996807,
+      "limits_pass": true,
+      "cylinder_min_m": 0.02779543715457935,
+      "closest": "/World/Robot/Geometry/pelvis/torso_link/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link/left_elbow_link/left_wrist_roll_rubber_hand/L_hand_base_link_1/L_hand_base_link",
+      "table_min_m": 0.015493423682230348,
+      "palm_gap_m": 0.02779543715457935
+    },
+    {
+      "target_base": [
+        [
+          0.3488749296292084,
+          -0.9188795490283663,
+          0.1842461881658366,
+          0.2738730358488337
+        ],
+        [
+          0.8891491659262982,
+          0.38666340022102647,
+          0.2447553383730009,
+          0.31479808890184896
+        ],
+        [
+          -0.29614193254043375,
+          0.07843334308149973,
+          0.9519181511476064,
+          0.039658432395137055
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "achieved_base": [
+        [
+          0.29891270967795197,
+          -0.9445623448870523,
+          0.13584244040231963,
+          0.27454729991985266
+        ],
+        [
+          0.9254434139242426,
+          0.3216580078245974,
+          0.20022640591728713,
+          0.3148006399993465
+        ],
+        [
+          -0.23282113223938128,
+          0.06586427425990929,
+          0.9702866678250238,
+          0.039779996823230794
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "joints": {
+        "waist_yaw_joint": -0.9943815983328945,
+        "left_shoulder_pitch_joint": -0.3913330889092279,
+        "left_shoulder_roll_joint": 0.13500297110528167,
+        "left_shoulder_yaw_joint": 2.3939019805442157,
+        "left_elbow_joint": 0.06868796042148183,
+        "left_wrist_roll_joint": 0.44216593784720665,
+        "right_shoulder_pitch_joint": 0.0,
+        "right_shoulder_roll_joint": 0.0,
+        "right_shoulder_yaw_joint": 0.0,
+        "right_elbow_joint": 0.0,
+        "right_wrist_roll_joint": 0.0
+      },
+      "e1_mm": 0.6851397344653463,
+      "alignment_deg": 20.157806435206222,
+      "upright_deg": 14.002145204931548,
+      "limits_pass": true,
+      "cylinder_min_m": 0.028515083989779852,
+      "closest": "/World/Robot/Geometry/pelvis/torso_link/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link/left_elbow_link/left_wrist_roll_rubber_hand/L_hand_base_link_1/L_hand_base_link",
+      "table_min_m": 0.015493423682230348,
+      "palm_gap_m": 0.028515083989779852
+    },
+    {
+      "target_base": [
+        [
+          0.3488749296292084,
+          -0.9188795490283663,
+          0.1842461881658366,
+          0.2738730358488337
+        ],
+        [
+          0.8891491659262982,
+          0.38666340022102647,
+          0.2447553383730009,
+          0.31479808890184896
+        ],
+        [
+          -0.29614193254043375,
+          0.07843334308149973,
+          0.9519181511476064,
+          0.04465843239513705
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "achieved_base": [
+        [
+          0.29712049113214234,
+          -0.9455000389641708,
+          0.13322571098757913,
+          0.27454466017915835
+        ],
+        [
+          0.9281627063003227,
+          0.318744988935041,
+          0.19213438698489455,
+          0.314800079236387
+        ],
+        [
+          -0.2241280981551738,
+          0.06656807303469105,
+          0.9722835426303341,
+          0.044748945995835065
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "joints": {
+        "waist_yaw_joint": -0.9536761804279279,
+        "left_shoulder_pitch_joint": -0.43333702899048065,
+        "left_shoulder_roll_joint": 0.11984345160820029,
+        "left_shoulder_yaw_joint": 2.363389415370808,
+        "left_elbow_joint": 0.03391219556380566,
+        "left_wrist_roll_joint": 0.4672792600228382,
+        "right_shoulder_pitch_joint": 0.0,
+        "right_shoulder_roll_joint": 0.0,
+        "right_shoulder_yaw_joint": 0.0,
+        "right_elbow_joint": 0.0,
+        "right_wrist_roll_joint": 0.0
+      },
+      "e1_mm": 0.6776989851157454,
+      "alignment_deg": 19.6655306783258,
+      "upright_deg": 13.521183859095444,
+      "limits_pass": true,
+      "cylinder_min_m": 0.029131483967381213,
+      "closest": "/World/Robot/Geometry/pelvis/torso_link/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link/left_elbow_link/left_wrist_roll_rubber_hand/L_hand_base_link_1/L_hand_base_link",
+      "table_min_m": 0.015493423682230348,
+      "palm_gap_m": 0.029131483967381213
+    },
+    {
+      "target_base": [
+        [
+          0.3488749296292084,
+          -0.9188795490283663,
+          0.1842461881658366,
+          0.2738730358488337
+        ],
+        [
+          0.8891491659262982,
+          0.38666340022102647,
+          0.2447553383730009,
+          0.31479808890184896
+        ],
+        [
+          -0.29614193254043375,
+          0.07843334308149973,
+          0.9519181511476064,
+          0.04965843239513705
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "achieved_base": [
+        [
+          0.2955796106408693,
+          -0.9462817466685833,
+          0.13108603928430818,
+          0.27454214346520867
+        ],
+        [
+          0.9303301010795966,
+          0.3163040501074769,
+          0.18557384220529063,
+          0.31479919109630994
+        ],
+        [
+          -0.21706818467619693,
+          0.0671014441533244,
+          0.9738474210028586,
+          0.049724138250407196
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "joints": {
+        "waist_yaw_joint": -0.9089732320674493,
+        "left_shoulder_pitch_joint": -0.4779883026390049,
+        "left_shoulder_roll_joint": 0.10184385397365034,
+        "left_shoulder_yaw_joint": 2.3302830898732565,
+        "left_elbow_joint": 0.0002296870362391531,
+        "left_wrist_roll_joint": 0.49521490132544127,
+        "right_shoulder_pitch_joint": 0.0,
+        "right_shoulder_roll_joint": 0.0,
+        "right_shoulder_yaw_joint": 0.0,
+        "right_elbow_joint": 0.0,
+        "right_wrist_roll_joint": 0.0
+      },
+      "e1_mm": 0.6723269119560682,
+      "alignment_deg": 19.26494295366561,
+      "upright_deg": 13.132456049764468,
+      "limits_pass": true,
+      "cylinder_min_m": 0.029639333818081537,
+      "closest": "/World/Robot/Geometry/pelvis/torso_link/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link/left_elbow_link/left_wrist_roll_rubber_hand/L_hand_base_link_1/L_hand_base_link",
+      "table_min_m": 0.015493423682230348,
+      "palm_gap_m": 0.029639333818081537
+    },
+    {
+      "target_base": [
+        [
+          0.3488749296292084,
+          -0.9188795490283663,
+          0.1842461881658366,
+          0.2738730358488337
+        ],
+        [
+          0.8891491659262982,
+          0.38666340022102647,
+          0.2447553383730009,
+          0.31479808890184896
+        ],
+        [
+          -0.29614193254043375,
+          0.07843334308149973,
+          0.9519181511476064,
+          0.054658432395137055
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "achieved_base": [
+        [
+          0.29431048940443516,
+          -0.9469119237184218,
+          0.12937984598228358,
+          0.27453988933966256
+        ],
+        [
+          0.9320147442796924,
+          0.31432946777238774,
+          0.18040371984852926,
+          0.3147981485342627
+        ],
+        [
+          -0.2114943315358147,
+          0.0674892169891228,
+          0.9750463339341439,
+          0.05470490913525924
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "joints": {
+        "waist_yaw_joint": -0.8620825987785751,
+        "left_shoulder_pitch_joint": -0.5237939514181464,
+        "left_shoulder_roll_joint": 0.08150768042417345,
+        "left_shoulder_yaw_joint": 2.2962086295944295,
+        "left_elbow_joint": -0.03151739646911754,
+        "left_wrist_roll_joint": 0.5252781896840107,
+        "right_shoulder_pitch_joint": 0.0,
+        "right_shoulder_roll_joint": 0.0,
+        "right_shoulder_yaw_joint": 0.0,
+        "right_elbow_joint": 0.0,
+        "right_wrist_roll_joint": 0.0
+      },
+      "e1_mm": 0.6684711431012006,
+      "alignment_deg": 18.94826356325776,
+      "upright_deg": 12.826615411975286,
+      "limits_pass": true,
+      "cylinder_min_m": 0.030044675796442093,
+      "closest": "/World/Robot/Geometry/pelvis/torso_link/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link/left_elbow_link/left_wrist_roll_rubber_hand/L_hand_base_link_1/L_hand_base_link",
+      "table_min_m": 0.015493423682230348,
+      "palm_gap_m": 0.030044675796442093
+    },
+    {
+      "target_base": [
+        [
+          0.3488749296292084,
+          -0.9188795490283663,
+          0.1842461881658366,
+          0.2738730358488337
+        ],
+        [
+          0.8891491659262982,
+          0.38666340022102647,
+          0.2447553383730009,
+          0.31479808890184896
+        ],
+        [
+          -0.29614193254043375,
+          0.07843334308149973,
+          0.9519181511476064,
+          0.05965843239513705
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "achieved_base": [
+        [
+          0.2932917744125299,
+          -0.9474113975220522,
+          0.128029601683601,
+          0.2745379342857312
+        ],
+        [
+          0.9333134124945381,
+          0.3127614119263212,
+          0.17636998970248283,
+          0.3147970798918728
+        ],
+        [
+          -0.20713765741590676,
+          0.06776387721467739,
+          0.9759621139291651,
+          0.059690170005734615
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "joints": {
+        "waist_yaw_joint": -0.8147794400014161,
+        "left_shoulder_pitch_joint": -0.5693933412327807,
+        "left_shoulder_roll_joint": 0.05957207754638618,
+        "left_shoulder_yaw_joint": 2.2626821642830324,
+        "left_elbow_joint": -0.06077653298506384,
+        "left_wrist_roll_joint": 0.5566667387521115,
+        "right_shoulder_pitch_joint": 0.0,
+        "right_shoulder_roll_joint": 0.0,
+        "right_shoulder_yaw_joint": 0.0,
+        "right_elbow_joint": 0.0,
+        "right_wrist_roll_joint": 0.0
+      },
+      "e1_mm": 0.6656562366689707,
+      "alignment_deg": 18.700832151743885,
+      "upright_deg": 12.588082659899992,
+      "limits_pass": true,
+      "cylinder_min_m": 0.030363562749848774,
+      "closest": "/World/Robot/Geometry/pelvis/torso_link/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link/left_elbow_link/left_wrist_roll_rubber_hand/L_hand_base_link_1/L_hand_base_link",
+      "table_min_m": 0.015493423682230348,
+      "palm_gap_m": 0.030363562749848774
+    },
+    {
+      "target_base": [
+        [
+          0.3488749296292084,
+          -0.9188795490283663,
+          0.1842461881658366,
+          0.2738730358488337
+        ],
+        [
+          0.8891491659262982,
+          0.38666340022102647,
+          0.2447553383730009,
+          0.31479808890184896
+        ],
+        [
+          -0.29614193254043375,
+          0.07843334308149973,
+          0.9519181511476064,
+          0.06465843239513705
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "achieved_base": [
+        [
+          0.2924737958006401,
+          -0.9478097994366088,
+          0.12694748072293957,
+          0.27453625420510325
+        ],
+        [
+          0.9343274349980745,
+          0.3115097654236092,
+          0.17318750028696378,
+          0.3147960474250088
+        ],
+        [
+          -0.2036941898530358,
+          0.06795770844917892,
+          0.976673142296056,
+          0.06467876664763644
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "joints": {
+        "waist_yaw_joint": -0.7684395363744693,
+        "left_shoulder_pitch_joint": -0.6138301112027508,
+        "left_shoulder_roll_joint": 0.036795298452297176,
+        "left_shoulder_yaw_joint": 2.2308155619043406,
+        "left_elbow_joint": -0.08734440645976656,
+        "left_wrist_roll_joint": 0.5886647161741281,
+        "right_shoulder_pitch_joint": 0.0,
+        "right_shoulder_roll_joint": 0.0,
+        "right_shoulder_yaw_joint": 0.0,
+        "right_elbow_joint": 0.0,
+        "right_wrist_roll_joint": 0.0
+      },
+      "e1_mm": 0.6635331472844909,
+      "alignment_deg": 18.505553641025628,
+      "upright_deg": 12.39976947517938,
+      "limits_pass": true,
+      "cylinder_min_m": 0.03061646000910697,
+      "closest": "/World/Robot/Geometry/pelvis/torso_link/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link/left_elbow_link/left_wrist_roll_rubber_hand/L_hand_base_link_1/L_hand_base_link",
+      "table_min_m": 0.015493423682230348,
+      "palm_gap_m": 0.03061646000910697
+    },
+    {
+      "target_base": [
+        [
+          0.3488749296292084,
+          -0.9188795490283663,
+          0.1842461881658366,
+          0.2738730358488337
+        ],
+        [
+          0.8891491659262982,
+          0.38666340022102647,
+          0.2447553383730009,
+          0.31479808890184896
+        ],
+        [
+          -0.29614193254043375,
+          0.07843334308149973,
+          0.9519181511476064,
+          0.06965843239513705
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "achieved_base": [
+        [
+          0.29179977118561795,
+          -0.9481364487833474,
+          0.12605620978168566,
+          0.27453477157036044
+        ],
+        [
+          0.9351432875432509,
+          0.3104835418578018,
+          0.17060774307819543,
+          0.3147950670443481
+        ],
+        [
+          -0.20089779814328965,
+          0.0680973180377754,
+          0.9772424622258493,
+          0.06966966376003103
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "joints": {
+        "waist_yaw_joint": -0.7239106291830426,
+        "left_shoulder_pitch_joint": -0.656607458442831,
+        "left_shoulder_roll_joint": 0.013797539989179451,
+        "left_shoulder_yaw_joint": 2.2012424097084127,
+        "left_elbow_joint": -0.11129093828373858,
+        "left_wrist_roll_joint": 0.6207521334944421,
+        "right_shoulder_pitch_joint": 0.0,
+        "right_shoulder_roll_joint": 0.0,
+        "right_shoulder_yaw_joint": 0.0,
+        "right_elbow_joint": 0.0,
+        "right_wrist_roll_joint": 0.0
+      },
+      "e1_mm": 0.6618379260246656,
+      "alignment_deg": 18.347071483826213,
+      "upright_deg": 12.246933148022467,
+      "limits_pass": true,
+      "cylinder_min_m": 0.03082254883073101,
+      "closest": "/World/Robot/Geometry/pelvis/torso_link/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link/left_elbow_link/left_wrist_roll_rubber_hand/L_hand_base_link_1/L_hand_base_link",
+      "table_min_m": 0.015493423682230348,
+      "palm_gap_m": 0.03082254883073101
+    }
+  ],
+  "lift": {
+    "target_base": [
+      [
+        0.3488749296292084,
+        -0.9188795490283663,
+        0.1842461881658366,
+        0.2738730358488337
+      ],
+      [
+        0.8891491659262982,
+        0.38666340022102647,
+        0.2447553383730009,
+        0.31479808890184896
+      ],
+      [
+        -0.29614193254043375,
+        0.07843334308149973,
+        0.9519181511476064,
+        0.06965843239513705
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "achieved_base": [
+      [
+        0.29179977118561795,
+        -0.9481364487833474,
+        0.12605620978168566,
+        0.27453477157036044
+      ],
+      [
+        0.9351432875432509,
+        0.3104835418578018,
+        0.17060774307819543,
+        0.3147950670443481
+      ],
+      [
+        -0.20089779814328965,
+        0.0680973180377754,
+        0.9772424622258493,
+        0.06966966376003103
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "joints": {
+      "waist_yaw_joint": -0.7239106291830426,
+      "left_shoulder_pitch_joint": -0.656607458442831,
+      "left_shoulder_roll_joint": 0.013797539989179451,
+      "left_shoulder_yaw_joint": 2.2012424097084127,
+      "left_elbow_joint": -0.11129093828373858,
+      "left_wrist_roll_joint": 0.6207521334944421,
+      "right_shoulder_pitch_joint": 0.0,
+      "right_shoulder_roll_joint": 0.0,
+      "right_shoulder_yaw_joint": 0.0,
+      "right_elbow_joint": 0.0,
+      "right_wrist_roll_joint": 0.0
+    },
+    "e1_mm": 0.6618379260246656,
+    "alignment_deg": 18.347071483826213,
+    "upright_deg": 12.246933148022467,
+    "limits_pass": true,
+    "cylinder_min_m": 0.03082254883073101,
+    "closest": "/World/Robot/Geometry/pelvis/torso_link/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link/left_elbow_link/left_wrist_roll_rubber_hand/L_hand_base_link_1/L_hand_base_link",
+    "table_min_m": 0.015493423682230348,
+    "palm_gap_m": 0.03082254883073101
+  },
+  "close_values_rad": [
+    0.0,
+    0.9749999999999999,
+    0.9749999999999999,
+    0.0,
+    0.5,
+    1.15
+  ],
+  "close_ramp_steps": 920,
+  "qualification": {
+    "pose": {
+      "offset_local_mm": [
+        6,
+        12,
+        8
+      ],
+      "rotation_axis_deg": [
+        "x",
+        6
+      ],
+      "pose": {
+        "e1_mm": 0.7514408367305921,
+        "alignment_deg": 23.058190947690715,
+        "upright_deg": 16.6856327051226,
+        "palm_gap_m": 0.02492136342374065
+      },
+      "rotation_error_deg": 3.263210885177333,
+      "minimum_arm_joint_margin": {
+        "joint": "left_shoulder_yaw_joint",
+        "rad": 0.15316179947016906
+      },
+      "contact_proposals": 198
+    },
+    "targets_rad": [
+      0.0,
+      0.9749999999999999,
+      0.9749999999999999,
+      0.0,
+      0.5,
+      1.15
+    ],
+    "digits": [
+      "ring",
+      "middle"
+    ],
+    "proxy_score": 10.4436820552878,
+    "contact_height_span_mm": 40.45000573653744,
+    "ideal_min_normal_N_mu_1_5": 15.05550757693289,
+    "deepest_fixed_pose_overlap_mm": 10.44961156463939,
+    "case": "candidate-05",
+    "orientation_family": [
+      false,
+      true,
+      false
+    ]
+  }
+}

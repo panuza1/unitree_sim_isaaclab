@@ -1,0 +1,1625 @@
+{
+  "linear_program_budget": 320,
+  "closure_sweep_budget": 40,
+  "feasible_wrenches": 290,
+  "sweeps": [
+    {
+      "case": "balanced-contact",
+      "pose": {
+        "offset_local_mm": [
+          -6,
+          -12,
+          8
+        ],
+        "rotation_axis_deg": [
+          "x",
+          -12
+        ],
+        "pose": {
+          "e1_mm": 0.24766960301472996,
+          "alignment_deg": 15.666438767828016,
+          "upright_deg": 19.111613996481804,
+          "palm_gap_m": 0.008096341741663494
+        },
+        "rotation_error_deg": 3.4280963773088615,
+        "minimum_arm_joint_margin": {
+          "joint": "left_shoulder_yaw_joint",
+          "rad": 0.2141062036158914
+        },
+        "contact_proposals": 33
+      },
+      "targets_rad": [
+        0.0,
+        0.0,
+        1.125,
+        1.45,
+        0.1,
+        1.3
+      ],
+      "ideal_min_normal_N_mu_1_5": 2.744225718946499,
+      "digits": [
+        "middle",
+        "index"
+      ],
+      "contact_height_span_mm": 10.22533529165065,
+      "deepest_fixed_pose_overlap_mm": 18.726858170565205,
+      "rejection": "closure proxy overlap"
+    },
+    {
+      "case": "balanced-contact",
+      "pose": {
+        "offset_local_mm": [
+          0,
+          0,
+          8
+        ],
+        "rotation_axis_deg": [
+          "x",
+          -6
+        ],
+        "pose": {
+          "e1_mm": 0.5120717619028471,
+          "alignment_deg": 18.53742674082847,
+          "upright_deg": 16.953349098373213,
+          "palm_gap_m": 0.01738040346950562
+        },
+        "rotation_error_deg": 1.940301438036755,
+        "minimum_arm_joint_margin": {
+          "joint": "left_shoulder_yaw_joint",
+          "rad": 0.18191552137313627
+        },
+        "contact_proposals": 66
+      },
+      "targets_rad": [
+        0.0,
+        1.0999999999999999,
+        1.3499999999999999,
+        1.0499999999999998,
+        0.1,
+        1.25
+      ],
+      "ideal_min_normal_N_mu_1_5": 2.7658346781307634,
+      "digits": [
+        "ring",
+        "middle",
+        "index"
+      ],
+      "contact_height_span_mm": 44.042322708403816,
+      "deepest_fixed_pose_overlap_mm": 21.681701363622192,
+      "rejection": "closure proxy overlap"
+    },
+    {
+      "case": "balanced-contact",
+      "pose": {
+        "offset_local_mm": [
+          6,
+          12,
+          0
+        ],
+        "rotation_axis_deg": [
+          "x",
+          6
+        ],
+        "pose": {
+          "e1_mm": 0.8281532585320334,
+          "alignment_deg": 24.547339271933993,
+          "upright_deg": 18.019784813368315,
+          "palm_gap_m": 0.021360188116752964
+        },
+        "rotation_error_deg": 3.107935548847473,
+        "minimum_arm_joint_margin": {
+          "joint": "left_shoulder_yaw_joint",
+          "rad": 0.13631965058263118
+        },
+        "contact_proposals": 264
+      },
+      "targets_rad": [
+        0.0,
+        0.95,
+        1.2999999999999998,
+        0.9749999999999999,
+        0.1,
+        1.25
+      ],
+      "ideal_min_normal_N_mu_1_5": 2.778205453564597,
+      "digits": [
+        "ring",
+        "middle",
+        "index"
+      ],
+      "contact_height_span_mm": 51.553869261589085,
+      "deepest_fixed_pose_overlap_mm": 21.60836526757677,
+      "rejection": "closure proxy overlap"
+    },
+    {
+      "case": "balanced-contact",
+      "pose": {
+        "offset_local_mm": [
+          -6,
+          12,
+          -4
+        ],
+        "rotation_axis_deg": [
+          "z",
+          8
+        ],
+        "pose": {
+          "e1_mm": 0.7198124994852201,
+          "alignment_deg": 23.710044138831414,
+          "upright_deg": 18.890954659802386,
+          "palm_gap_m": 0.018342831943482872
+        },
+        "rotation_error_deg": 2.5114173143035003,
+        "minimum_arm_joint_margin": {
+          "joint": "left_shoulder_yaw_joint",
+          "rad": 0.00014028264078724817
+        },
+        "contact_proposals": 270
+      },
+      "targets_rad": [
+        0.0,
+        0.9999999999999999,
+        1.3499999999999999,
+        0.9999999999999999,
+        0.1,
+        1.25
+      ],
+      "ideal_min_normal_N_mu_1_5": 2.780880550935968,
+      "digits": [
+        "ring",
+        "middle",
+        "index"
+      ],
+      "contact_height_span_mm": 48.12059509032633,
+      "deepest_fixed_pose_overlap_mm": 22.08559302562785,
+      "rejection": "closure proxy overlap"
+    },
+    {
+      "case": "balanced-contact",
+      "pose": {
+        "offset_local_mm": [
+          6,
+          0,
+          -10
+        ],
+        "rotation_axis_deg": [
+          "x",
+          0
+        ],
+        "pose": {
+          "e1_mm": 0.6845337556911796,
+          "alignment_deg": 21.910062926921295,
+          "upright_deg": 19.374630762345273,
+          "palm_gap_m": 0.012015600716148437
+        },
+        "rotation_error_deg": 2.201512885314203,
+        "minimum_arm_joint_margin": {
+          "joint": "left_shoulder_yaw_joint",
+          "rad": 0.1785477994354161
+        },
+        "contact_proposals": 324
+      },
+      "targets_rad": [
+        0.0,
+        1.0499999999999998,
+        1.5499999999999998,
+        0.9999999999999999,
+        0.1,
+        1.3
+      ],
+      "ideal_min_normal_N_mu_1_5": 2.838007262687676,
+      "digits": [
+        "ring",
+        "middle",
+        "index"
+      ],
+      "contact_height_span_mm": 42.281735172850375,
+      "deepest_fixed_pose_overlap_mm": 21.81653517532106,
+      "rejection": "closure proxy overlap"
+    },
+    {
+      "case": "balanced-contact",
+      "pose": {
+        "offset_local_mm": [
+          -6,
+          -12,
+          8
+        ],
+        "rotation_axis_deg": [
+          "x",
+          -12
+        ],
+        "pose": {
+          "e1_mm": 0.24766960301472996,
+          "alignment_deg": 15.666438767828016,
+          "upright_deg": 19.111613996481804,
+          "palm_gap_m": 0.008096341741663494
+        },
+        "rotation_error_deg": 3.4280963773088615,
+        "minimum_arm_joint_margin": {
+          "joint": "left_shoulder_yaw_joint",
+          "rad": 0.2141062036158914
+        },
+        "contact_proposals": 33
+      },
+      "targets_rad": [
+        1.275,
+        1.65,
+        1.125,
+        0.0,
+        0.1,
+        1.3
+      ],
+      "ideal_min_normal_N_mu_1_5": 2.9276578651234573,
+      "digits": [
+        "pinky",
+        "ring",
+        "middle"
+      ],
+      "contact_height_span_mm": 48.42001678535288,
+      "deepest_fixed_pose_overlap_mm": 21.141043939324536,
+      "rejection": "closure proxy overlap"
+    },
+    {
+      "case": "balanced-contact",
+      "pose": {
+        "offset_local_mm": [
+          0,
+          0,
+          8
+        ],
+        "rotation_axis_deg": [
+          "x",
+          0
+        ],
+        "pose": {
+          "e1_mm": 0.5398050702801601,
+          "alignment_deg": 18.529675160971717,
+          "upright_deg": 15.908409129661136,
+          "palm_gap_m": 0.015063376873408236
+        },
+        "rotation_error_deg": 1.39357998441407,
+        "minimum_arm_joint_margin": {
+          "joint": "left_shoulder_yaw_joint",
+          "rad": 0.18432820470325817
+        },
+        "contact_proposals": 114
+      },
+      "targets_rad": [
+        0.0,
+        0.0,
+        1.075,
+        1.2999999999999998,
+        0.1,
+        1.25
+      ],
+      "ideal_min_normal_N_mu_1_5": 2.9356488320634275,
+      "digits": [
+        "middle",
+        "index"
+      ],
+      "contact_height_span_mm": 25.6740580892669,
+      "deepest_fixed_pose_overlap_mm": 17.812166174289366,
+      "rejection": "closure proxy overlap"
+    },
+    {
+      "case": "balanced-contact",
+      "pose": {
+        "offset_local_mm": [
+          -6,
+          0,
+          8
+        ],
+        "rotation_axis_deg": [
+          "x",
+          6
+        ],
+        "pose": {
+          "e1_mm": 0.6754587436644238,
+          "alignment_deg": 18.811903762340805,
+          "upright_deg": 15.843178322293545,
+          "palm_gap_m": 0.008464904368238841
+        },
+        "rotation_error_deg": 2.421868437235457,
+        "minimum_arm_joint_margin": {
+          "joint": "left_shoulder_yaw_joint",
+          "rad": 0.15898626956567874
+        },
+        "contact_proposals": 375
+      },
+      "targets_rad": [
+        0.0,
+        1.075,
+        1.0499999999999998,
+        1.5999999999999999,
+        0.1,
+        1.25
+      ],
+      "ideal_min_normal_N_mu_1_5": 2.942038825680233,
+      "digits": [
+        "ring",
+        "middle",
+        "index"
+      ],
+      "contact_height_span_mm": 44.200429247226964,
+      "deepest_fixed_pose_overlap_mm": 21.391133175386543,
+      "rejection": "closure proxy overlap"
+    },
+    {
+      "case": "balanced-contact",
+      "pose": {
+        "offset_local_mm": [
+          -6,
+          -12,
+          8
+        ],
+        "rotation_axis_deg": [
+          "x",
+          -12
+        ],
+        "pose": {
+          "e1_mm": 0.24766960301472996,
+          "alignment_deg": 15.666438767828016,
+          "upright_deg": 19.111613996481804,
+          "palm_gap_m": 0.008096341741663494
+        },
+        "rotation_error_deg": 3.4280963773088615,
+        "minimum_arm_joint_margin": {
+          "joint": "left_shoulder_yaw_joint",
+          "rad": 0.2141062036158914
+        },
+        "contact_proposals": 33
+      },
+      "targets_rad": [
+        0.0,
+        1.15,
+        1.5999999999999999,
+        1.4999999999999998,
+        0.1,
+        1.3
+      ],
+      "ideal_min_normal_N_mu_1_5": 2.9474658210968467,
+      "digits": [
+        "ring",
+        "middle",
+        "index"
+      ],
+      "contact_height_span_mm": 28.566599825518598,
+      "deepest_fixed_pose_overlap_mm": 22.01144652863947,
+      "rejection": "closure proxy overlap"
+    },
+    {
+      "case": "balanced-contact",
+      "pose": {
+        "offset_local_mm": [
+          -6,
+          -12,
+          8
+        ],
+        "rotation_axis_deg": [
+          "x",
+          -12
+        ],
+        "pose": {
+          "e1_mm": 0.24766960301472996,
+          "alignment_deg": 15.666438767828016,
+          "upright_deg": 19.111613996481804,
+          "palm_gap_m": 0.008096341741663494
+        },
+        "rotation_error_deg": 3.4280963773088615,
+        "minimum_arm_joint_margin": {
+          "joint": "left_shoulder_yaw_joint",
+          "rad": 0.2141062036158914
+        },
+        "contact_proposals": 33
+      },
+      "targets_rad": [
+        1.25,
+        1.15,
+        1.5999999999999999,
+        1.4999999999999998,
+        0.1,
+        1.3
+      ],
+      "ideal_min_normal_N_mu_1_5": 2.9474658210968467,
+      "digits": [
+        "pinky",
+        "ring",
+        "middle",
+        "index"
+      ],
+      "contact_height_span_mm": 47.916026515619286,
+      "deepest_fixed_pose_overlap_mm": 22.01144652863947,
+      "rejection": "closure proxy overlap"
+    },
+    {
+      "case": "balanced-contact",
+      "pose": {
+        "offset_local_mm": [
+          -6,
+          -12,
+          8
+        ],
+        "rotation_axis_deg": [
+          "x",
+          -12
+        ],
+        "pose": {
+          "e1_mm": 0.24766960301472996,
+          "alignment_deg": 15.666438767828016,
+          "upright_deg": 19.111613996481804,
+          "palm_gap_m": 0.008096341741663494
+        },
+        "rotation_error_deg": 3.4280963773088615,
+        "minimum_arm_joint_margin": {
+          "joint": "left_shoulder_yaw_joint",
+          "rad": 0.2141062036158914
+        },
+        "contact_proposals": 33
+      },
+      "targets_rad": [
+        0.0,
+        1.2249999999999999,
+        1.4749999999999999,
+        0.0,
+        0.1,
+        1.3
+      ],
+      "ideal_min_normal_N_mu_1_5": 2.972204001039116,
+      "digits": [
+        "ring",
+        "middle"
+      ],
+      "contact_height_span_mm": 30.374660064912796,
+      "deepest_fixed_pose_overlap_mm": 21.856282163256996,
+      "rejection": "closure proxy overlap"
+    },
+    {
+      "case": "balanced-contact",
+      "pose": {
+        "offset_local_mm": [
+          0,
+          0,
+          -4
+        ],
+        "rotation_axis_deg": [
+          "x",
+          -6
+        ],
+        "pose": {
+          "e1_mm": 0.6266263949364708,
+          "alignment_deg": 20.642498412550477,
+          "upright_deg": 18.87453169442883,
+          "palm_gap_m": 0.0125131096024314
+        },
+        "rotation_error_deg": 1.6122724162956212,
+        "minimum_arm_joint_margin": {
+          "joint": "left_shoulder_yaw_joint",
+          "rad": 0.15877426233286673
+        },
+        "contact_proposals": 276
+      },
+      "targets_rad": [
+        0.0,
+        1.0499999999999998,
+        1.5499999999999998,
+        1.4,
+        0.1,
+        1.15
+      ],
+      "ideal_min_normal_N_mu_1_5": 3.1386768532029574,
+      "digits": [
+        "ring",
+        "middle",
+        "index"
+      ],
+      "contact_height_span_mm": 49.92892043077452,
+      "deepest_fixed_pose_overlap_mm": 21.882299161679544,
+      "rejection": "closure proxy overlap"
+    },
+    {
+      "case": "balanced-contact",
+      "pose": {
+        "offset_local_mm": [
+          6,
+          0,
+          -4
+        ],
+        "rotation_axis_deg": [
+          "x",
+          6
+        ],
+        "pose": {
+          "e1_mm": 0.6602037354391797,
+          "alignment_deg": 21.07164429126947,
+          "upright_deg": 18.45379662341749,
+          "palm_gap_m": 0.012260921616544936
+        },
+        "rotation_error_deg": 1.8266208149361098,
+        "minimum_arm_joint_margin": {
+          "joint": "left_shoulder_yaw_joint",
+          "rad": 0.1838986706899397
+        },
+        "contact_proposals": 348
+      },
+      "targets_rad": [
+        0.0,
+        1.025,
+        1.575,
+        1.4249999999999998,
+        0.1,
+        1.3
+      ],
+      "ideal_min_normal_N_mu_1_5": 3.2454356019019635,
+      "digits": [
+        "ring",
+        "middle",
+        "index"
+      ],
+      "contact_height_span_mm": 43.565618586518234,
+      "deepest_fixed_pose_overlap_mm": 22.59222752219236,
+      "rejection": "closure proxy overlap"
+    },
+    {
+      "case": "balanced-contact",
+      "pose": {
+        "offset_local_mm": [
+          0,
+          0,
+          0
+        ],
+        "rotation_axis_deg": [
+          "x",
+          -6
+        ],
+        "pose": {
+          "e1_mm": 0.5857141173475844,
+          "alignment_deg": 19.928052618315114,
+          "upright_deg": 18.218388447656764,
+          "palm_gap_m": 0.014134318449735369
+        },
+        "rotation_error_deg": 1.4358304549433254,
+        "minimum_arm_joint_margin": {
+          "joint": "left_shoulder_yaw_joint",
+          "rad": 0.16568052229868524
+        },
+        "contact_proposals": 171
+      },
+      "targets_rad": [
+        0.0,
+        1.0499999999999998,
+        1.4999999999999998,
+        1.3749999999999998,
+        0.1,
+        1.2
+      ],
+      "ideal_min_normal_N_mu_1_5": 3.247661259261116,
+      "digits": [
+        "ring",
+        "middle",
+        "index"
+      ],
+      "contact_height_span_mm": 46.309092753757675,
+      "deepest_fixed_pose_overlap_mm": 21.89067611162899,
+      "rejection": "closure proxy overlap"
+    },
+    {
+      "case": "balanced-contact",
+      "pose": {
+        "offset_local_mm": [
+          0,
+          0,
+          8
+        ],
+        "rotation_axis_deg": [
+          "x",
+          0
+        ],
+        "pose": {
+          "e1_mm": 0.5398050702801601,
+          "alignment_deg": 18.529675160971717,
+          "upright_deg": 15.908409129661136,
+          "palm_gap_m": 0.015063376873408236
+        },
+        "rotation_error_deg": 1.39357998441407,
+        "minimum_arm_joint_margin": {
+          "joint": "left_shoulder_yaw_joint",
+          "rad": 0.18432820470325817
+        },
+        "contact_proposals": 114
+      },
+      "targets_rad": [
+        0.0,
+        1.0499999999999998,
+        1.525,
+        1.4,
+        0.1,
+        1.25
+      ],
+      "ideal_min_normal_N_mu_1_5": 3.3315481858747864,
+      "digits": [
+        "ring",
+        "middle",
+        "index"
+      ],
+      "contact_height_span_mm": 44.42365556771627,
+      "deepest_fixed_pose_overlap_mm": 21.266518080127167,
+      "rejection": "closure proxy overlap"
+    },
+    {
+      "case": "balanced-contact",
+      "pose": {
+        "offset_local_mm": [
+          0,
+          0,
+          8
+        ],
+        "rotation_axis_deg": [
+          "x",
+          -6
+        ],
+        "pose": {
+          "e1_mm": 0.5120717619028471,
+          "alignment_deg": 18.53742674082847,
+          "upright_deg": 16.953349098373213,
+          "palm_gap_m": 0.01738040346950562
+        },
+        "rotation_error_deg": 1.940301438036755,
+        "minimum_arm_joint_margin": {
+          "joint": "left_shoulder_yaw_joint",
+          "rad": 0.18191552137313627
+        },
+        "contact_proposals": 66
+      },
+      "targets_rad": [
+        0.0,
+        1.0999999999999999,
+        0.0,
+        1.0499999999999998,
+        0.1,
+        1.25
+      ],
+      "ideal_min_normal_N_mu_1_5": 3.343033370104399,
+      "digits": [
+        "ring",
+        "index"
+      ],
+      "contact_height_span_mm": 44.042322708403816,
+      "deepest_fixed_pose_overlap_mm": 12.003274936914877,
+      "rejection": "closure proxy overlap"
+    },
+    {
+      "case": "balanced-contact",
+      "pose": {
+        "offset_local_mm": [
+          -6,
+          12,
+          8
+        ],
+        "rotation_axis_deg": [
+          "x",
+          6
+        ],
+        "pose": {
+          "e1_mm": 0.9439682304980321,
+          "alignment_deg": 23.78715536080126,
+          "upright_deg": 16.189662139442166,
+          "palm_gap_m": 0.016680251193023198
+        },
+        "rotation_error_deg": 4.568861587619015,
+        "minimum_arm_joint_margin": {
+          "joint": "left_shoulder_yaw_joint",
+          "rad": 0.0974437943801898
+        },
+        "contact_proposals": 597
+      },
+      "targets_rad": [
+        0.0,
+        0.95,
+        1.575,
+        1.4,
+        0.15000000000000002,
+        1.25
+      ],
+      "ideal_min_normal_N_mu_1_5": 3.4688377924385536,
+      "digits": [
+        "ring",
+        "middle",
+        "index"
+      ],
+      "contact_height_span_mm": 49.2392352007206,
+      "deepest_fixed_pose_overlap_mm": 22.893116169045474,
+      "rejection": "closure proxy overlap"
+    },
+    {
+      "case": "balanced-contact",
+      "pose": {
+        "offset_local_mm": [
+          -6,
+          12,
+          8
+        ],
+        "rotation_axis_deg": [
+          "x",
+          0
+        ],
+        "pose": {
+          "e1_mm": 0.8793280207658559,
+          "alignment_deg": 23.276689702825575,
+          "upright_deg": 15.8862054094438,
+          "palm_gap_m": 0.018530813469466754
+        },
+        "rotation_error_deg": 3.993968100831892,
+        "minimum_arm_joint_margin": {
+          "joint": "left_shoulder_yaw_joint",
+          "rad": 0.10423933271261054
+        },
+        "contact_proposals": 333
+      },
+      "targets_rad": [
+        0.0,
+        0.95,
+        1.4749999999999999,
+        1.3499999999999999,
+        0.15000000000000002,
+        1.25
+      ],
+      "ideal_min_normal_N_mu_1_5": 3.475926941644918,
+      "digits": [
+        "ring",
+        "middle",
+        "index"
+      ],
+      "contact_height_span_mm": 46.60351797116638,
+      "deepest_fixed_pose_overlap_mm": 22.6272302830018,
+      "rejection": "closure proxy overlap"
+    },
+    {
+      "case": "balanced-contact",
+      "pose": {
+        "offset_local_mm": [
+          0,
+          12,
+          0
+        ],
+        "rotation_axis_deg": [
+          "x",
+          6
+        ],
+        "pose": {
+          "e1_mm": 0.9173478822722078,
+          "alignment_deg": 24.848721276276773,
+          "upright_deg": 17.734407538347714,
+          "palm_gap_m": 0.017274705614889866
+        },
+        "rotation_error_deg": 3.6666495034685416,
+        "minimum_arm_joint_margin": {
+          "joint": "left_shoulder_yaw_joint",
+          "rad": 0.10638026841033499
+        },
+        "contact_proposals": 513
+      },
+      "targets_rad": [
+        0.0,
+        0.95,
+        1.4749999999999999,
+        1.3499999999999999,
+        0.15000000000000002,
+        1.3
+      ],
+      "ideal_min_normal_N_mu_1_5": 3.4963891006793513,
+      "digits": [
+        "ring",
+        "middle",
+        "index"
+      ],
+      "contact_height_span_mm": 46.758793892826375,
+      "deepest_fixed_pose_overlap_mm": 22.80947637206153,
+      "rejection": "closure proxy overlap"
+    },
+    {
+      "case": "balanced-contact",
+      "pose": {
+        "offset_local_mm": [
+          -6,
+          12,
+          8
+        ],
+        "rotation_axis_deg": [
+          "x",
+          12
+        ],
+        "pose": {
+          "e1_mm": 1.022644133889453,
+          "alignment_deg": 24.603810506697055,
+          "upright_deg": 17.554343855427565,
+          "palm_gap_m": 0.01517937544204722
+        },
+        "rotation_error_deg": 5.759690349116042,
+        "minimum_arm_joint_margin": {
+          "joint": "left_shoulder_yaw_joint",
+          "rad": 0.0864754219601589
+        },
+        "contact_proposals": 732
+      },
+      "targets_rad": [
+        0.0,
+        0.95,
+        1.7,
+        1.45,
+        0.15000000000000002,
+        1.2
+      ],
+      "ideal_min_normal_N_mu_1_5": 3.597124089611224,
+      "digits": [
+        "ring",
+        "middle",
+        "index"
+      ],
+      "contact_height_span_mm": 54.7410464502254,
+      "deepest_fixed_pose_overlap_mm": 22.07866770549241,
+      "rejection": "closure proxy overlap"
+    },
+    {
+      "case": "balanced-contact",
+      "pose": {
+        "offset_local_mm": [
+          -6,
+          12,
+          -4
+        ],
+        "rotation_axis_deg": [
+          "z",
+          8
+        ],
+        "pose": {
+          "e1_mm": 0.7198124994852201,
+          "alignment_deg": 23.710044138831414,
+          "upright_deg": 18.890954659802386,
+          "palm_gap_m": 0.018342831943482872
+        },
+        "rotation_error_deg": 2.5114173143035003,
+        "minimum_arm_joint_margin": {
+          "joint": "left_shoulder_yaw_joint",
+          "rad": 0.00014028264078724817
+        },
+        "contact_proposals": 270
+      },
+      "targets_rad": [
+        0.0,
+        0.9999999999999999,
+        0.0,
+        0.9999999999999999,
+        0.1,
+        1.25
+      ],
+      "ideal_min_normal_N_mu_1_5": 3.7077981039809806,
+      "digits": [
+        "ring",
+        "index"
+      ],
+      "contact_height_span_mm": 48.12059509032633,
+      "deepest_fixed_pose_overlap_mm": 17.39168505300554,
+      "rejection": "closure proxy overlap"
+    },
+    {
+      "case": "balanced-contact",
+      "pose": {
+        "offset_local_mm": [
+          0,
+          0,
+          8
+        ],
+        "rotation_axis_deg": [
+          "x",
+          -6
+        ],
+        "pose": {
+          "e1_mm": 0.5120717619028471,
+          "alignment_deg": 18.53742674082847,
+          "upright_deg": 16.953349098373213,
+          "palm_gap_m": 0.01738040346950562
+        },
+        "rotation_error_deg": 1.940301438036755,
+        "minimum_arm_joint_margin": {
+          "joint": "left_shoulder_yaw_joint",
+          "rad": 0.18191552137313627
+        },
+        "contact_proposals": 66
+      },
+      "targets_rad": [
+        0.0,
+        1.0999999999999999,
+        1.3499999999999999,
+        0.0,
+        0.1,
+        1.25
+      ],
+      "ideal_min_normal_N_mu_1_5": 3.7506148130917563,
+      "digits": [
+        "ring",
+        "middle"
+      ],
+      "contact_height_span_mm": 44.042322708403816,
+      "deepest_fixed_pose_overlap_mm": 21.681701363622192,
+      "rejection": "closure proxy overlap"
+    },
+    {
+      "case": "balanced-contact",
+      "pose": {
+        "offset_local_mm": [
+          -6,
+          0,
+          8
+        ],
+        "rotation_axis_deg": [
+          "x",
+          6
+        ],
+        "pose": {
+          "e1_mm": 0.6754587436644238,
+          "alignment_deg": 18.811903762340805,
+          "upright_deg": 15.843178322293545,
+          "palm_gap_m": 0.008464904368238841
+        },
+        "rotation_error_deg": 2.421868437235457,
+        "minimum_arm_joint_margin": {
+          "joint": "left_shoulder_yaw_joint",
+          "rad": 0.15898626956567874
+        },
+        "contact_proposals": 375
+      },
+      "targets_rad": [
+        0.0,
+        1.125,
+        1.7,
+        0.0,
+        0.1,
+        1.25
+      ],
+      "ideal_min_normal_N_mu_1_5": 3.774902824974332,
+      "digits": [
+        "ring",
+        "middle"
+      ],
+      "contact_height_span_mm": 44.198608578423325,
+      "deepest_fixed_pose_overlap_mm": 22.51671788114204,
+      "rejection": "closure proxy overlap"
+    },
+    {
+      "case": "balanced-contact",
+      "pose": {
+        "offset_local_mm": [
+          -6,
+          12,
+          -4
+        ],
+        "rotation_axis_deg": [
+          "z",
+          8
+        ],
+        "pose": {
+          "e1_mm": 0.7198124994852201,
+          "alignment_deg": 23.710044138831414,
+          "upright_deg": 18.890954659802386,
+          "palm_gap_m": 0.018342831943482872
+        },
+        "rotation_error_deg": 2.5114173143035003,
+        "minimum_arm_joint_margin": {
+          "joint": "left_shoulder_yaw_joint",
+          "rad": 0.00014028264078724817
+        },
+        "contact_proposals": 270
+      },
+      "targets_rad": [
+        0.0,
+        0.9999999999999999,
+        1.3499999999999999,
+        0.0,
+        0.1,
+        1.25
+      ],
+      "ideal_min_normal_N_mu_1_5": 3.9869174524078823,
+      "digits": [
+        "ring",
+        "middle"
+      ],
+      "contact_height_span_mm": 48.12059509032633,
+      "deepest_fixed_pose_overlap_mm": 22.08559302562785,
+      "rejection": "closure proxy overlap"
+    },
+    {
+      "case": "balanced-contact",
+      "pose": {
+        "offset_local_mm": [
+          0,
+          0,
+          8
+        ],
+        "rotation_axis_deg": [
+          "x",
+          -6
+        ],
+        "pose": {
+          "e1_mm": 0.5120717619028471,
+          "alignment_deg": 18.53742674082847,
+          "upright_deg": 16.953349098373213,
+          "palm_gap_m": 0.01738040346950562
+        },
+        "rotation_error_deg": 1.940301438036755,
+        "minimum_arm_joint_margin": {
+          "joint": "left_shoulder_yaw_joint",
+          "rad": 0.18191552137313627
+        },
+        "contact_proposals": 66
+      },
+      "targets_rad": [
+        0.0,
+        0.0,
+        1.025,
+        1.025,
+        0.1,
+        1.25
+      ],
+      "ideal_min_normal_N_mu_1_5": 4.072379597275569,
+      "digits": [
+        "middle",
+        "index"
+      ],
+      "contact_height_span_mm": 23.684035638241284,
+      "deepest_fixed_pose_overlap_mm": 12.003274936914877,
+      "rejection": "closure proxy overlap"
+    },
+    {
+      "case": "balanced-contact",
+      "pose": {
+        "offset_local_mm": [
+          -6,
+          -12,
+          8
+        ],
+        "rotation_axis_deg": [
+          "x",
+          -12
+        ],
+        "pose": {
+          "e1_mm": 0.24766960301472996,
+          "alignment_deg": 15.666438767828016,
+          "upright_deg": 19.111613996481804,
+          "palm_gap_m": 0.008096341741663494
+        },
+        "rotation_error_deg": 3.4280963773088615,
+        "minimum_arm_joint_margin": {
+          "joint": "left_shoulder_yaw_joint",
+          "rad": 0.2141062036158914
+        },
+        "contact_proposals": 33
+      },
+      "targets_rad": [
+        1.275,
+        1.65,
+        0.0,
+        0.0,
+        0.1,
+        1.3
+      ],
+      "ideal_min_normal_N_mu_1_5": 4.2343143868479025,
+      "digits": [
+        "pinky",
+        "ring"
+      ],
+      "contact_height_span_mm": 48.42001678535288,
+      "deepest_fixed_pose_overlap_mm": 21.141043939324536,
+      "rejection": "closure proxy overlap"
+    },
+    {
+      "case": "balanced-contact",
+      "pose": {
+        "offset_local_mm": [
+          -6,
+          -12,
+          8
+        ],
+        "rotation_axis_deg": [
+          "x",
+          -12
+        ],
+        "pose": {
+          "e1_mm": 0.24766960301472996,
+          "alignment_deg": 15.666438767828016,
+          "upright_deg": 19.111613996481804,
+          "palm_gap_m": 0.008096341741663494
+        },
+        "rotation_error_deg": 3.4280963773088615,
+        "minimum_arm_joint_margin": {
+          "joint": "left_shoulder_yaw_joint",
+          "rad": 0.2141062036158914
+        },
+        "contact_proposals": 33
+      },
+      "targets_rad": [
+        1.25,
+        1.15,
+        0.0,
+        1.4999999999999998,
+        0.1,
+        1.3
+      ],
+      "ideal_min_normal_N_mu_1_5": 4.24783991023211,
+      "digits": [
+        "pinky",
+        "ring",
+        "index"
+      ],
+      "contact_height_span_mm": 47.916026515619286,
+      "deepest_fixed_pose_overlap_mm": 19.175417462081434,
+      "rejection": "closure proxy overlap"
+    },
+    {
+      "case": "balanced-contact",
+      "pose": {
+        "offset_local_mm": [
+          6,
+          12,
+          0
+        ],
+        "rotation_axis_deg": [
+          "x",
+          6
+        ],
+        "pose": {
+          "e1_mm": 0.8281532585320334,
+          "alignment_deg": 24.547339271933993,
+          "upright_deg": 18.019784813368315,
+          "palm_gap_m": 0.021360188116752964
+        },
+        "rotation_error_deg": 3.107935548847473,
+        "minimum_arm_joint_margin": {
+          "joint": "left_shoulder_yaw_joint",
+          "rad": 0.13631965058263118
+        },
+        "contact_proposals": 264
+      },
+      "targets_rad": [
+        0.0,
+        0.95,
+        0.0,
+        0.9749999999999999,
+        0.1,
+        1.25
+      ],
+      "ideal_min_normal_N_mu_1_5": 4.250181312242924,
+      "digits": [
+        "ring",
+        "index"
+      ],
+      "contact_height_span_mm": 51.553869261589085,
+      "deepest_fixed_pose_overlap_mm": 20.60651337882773,
+      "rejection": "closure proxy overlap"
+    },
+    {
+      "case": "balanced-contact",
+      "pose": {
+        "offset_local_mm": [
+          0,
+          0,
+          0
+        ],
+        "rotation_axis_deg": [
+          "x",
+          12
+        ],
+        "pose": {
+          "e1_mm": 0.7591358015116898,
+          "alignment_deg": 20.841802999798634,
+          "upright_deg": 18.68488746055742,
+          "palm_gap_m": 0.0076967500017920435
+        },
+        "rotation_error_deg": 3.1629808663000882,
+        "minimum_arm_joint_margin": {
+          "joint": "left_shoulder_yaw_joint",
+          "rad": 0.1569206228888489
+        },
+        "contact_proposals": 780
+      },
+      "targets_rad": [
+        0.0,
+        1.075,
+        0.0,
+        1.0499999999999998,
+        0.1,
+        1.25
+      ],
+      "ideal_min_normal_N_mu_1_5": 4.363375198221919,
+      "digits": [
+        "ring",
+        "index"
+      ],
+      "contact_height_span_mm": 48.04472700886332,
+      "deepest_fixed_pose_overlap_mm": 24.78910411157666,
+      "rejection": "closure proxy overlap"
+    },
+    {
+      "case": "balanced-contact",
+      "pose": {
+        "offset_local_mm": [
+          0,
+          0,
+          0
+        ],
+        "rotation_axis_deg": [
+          "x",
+          12
+        ],
+        "pose": {
+          "e1_mm": 0.7591358015116898,
+          "alignment_deg": 20.841802999798634,
+          "upright_deg": 18.68488746055742,
+          "palm_gap_m": 0.0076967500017920435
+        },
+        "rotation_error_deg": 3.1629808663000882,
+        "minimum_arm_joint_margin": {
+          "joint": "left_shoulder_yaw_joint",
+          "rad": 0.1569206228888489
+        },
+        "contact_proposals": 780
+      },
+      "targets_rad": [
+        0.0,
+        1.075,
+        1.0499999999999998,
+        1.0499999999999998,
+        0.1,
+        1.25
+      ],
+      "ideal_min_normal_N_mu_1_5": 4.363375198221919,
+      "digits": [
+        "ring",
+        "middle",
+        "index"
+      ],
+      "contact_height_span_mm": 48.04472700886332,
+      "deepest_fixed_pose_overlap_mm": 24.78910411157666,
+      "rejection": "closure proxy overlap"
+    },
+    {
+      "case": "balanced-contact",
+      "pose": {
+        "offset_local_mm": [
+          6,
+          12,
+          0
+        ],
+        "rotation_axis_deg": [
+          "x",
+          6
+        ],
+        "pose": {
+          "e1_mm": 0.8281532585320334,
+          "alignment_deg": 24.547339271933993,
+          "upright_deg": 18.019784813368315,
+          "palm_gap_m": 0.021360188116752964
+        },
+        "rotation_error_deg": 3.107935548847473,
+        "minimum_arm_joint_margin": {
+          "joint": "left_shoulder_yaw_joint",
+          "rad": 0.13631965058263118
+        },
+        "contact_proposals": 264
+      },
+      "targets_rad": [
+        0.0,
+        0.0,
+        0.9749999999999999,
+        0.9999999999999999,
+        0.1,
+        1.25
+      ],
+      "ideal_min_normal_N_mu_1_5": 4.456396543170707,
+      "digits": [
+        "middle",
+        "index"
+      ],
+      "contact_height_span_mm": 31.7288080093332,
+      "deepest_fixed_pose_overlap_mm": 20.60651337882773,
+      "rejection": "closure proxy overlap"
+    },
+    {
+      "case": "balanced-contact",
+      "pose": {
+        "offset_local_mm": [
+          6,
+          12,
+          0
+        ],
+        "rotation_axis_deg": [
+          "x",
+          6
+        ],
+        "pose": {
+          "e1_mm": 0.8281532585320334,
+          "alignment_deg": 24.547339271933993,
+          "upright_deg": 18.019784813368315,
+          "palm_gap_m": 0.021360188116752964
+        },
+        "rotation_error_deg": 3.107935548847473,
+        "minimum_arm_joint_margin": {
+          "joint": "left_shoulder_yaw_joint",
+          "rad": 0.13631965058263118
+        },
+        "contact_proposals": 264
+      },
+      "targets_rad": [
+        0.0,
+        0.95,
+        1.2999999999999998,
+        0.0,
+        0.1,
+        1.25
+      ],
+      "ideal_min_normal_N_mu_1_5": 4.607779471024454,
+      "digits": [
+        "ring",
+        "middle"
+      ],
+      "contact_height_span_mm": 51.553869261589085,
+      "deepest_fixed_pose_overlap_mm": 21.60836526757677,
+      "rejection": "closure proxy overlap"
+    },
+    {
+      "case": "balanced-contact",
+      "pose": {
+        "offset_local_mm": [
+          -6,
+          -12,
+          8
+        ],
+        "rotation_axis_deg": [
+          "x",
+          -12
+        ],
+        "pose": {
+          "e1_mm": 0.24766960301472996,
+          "alignment_deg": 15.666438767828016,
+          "upright_deg": 19.111613996481804,
+          "palm_gap_m": 0.008096341741663494
+        },
+        "rotation_error_deg": 3.4280963773088615,
+        "minimum_arm_joint_margin": {
+          "joint": "left_shoulder_yaw_joint",
+          "rad": 0.2141062036158914
+        },
+        "contact_proposals": 33
+      },
+      "targets_rad": [
+        0.0,
+        1.2249999999999999,
+        0.0,
+        1.45,
+        0.1,
+        1.3
+      ],
+      "ideal_min_normal_N_mu_1_5": 4.848063744394947,
+      "digits": [
+        "ring",
+        "index"
+      ],
+      "contact_height_span_mm": 30.374660064912796,
+      "deepest_fixed_pose_overlap_mm": 18.726858170565205,
+      "rejection": "closure proxy overlap"
+    },
+    {
+      "case": "balanced-contact",
+      "pose": {
+        "offset_local_mm": [
+          6,
+          12,
+          8
+        ],
+        "rotation_axis_deg": [
+          "x",
+          6
+        ],
+        "pose": {
+          "e1_mm": 0.7514408367305921,
+          "alignment_deg": 23.058190947690715,
+          "upright_deg": 16.6856327051226,
+          "palm_gap_m": 0.02492136342374065
+        },
+        "rotation_error_deg": 3.263210885177333,
+        "minimum_arm_joint_margin": {
+          "joint": "left_shoulder_yaw_joint",
+          "rad": 0.15316179947016906
+        },
+        "contact_proposals": 198
+      },
+      "targets_rad": [
+        0.0,
+        0.0,
+        1.2249999999999999,
+        0.9999999999999999,
+        0.1,
+        1.3
+      ],
+      "ideal_min_normal_N_mu_1_5": 5.417619061115925,
+      "digits": [
+        "middle",
+        "index"
+      ],
+      "contact_height_span_mm": 32.62301796159527,
+      "deepest_fixed_pose_overlap_mm": 19.735618326013224,
+      "rejection": "closure proxy overlap"
+    },
+    {
+      "case": "balanced-contact",
+      "pose": {
+        "offset_local_mm": [
+          6,
+          12,
+          8
+        ],
+        "rotation_axis_deg": [
+          "x",
+          6
+        ],
+        "pose": {
+          "e1_mm": 0.7514408367305921,
+          "alignment_deg": 23.058190947690715,
+          "upright_deg": 16.6856327051226,
+          "palm_gap_m": 0.02492136342374065
+        },
+        "rotation_error_deg": 3.263210885177333,
+        "minimum_arm_joint_margin": {
+          "joint": "left_shoulder_yaw_joint",
+          "rad": 0.15316179947016906
+        },
+        "contact_proposals": 198
+      },
+      "targets_rad": [
+        0.0,
+        1.2999999999999998,
+        1.2249999999999999,
+        0.9999999999999999,
+        0.1,
+        1.3
+      ],
+      "ideal_min_normal_N_mu_1_5": 5.417619061115937,
+      "digits": [
+        "ring",
+        "middle",
+        "index"
+      ],
+      "contact_height_span_mm": 52.632412790454566,
+      "deepest_fixed_pose_overlap_mm": 20.744622468598603,
+      "rejection": "closure proxy overlap"
+    },
+    {
+      "case": "balanced-contact",
+      "pose": {
+        "offset_local_mm": [
+          6,
+          0,
+          -4
+        ],
+        "rotation_axis_deg": [
+          "x",
+          6
+        ],
+        "pose": {
+          "e1_mm": 0.6602037354391797,
+          "alignment_deg": 21.07164429126947,
+          "upright_deg": 18.45379662341749,
+          "palm_gap_m": 0.012260921616544936
+        },
+        "rotation_error_deg": 1.8266208149361098,
+        "minimum_arm_joint_margin": {
+          "joint": "left_shoulder_yaw_joint",
+          "rad": 0.1838986706899397
+        },
+        "contact_proposals": 348
+      },
+      "targets_rad": [
+        0.0,
+        0.0,
+        1.0499999999999998,
+        1.0499999999999998,
+        0.1,
+        1.3
+      ],
+      "ideal_min_normal_N_mu_1_5": 5.7614009156884105,
+      "digits": [
+        "middle",
+        "index"
+      ],
+      "contact_height_span_mm": 24.608828303441424,
+      "deepest_fixed_pose_overlap_mm": 20.231833420831684,
+      "rejection": "closure proxy overlap"
+    },
+    {
+      "case": "balanced-contact",
+      "pose": {
+        "offset_local_mm": [
+          -6,
+          12,
+          0
+        ],
+        "rotation_axis_deg": [
+          "x",
+          -6
+        ],
+        "pose": {
+          "e1_mm": 0.8985117680397967,
+          "alignment_deg": 24.48659736292413,
+          "upright_deg": 18.024187089180575,
+          "palm_gap_m": 0.017668978870385946
+        },
+        "rotation_error_deg": 3.814426511716387,
+        "minimum_arm_joint_margin": {
+          "joint": "left_shoulder_yaw_joint",
+          "rad": 0.08437028031116967
+        },
+        "contact_proposals": 213
+      },
+      "targets_rad": [
+        0.0,
+        1.7,
+        1.45,
+        1.2999999999999998,
+        0.15000000000000002,
+        1.3
+      ],
+      "ideal_min_normal_N_mu_1_5": 5.94393398271254,
+      "digits": [
+        "ring",
+        "middle",
+        "index"
+      ],
+      "contact_height_span_mm": 54.218971787088634,
+      "deepest_fixed_pose_overlap_mm": 23.00858041654636,
+      "rejection": "closure proxy overlap"
+    },
+    {
+      "case": "balanced-contact",
+      "pose": {
+        "offset_local_mm": [
+          -6,
+          -12,
+          8
+        ],
+        "rotation_axis_deg": [
+          "x",
+          -12
+        ],
+        "pose": {
+          "e1_mm": 0.24766960301472996,
+          "alignment_deg": 15.666438767828016,
+          "upright_deg": 19.111613996481804,
+          "palm_gap_m": 0.008096341741663494
+        },
+        "rotation_error_deg": 3.4280963773088615,
+        "minimum_arm_joint_margin": {
+          "joint": "left_shoulder_yaw_joint",
+          "rad": 0.2141062036158914
+        },
+        "contact_proposals": 33
+      },
+      "targets_rad": [
+        1.275,
+        0.0,
+        1.125,
+        0.0,
+        0.1,
+        1.3
+      ],
+      "ideal_min_normal_N_mu_1_5": 6.086185950869682,
+      "digits": [
+        "pinky",
+        "middle"
+      ],
+      "contact_height_span_mm": 48.42001678535288,
+      "deepest_fixed_pose_overlap_mm": 9.913690355003206,
+      "rejection": null
+    }
+  ],
+  "outcome": "selected"
+}

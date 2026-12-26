@@ -1,0 +1,405 @@
+{
+  "trials": {
+    "baseline": {
+      "close_ticks": 1081,
+      "stable_window_ticks": 40,
+      "opposition_ticks": 40,
+      "peak": {
+        "unintended_N": 0.0,
+        "wrist_N": 0.0,
+        "limit_overshoot_rad": 8.205139602068812e-05,
+        "penetration_mm": 0.19527327094692737,
+        "bottle_drift_mm": 2.6221240404993296,
+        "load_bound_N": 2.535377185935349,
+        "hand_N": 1.8819576501846313
+      },
+      "grasp_targets_rad": [
+        1.1,
+        1.075,
+        1.025,
+        0.0,
+        0.5,
+        0.6
+      ],
+      "stop": "step3_load_gate",
+      "lift_hold_pass": false,
+      "effort_check": {
+        "type": "geometry_effort_readback",
+        "value_Nm": 1,
+        "joint_count": 12
+      },
+      "weight_N": 3.924000058472157,
+      "first_digit_contact_s": {
+        "thumb": 3.35,
+        "ring": 4.115,
+        "pinky": 4.13,
+        "middle": 4.21
+      },
+      "peak_load_tick": {
+        "time_s": 4.155,
+        "opposition": true,
+        "bottle_drift_mm": 1.7203930765390396,
+        "normal_vertical_N": -0.013975301435493748,
+        "friction_vertical_N": 0.2310015819966793
+      },
+      "settled": {
+        "min_upward_bound_N": 0.9023189116727715,
+        "mean_upward_bound_N": 1.1904873690659556,
+        "max_upward_bound_N": 1.335501372710821,
+        "mean_patch_normal_N": 0.7871714018809144
+      }
+    },
+    "balanced-contact": {
+      "close_ticks": 956,
+      "stable_window_ticks": 0,
+      "opposition_ticks": 0,
+      "peak": {
+        "unintended_N": 0.0,
+        "wrist_N": 0.0,
+        "limit_overshoot_rad": 0.00232827290892601,
+        "penetration_mm": 0.3138968604616821,
+        "bottle_drift_mm": 4.281407687813044,
+        "load_bound_N": 11.794457160263434,
+        "hand_N": 6.621303558349609
+      },
+      "grasp_targets_rad": [
+        1.275,
+        0.0,
+        1.125,
+        0.0,
+        0.1,
+        1.3
+      ],
+      "stop": "step3_abort",
+      "lift_hold_pass": false,
+      "effort_check": {
+        "type": "geometry_effort_readback",
+        "value_Nm": 1,
+        "joint_count": 12
+      },
+      "weight_N": 3.924000058472157,
+      "abort": {
+        "phase": "close",
+        "step": 955,
+        "limit_overshoot_rad": 0.00232827290892601,
+        "wrist_N": 0.0,
+        "unintended_N": 0.0,
+        "penetration_mm": 0.29398375772871077,
+        "bottle_speed_m_s": 0.007097694557160139,
+        "bottle_tip_deg": 1.3898755212762242
+      },
+      "first_digit_contact_s": {
+        "thumb": 2.955,
+        "middle": 4.515,
+        "pinky": 4.5200000000000005
+      },
+      "peak_load_tick": {
+        "time_s": 4.405,
+        "opposition": false,
+        "bottle_drift_mm": 2.6911578606814146,
+        "normal_vertical_N": -4.477097988128662,
+        "friction_vertical_N": -4.101006120443344
+      }
+    },
+    "candidate-01": {
+      "close_ticks": 1240,
+      "stable_window_ticks": 40,
+      "opposition_ticks": 0,
+      "peak": {
+        "unintended_N": 0.0,
+        "wrist_N": 0.0,
+        "limit_overshoot_rad": 0.0001518153731012717,
+        "penetration_mm": 0.2976238029077649,
+        "bottle_drift_mm": 8.747104555368423,
+        "load_bound_N": 4.302364376974917,
+        "hand_N": 2.390540838241577
+      },
+      "grasp_targets_rad": [
+        0.0,
+        0.9999999999999999,
+        0.95,
+        0.0,
+        0.5,
+        1.3
+      ],
+      "stop": "step3_grasp_missing",
+      "lift_hold_pass": false,
+      "effort_check": {
+        "type": "geometry_effort_readback",
+        "value_Nm": 1,
+        "joint_count": 12
+      },
+      "weight_N": 3.924000058472157,
+      "first_digit_contact_s": {
+        "thumb": 2.775,
+        "ring": 4.595,
+        "middle": 4.8100000000000005
+      },
+      "peak_load_tick": {
+        "time_s": 3.125,
+        "opposition": false,
+        "bottle_drift_mm": 1.820513280108571,
+        "normal_vertical_N": -1.4390896558761597,
+        "friction_vertical_N": -0.7589077949523926
+      },
+      "settled": {
+        "min_upward_bound_N": 0.09633569114519669,
+        "mean_upward_bound_N": 0.22559845062541609,
+        "max_upward_bound_N": 0.4939597619710677,
+        "mean_patch_normal_N": 0.14671013487968593
+      }
+    },
+    "candidate-02": {
+      "close_ticks": 1040,
+      "stable_window_ticks": 40,
+      "opposition_ticks": 40,
+      "peak": {
+        "unintended_N": 0.0,
+        "wrist_N": 0.0,
+        "limit_overshoot_rad": 9.719755325932056e-05,
+        "penetration_mm": 0.1769617520039901,
+        "bottle_drift_mm": 5.336462985724211,
+        "load_bound_N": 1.601899833088825,
+        "hand_N": 1.277929425239563
+      },
+      "grasp_targets_rad": [
+        0.0,
+        0.0,
+        1.0499999999999998,
+        1.025,
+        0.5,
+        0.7000000000000001
+      ],
+      "stop": "step3_load_gate",
+      "lift_hold_pass": false,
+      "effort_check": {
+        "type": "geometry_effort_readback",
+        "value_Nm": 1,
+        "joint_count": 12
+      },
+      "weight_N": 3.924000058472157,
+      "first_digit_contact_s": {
+        "thumb": 2.27,
+        "middle": 3.725,
+        "index": 3.8000000000000003
+      },
+      "peak_load_tick": {
+        "time_s": 3.96,
+        "opposition": true,
+        "bottle_drift_mm": 4.451326560229063,
+        "normal_vertical_N": -0.023818878038582625,
+        "friction_vertical_N": -0.17051384784281254
+      },
+      "settled": {
+        "min_upward_bound_N": 0.30311534589155537,
+        "mean_upward_bound_N": 0.49882534047955435,
+        "max_upward_bound_N": 0.5827433605912034,
+        "mean_patch_normal_N": 0.3284300969986361
+      }
+    },
+    "candidate-03": {
+      "close_ticks": 1200,
+      "stable_window_ticks": 40,
+      "opposition_ticks": 0,
+      "peak": {
+        "unintended_N": 0.0,
+        "wrist_N": 0.0,
+        "limit_overshoot_rad": 0.00015829221229068935,
+        "penetration_mm": 0.29439746867865324,
+        "bottle_drift_mm": 8.871860802173615,
+        "load_bound_N": 2.0954318301335464,
+        "hand_N": 1.3741878271102905
+      },
+      "grasp_targets_rad": [
+        0.0,
+        0.9749999999999999,
+        0.95,
+        0.0,
+        0.5,
+        1.25
+      ],
+      "stop": "step3_grasp_missing",
+      "lift_hold_pass": false,
+      "effort_check": {
+        "type": "geometry_effort_readback",
+        "value_Nm": 1,
+        "joint_count": 12
+      },
+      "weight_N": 3.924000058472157,
+      "first_digit_contact_s": {
+        "thumb": 2.525,
+        "ring": 4.505,
+        "middle": 4.66
+      },
+      "peak_load_tick": {
+        "time_s": 4.8100000000000005,
+        "opposition": true,
+        "bottle_drift_mm": 5.715979728847742,
+        "normal_vertical_N": -0.038129871420096606,
+        "friction_vertical_N": -0.2216413877904415
+      },
+      "settled": {
+        "min_upward_bound_N": 0.07022564330517199,
+        "mean_upward_bound_N": 0.19954305775891473,
+        "max_upward_bound_N": 0.500377982410792,
+        "mean_patch_normal_N": 0.130162733187899
+      }
+    },
+    "candidate-04": {
+      "close_ticks": 1000,
+      "stable_window_ticks": 40,
+      "opposition_ticks": 0,
+      "peak": {
+        "unintended_N": 0.0,
+        "wrist_N": 0.0,
+        "limit_overshoot_rad": 9.306864376412705e-05,
+        "penetration_mm": 0.3096989821642637,
+        "bottle_drift_mm": 9.066390804946423,
+        "load_bound_N": 2.5726767586586052,
+        "hand_N": 1.6814204454421997
+      },
+      "grasp_targets_rad": [
+        0.0,
+        0.0,
+        0.9749999999999999,
+        0.9999999999999999,
+        0.5,
+        0.8500000000000001
+      ],
+      "stop": "step3_grasp_missing",
+      "lift_hold_pass": false,
+      "effort_check": {
+        "type": "geometry_effort_readback",
+        "value_Nm": 1,
+        "joint_count": 12
+      },
+      "weight_N": 3.924000058472157,
+      "first_digit_contact_s": {
+        "thumb": 2.245,
+        "middle": 3.6350000000000002,
+        "index": 3.73
+      },
+      "peak_load_tick": {
+        "time_s": 4.345,
+        "opposition": false,
+        "bottle_drift_mm": 7.874816656112671,
+        "normal_vertical_N": -0.051741577801294625,
+        "friction_vertical_N": 1.2126692831516266
+      },
+      "settled": {
+        "min_upward_bound_N": 0.035582001293316595,
+        "mean_upward_bound_N": 0.17658665994682227,
+        "max_upward_bound_N": 1.3472525305921752,
+        "mean_patch_normal_N": 0.11484359782189131
+      }
+    },
+    "candidate-05": {
+      "close_ticks": 1120,
+      "stable_window_ticks": 40,
+      "opposition_ticks": 0,
+      "peak": {
+        "unintended_N": 0.0,
+        "wrist_N": 0.0,
+        "limit_overshoot_rad": 0.00021662084327545017,
+        "penetration_mm": 0.23736631555948406,
+        "bottle_drift_mm": 9.654414840042591,
+        "load_bound_N": 2.573635248607666,
+        "hand_N": 1.7094906568527222
+      },
+      "grasp_targets_rad": [
+        0.0,
+        0.9749999999999999,
+        0.9749999999999999,
+        0.0,
+        0.5,
+        1.15
+      ],
+      "stop": "step3_grasp_missing",
+      "lift_hold_pass": false,
+      "effort_check": {
+        "type": "geometry_effort_readback",
+        "value_Nm": 1,
+        "joint_count": 12
+      },
+      "weight_N": 3.924000058472157,
+      "first_digit_contact_s": {
+        "thumb": 2.4,
+        "ring": 4.13,
+        "middle": 4.205
+      },
+      "peak_load_tick": {
+        "time_s": 4.58,
+        "opposition": true,
+        "bottle_drift_mm": 7.274812087416649,
+        "normal_vertical_N": -0.05426737031666562,
+        "friction_vertical_N": 0.1871269755065441
+      },
+      "settled": {
+        "min_upward_bound_N": 0.020881655184657146,
+        "mean_upward_bound_N": 0.14794551911184958,
+        "max_upward_bound_N": 0.38559718966634704,
+        "mean_patch_normal_N": 0.09620536341099069
+      }
+    },
+    "preload-control": {
+      "close_ticks": 1121,
+      "stable_window_ticks": 40,
+      "opposition_ticks": 39,
+      "peak": {
+        "unintended_N": 0.0,
+        "wrist_N": 0.0,
+        "limit_overshoot_rad": 9.710372978588566e-05,
+        "penetration_mm": 0.3237968485336751,
+        "bottle_drift_mm": 4.011963959783316,
+        "load_bound_N": 3.2275013725283643,
+        "hand_N": 2.1309046745300293
+      },
+      "grasp_targets_rad": [
+        1.1500000000000001,
+        1.125,
+        1.075,
+        0.0,
+        0.5,
+        0.65
+      ],
+      "stop": "step3_grasp_missing",
+      "lift_hold_pass": false,
+      "effort_check": {
+        "type": "geometry_effort_readback",
+        "value_Nm": 1,
+        "joint_count": 12
+      },
+      "weight_N": 3.924000058472157,
+      "first_digit_contact_s": {
+        "thumb": 3.16,
+        "ring": 4.075,
+        "pinky": 4.095,
+        "middle": 4.1450000000000005
+      },
+      "peak_load_tick": {
+        "time_s": 4.38,
+        "opposition": true,
+        "bottle_drift_mm": 2.956825541332364,
+        "normal_vertical_N": -0.021643014391884208,
+        "friction_vertical_N": 0.06618458777666092
+      },
+      "settled": {
+        "min_upward_bound_N": 0.4240852807681442,
+        "mean_upward_bound_N": 0.8024114655618795,
+        "max_upward_bound_N": 1.1132519289375014,
+        "mean_patch_normal_N": 0.5300481765585573
+      }
+    }
+  },
+  "contact_valid_rank": [
+    "baseline",
+    "candidate-02"
+  ],
+  "screened_candidates": [
+    "candidate-01",
+    "candidate-02",
+    "candidate-03",
+    "candidate-04",
+    "candidate-05"
+  ]
+}

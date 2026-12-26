@@ -1,0 +1,306 @@
+{
+  "passed_lift_and_hold": false,
+  "events": [
+    {
+      "type": "step2b_settled",
+      "segment": 1,
+      "total_mm": 4.820569884032011,
+      "joint_error_rad": 0.00816759467124939
+    },
+    {
+      "type": "step2b_settled",
+      "segment": 7,
+      "total_mm": 4.13513882085681,
+      "joint_error_rad": 0.007226942572742701
+    },
+    {
+      "type": "step3c_audit",
+      "mass_kg": 0.4000000059604645,
+      "gravity_m_s2": -9.81,
+      "weight_N": 3.924000058472157,
+      "effective_shape_materials": {
+        "/World/Object": [
+          [
+            1.5,
+            1.5,
+            0.0
+          ]
+        ],
+        "/World/Robot/Geometry/pelvis/torso_link/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link/left_elbow_link/left_wrist_roll_rubber_hand/L_thumb_proximal_base": [
+          [
+            0.5,
+            0.5,
+            0.0
+          ]
+        ],
+        "/World/Robot/Geometry/pelvis/torso_link/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link/left_elbow_link/left_wrist_roll_rubber_hand/L_thumb_proximal_base/L_thumb_proximal": [
+          [
+            0.5,
+            0.5,
+            0.0
+          ]
+        ],
+        "/World/Robot/Geometry/pelvis/torso_link/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link/left_elbow_link/left_wrist_roll_rubber_hand/L_thumb_proximal_base/L_thumb_proximal/L_thumb_intermediate": [
+          [
+            0.5,
+            0.5,
+            0.0
+          ]
+        ],
+        "/World/Robot/Geometry/pelvis/torso_link/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link/left_elbow_link/left_wrist_roll_rubber_hand/L_thumb_proximal_base/L_thumb_proximal/L_thumb_intermediate/L_thumb_distal": [
+          [
+            0.5,
+            0.5,
+            0.0
+          ]
+        ],
+        "/World/Robot/Geometry/pelvis/torso_link/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link/left_elbow_link/left_wrist_roll_rubber_hand/L_index_proximal": [
+          [
+            0.5,
+            0.5,
+            0.0
+          ]
+        ],
+        "/World/Robot/Geometry/pelvis/torso_link/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link/left_elbow_link/left_wrist_roll_rubber_hand/L_index_proximal/L_index_intermediate": [
+          [
+            0.5,
+            0.5,
+            0.0
+          ]
+        ],
+        "/World/Robot/Geometry/pelvis/torso_link/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link/left_elbow_link/left_wrist_roll_rubber_hand/L_middle_proximal": [
+          [
+            0.5,
+            0.5,
+            0.0
+          ]
+        ],
+        "/World/Robot/Geometry/pelvis/torso_link/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link/left_elbow_link/left_wrist_roll_rubber_hand/L_middle_proximal/L_middle_intermediate": [
+          [
+            0.5,
+            0.5,
+            0.0
+          ]
+        ],
+        "/World/Robot/Geometry/pelvis/torso_link/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link/left_elbow_link/left_wrist_roll_rubber_hand/L_ring_proximal": [
+          [
+            0.5,
+            0.5,
+            0.0
+          ]
+        ],
+        "/World/Robot/Geometry/pelvis/torso_link/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link/left_elbow_link/left_wrist_roll_rubber_hand/L_ring_proximal/L_ring_intermediate": [
+          [
+            0.5,
+            0.5,
+            0.0
+          ]
+        ],
+        "/World/Robot/Geometry/pelvis/torso_link/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link/left_elbow_link/left_wrist_roll_rubber_hand/L_pinky_proximal": [
+          [
+            0.5,
+            0.5,
+            0.0
+          ]
+        ],
+        "/World/Robot/Geometry/pelvis/torso_link/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link/left_elbow_link/left_wrist_roll_rubber_hand/L_pinky_proximal/L_pinky_intermediate": [
+          [
+            0.5,
+            0.5,
+            0.0
+          ]
+        ],
+        "/World/Robot/Geometry/pelvis/torso_link/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link/left_elbow_link/left_wrist_roll_rubber_hand": [
+          [
+            0.5,
+            0.5,
+            0.0
+          ]
+        ]
+      },
+      "friction_combine_rules": {},
+      "channels": [
+        "L_pinky_proximal_joint",
+        "L_ring_proximal_joint",
+        "L_middle_proximal_joint",
+        "L_index_proximal_joint",
+        "L_thumb_proximal_pitch_joint",
+        "L_thumb_proximal_yaw_joint"
+      ],
+      "follower_rules": {
+        "L_thumb_intermediate_joint": [
+          "L_thumb_proximal_pitch_joint",
+          1.6,
+          0.0
+        ],
+        "L_thumb_distal_joint": [
+          "L_thumb_proximal_pitch_joint",
+          2.4,
+          0.0
+        ],
+        "L_index_intermediate_joint": [
+          "L_index_proximal_joint",
+          1.0,
+          0.0
+        ],
+        "L_middle_intermediate_joint": [
+          "L_middle_proximal_joint",
+          1.0,
+          0.0
+        ],
+        "L_ring_intermediate_joint": [
+          "L_ring_proximal_joint",
+          1.0,
+          0.0
+        ],
+        "L_pinky_intermediate_joint": [
+          "L_pinky_proximal_joint",
+          1.0,
+          0.0
+        ]
+      },
+      "source_limits": {
+        "L_thumb_proximal_yaw_joint": {
+          "lower": -0.1,
+          "upper": 1.3,
+          "velocity": 0.5,
+          "effort": 1.0
+        },
+        "L_thumb_proximal_pitch_joint": {
+          "lower": 0.0,
+          "upper": 0.5,
+          "velocity": 0.5,
+          "effort": 1.0
+        },
+        "L_thumb_intermediate_joint": {
+          "lower": 0.0,
+          "upper": 0.8,
+          "velocity": 0.5,
+          "effort": 1.0
+        },
+        "L_thumb_distal_joint": {
+          "lower": 0.0,
+          "upper": 1.2,
+          "velocity": 0.5,
+          "effort": 1.0
+        },
+        "L_index_proximal_joint": {
+          "lower": 0.0,
+          "upper": 1.7,
+          "velocity": 0.5,
+          "effort": 1.0
+        },
+        "L_index_intermediate_joint": {
+          "lower": 0.0,
+          "upper": 1.7,
+          "velocity": 0.5,
+          "effort": 1.0
+        },
+        "L_middle_proximal_joint": {
+          "lower": 0.0,
+          "upper": 1.7,
+          "velocity": 0.5,
+          "effort": 1.0
+        },
+        "L_middle_intermediate_joint": {
+          "lower": 0.0,
+          "upper": 1.7,
+          "velocity": 0.5,
+          "effort": 1.0
+        },
+        "L_ring_proximal_joint": {
+          "lower": 0.0,
+          "upper": 1.7,
+          "velocity": 0.5,
+          "effort": 1.0
+        },
+        "L_ring_intermediate_joint": {
+          "lower": 0.0,
+          "upper": 1.7,
+          "velocity": 0.5,
+          "effort": 1.0
+        },
+        "L_pinky_proximal_joint": {
+          "lower": 0.0,
+          "upper": 1.7,
+          "velocity": 0.5,
+          "effort": 1.0
+        },
+        "L_pinky_intermediate_joint": {
+          "lower": 0.0,
+          "upper": 1.7,
+          "velocity": 0.5,
+          "effort": 1.0
+        }
+      },
+      "effort_limits": {
+        "L_pinky_proximal_joint": 1.0,
+        "L_ring_proximal_joint": 1.0,
+        "L_middle_proximal_joint": 1.0,
+        "L_index_proximal_joint": 1.0,
+        "L_thumb_proximal_pitch_joint": 1.0,
+        "L_thumb_proximal_yaw_joint": 1.0
+      }
+    },
+    {
+      "type": "step3_load_gate",
+      "weight_N": 3.924000058472157,
+      "min_generous_load_bound_N": 0.30311534589155537
+    }
+  ],
+  "staging": {
+    "samples": 1600,
+    "peak_bottle_displacement_mm": 0.02331768882868346,
+    "peak_robot_contact_N": 0.0
+  },
+  "phases": {
+    "final_approach": {
+      "samples": 320,
+      "opposing_samples": 0,
+      "peak_hand_N": 0.0,
+      "peak_wrist_N": 0.0,
+      "peak_unintended_N": 0.0,
+      "peak_bottle_drift_mm": 0.027773725378210656,
+      "peak_penetration_mm": 0.0,
+      "peak_load_bound_N": 0.0,
+      "peak_bottom_lift_mm": 0.0010728836059570312,
+      "peak_slip_mm": 0.0,
+      "peak_limit_overshoot_rad": 6.127789674792439e-05,
+      "settled_tcp_error_mm": 4.215027205646038,
+      "settled_arm_waist_error_rad": 0.007227594964206219
+    },
+    "close": {
+      "samples": 1040,
+      "opposing_samples": 265,
+      "peak_hand_N": 1.277929425239563,
+      "peak_wrist_N": 0.0,
+      "peak_unintended_N": 0.0,
+      "peak_bottle_drift_mm": 5.336462985724211,
+      "peak_penetration_mm": 0.1769617520039901,
+      "peak_load_bound_N": 1.601899833088825,
+      "peak_bottom_lift_mm": 0.01043081283569336,
+      "peak_slip_mm": 0.0,
+      "peak_limit_overshoot_rad": 9.719755325932056e-05,
+      "settled_tcp_error_mm": 3.8347102236002684,
+      "settled_arm_waist_error_rad": 0.007233614567667246,
+      "last_40": {
+        "samples": 40,
+        "opposing_samples": 40,
+        "generous_load_bound_N": [
+          0.30311534589155537,
+          0.5827433605912034
+        ],
+        "directional_bound_at_mu_1_N": [
+          0.19676076030296058,
+          0.37410478499679656
+        ]
+      }
+    }
+  },
+  "video": {
+    "frames": 316,
+    "frames_per_second": 20.0,
+    "sha256": "e0ed3095c9e41b645b4b1580e47117d21bcdc5b7d1b28f931928d81c8171625c",
+    "webm_sha256": "6f2b29ddd35c5e4b3360d6a0efd392d7b55855886ebf0f2e9cadc50e4e7f4ce0"
+  }
+}

@@ -1,5 +1,9 @@
 # Humanoid VLA progress
 
+## GB10 Step 3I · Bounded grasp-pose search
+
+Screened 252 palm-pose requests against existing joint limits and collision constraints. Seven seed-0 Isaac Sim replays used the original 1 N·m effort limits and the original lift and hold gates. The Step 3H tighter closure remains best with 0.902 N minimum settled upward bound against 3.924 N bottle weight. The only new trial with full settled opposition reached 0.303 N. The lower-wrench configuration hit the thumb pitch guard at −0.002328 rad before settling. No trial qualified for lift. [Search, metrics, and seven verified videos](results/v3/P3.02/step3i-search/report.md)
+
 ## GB10 Step 3H · Grasp geometry and load audit
 
 Four seed-0 Isaac Sim geometry trials ran with live 1 N·m readback on all 12 left DFX drives. The failure was insufficient sustained normal force across the bottle sides. Baseline contacts were nearly horizontal and the thumb loaded roughly 56 mm above the opposing contacts on average. The load audit reproduced the guard calculation and reconciled its force patches with the PhysX contact matrix.
