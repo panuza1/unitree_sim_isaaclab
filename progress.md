@@ -1,5 +1,24 @@
 # Humanoid VLA progress
 
+## GB10 Step 3G · One left DFX effort sensitivity test
+
+The original Step 3F seed-0 replay failed the 3.924 N load gate at 2 N·m. PhysX readback verified the change on all 12 left DFX joints and restoration to 1 N·m. All 47 limits matched the original values after restoration. The same approach, close, lift plan, and hold thresholds ran through the existing guarded replay. Lift and hold were never commanded.
+
+| Measure | 1 N·m baseline | 2 N·m test |
+| --- | ---: | ---: |
+| Peak upward load bound | 1.596 N | 1.596 N |
+| Settled upward bound | 0.298–1.237 N | 0.298–1.237 N |
+| Mean settled vertical hand force on bottle | +0.062 N | +0.062 N |
+| Peak summed finger normal force | 1.062 N | 1.062 N |
+| Estimated saturation during closure | 9.38% | 4.48% |
+| Estimated saturation at settled close | 42.29% | 21.67% |
+| Settled opposing contact | 40/40 | 40/40 |
+| Peak bottle drift / tilt | 1.586 mm / 0.513° | 1.586 mm / 0.513° |
+
+Settled values cover the last 200 ms. Saturation counts joint samples at the active limit across 12 drives. IsaacLab estimates clipped effort. The ring proximal joint reached both limits on all 40 settled ticks. Across 1,360 approach and closure rows, only the clipped effort estimate differed. This trial shows no measurable gain in load capacity for this pose. The launcher was edited during execution, causing a shell error after restoration that overwrote the console log. The structured trace records the load stop and restored limits.
+
+[Comparison and readbacks](results/v3/P3.02/step3g-effort/comparison.json) · [Video](results/v3/P3.02/step3g-effort/trial.webm) · [Trace](results/v3/P3.02/step3g-effort/trial.jsonl.gz) · [CSV](results/v3/P3.02/step3g-effort/grasp-lift.csv.gz)
+
 ## GB10 autonomous G1_23 manipulation · Step 3F
 
 Screened 160 deeper grasp candidates across the original bottle location and one tabletop offset. In three seed-0 Isaac Sim replays, two reached sustained opposing contact and one stopped at 0.153 N palm contact before closure. The settled upward load bounds for the two completed closures were 0.298–1.237 N and 0.438–0.793 N against the 3.924 N bottle weight. The static force control measured 3.92386 N. Lift and hold remain blocked at the load gate, with place-and-release and RGB-D localization pending. [Metrics, videos, and reproduction](results/v3/P3.02/step3f-leverage/report.md)

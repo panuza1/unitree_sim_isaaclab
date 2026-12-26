@@ -1,0 +1,555 @@
+{
+  "readback_Nm": {
+    "baseline": {
+      "left_hip_pitch_joint": 88.0,
+      "right_hip_pitch_joint": 88.0,
+      "waist_yaw_joint": 88.0,
+      "left_hip_roll_joint": 88.0,
+      "right_hip_roll_joint": 88.0,
+      "left_shoulder_pitch_joint": 25.0,
+      "right_shoulder_pitch_joint": 25.0,
+      "left_hip_yaw_joint": 88.0,
+      "right_hip_yaw_joint": 88.0,
+      "left_shoulder_roll_joint": 25.0,
+      "right_shoulder_roll_joint": 25.0,
+      "left_knee_joint": 139.0,
+      "right_knee_joint": 139.0,
+      "left_shoulder_yaw_joint": 25.0,
+      "right_shoulder_yaw_joint": 25.0,
+      "left_ankle_pitch_joint": 50.0,
+      "right_ankle_pitch_joint": 50.0,
+      "left_elbow_joint": 25.0,
+      "right_elbow_joint": 25.0,
+      "left_ankle_roll_joint": 50.0,
+      "right_ankle_roll_joint": 50.0,
+      "left_wrist_roll_joint": 25.0,
+      "right_wrist_roll_joint": 25.0,
+      "L_thumb_proximal_yaw_joint": 1.0,
+      "L_index_proximal_joint": 1.0,
+      "L_middle_proximal_joint": 1.0,
+      "L_ring_proximal_joint": 1.0,
+      "L_pinky_proximal_joint": 1.0,
+      "R_thumb_proximal_yaw_joint": 1.0,
+      "R_index_proximal_joint": 1.0,
+      "R_middle_proximal_joint": 1.0,
+      "R_ring_proximal_joint": 1.0,
+      "R_pinky_proximal_joint": 1.0,
+      "L_thumb_proximal_pitch_joint": 1.0,
+      "L_index_intermediate_joint": 1.0,
+      "L_middle_intermediate_joint": 1.0,
+      "L_ring_intermediate_joint": 1.0,
+      "L_pinky_intermediate_joint": 1.0,
+      "R_thumb_proximal_pitch_joint": 1.0,
+      "R_index_intermediate_joint": 1.0,
+      "R_middle_intermediate_joint": 1.0,
+      "R_ring_intermediate_joint": 1.0,
+      "R_pinky_intermediate_joint": 1.0,
+      "L_thumb_intermediate_joint": 1.0,
+      "R_thumb_intermediate_joint": 1.0,
+      "L_thumb_distal_joint": 1.0,
+      "R_thumb_distal_joint": 1.0
+    },
+    "test": {
+      "left_hip_pitch_joint": 88.0,
+      "right_hip_pitch_joint": 88.0,
+      "waist_yaw_joint": 88.0,
+      "left_hip_roll_joint": 88.0,
+      "right_hip_roll_joint": 88.0,
+      "left_shoulder_pitch_joint": 25.0,
+      "right_shoulder_pitch_joint": 25.0,
+      "left_hip_yaw_joint": 88.0,
+      "right_hip_yaw_joint": 88.0,
+      "left_shoulder_roll_joint": 25.0,
+      "right_shoulder_roll_joint": 25.0,
+      "left_knee_joint": 139.0,
+      "right_knee_joint": 139.0,
+      "left_shoulder_yaw_joint": 25.0,
+      "right_shoulder_yaw_joint": 25.0,
+      "left_ankle_pitch_joint": 50.0,
+      "right_ankle_pitch_joint": 50.0,
+      "left_elbow_joint": 25.0,
+      "right_elbow_joint": 25.0,
+      "left_ankle_roll_joint": 50.0,
+      "right_ankle_roll_joint": 50.0,
+      "left_wrist_roll_joint": 25.0,
+      "right_wrist_roll_joint": 25.0,
+      "L_thumb_proximal_yaw_joint": 2.0,
+      "L_index_proximal_joint": 2.0,
+      "L_middle_proximal_joint": 2.0,
+      "L_ring_proximal_joint": 2.0,
+      "L_pinky_proximal_joint": 2.0,
+      "R_thumb_proximal_yaw_joint": 1.0,
+      "R_index_proximal_joint": 1.0,
+      "R_middle_proximal_joint": 1.0,
+      "R_ring_proximal_joint": 1.0,
+      "R_pinky_proximal_joint": 1.0,
+      "L_thumb_proximal_pitch_joint": 2.0,
+      "L_index_intermediate_joint": 2.0,
+      "L_middle_intermediate_joint": 2.0,
+      "L_ring_intermediate_joint": 2.0,
+      "L_pinky_intermediate_joint": 2.0,
+      "R_thumb_proximal_pitch_joint": 1.0,
+      "R_index_intermediate_joint": 1.0,
+      "R_middle_intermediate_joint": 1.0,
+      "R_ring_intermediate_joint": 1.0,
+      "R_pinky_intermediate_joint": 1.0,
+      "L_thumb_intermediate_joint": 2.0,
+      "R_thumb_intermediate_joint": 1.0,
+      "L_thumb_distal_joint": 2.0,
+      "R_thumb_distal_joint": 1.0
+    },
+    "restored": {
+      "left_hip_pitch_joint": 88.0,
+      "right_hip_pitch_joint": 88.0,
+      "waist_yaw_joint": 88.0,
+      "left_hip_roll_joint": 88.0,
+      "right_hip_roll_joint": 88.0,
+      "left_shoulder_pitch_joint": 25.0,
+      "right_shoulder_pitch_joint": 25.0,
+      "left_hip_yaw_joint": 88.0,
+      "right_hip_yaw_joint": 88.0,
+      "left_shoulder_roll_joint": 25.0,
+      "right_shoulder_roll_joint": 25.0,
+      "left_knee_joint": 139.0,
+      "right_knee_joint": 139.0,
+      "left_shoulder_yaw_joint": 25.0,
+      "right_shoulder_yaw_joint": 25.0,
+      "left_ankle_pitch_joint": 50.0,
+      "right_ankle_pitch_joint": 50.0,
+      "left_elbow_joint": 25.0,
+      "right_elbow_joint": 25.0,
+      "left_ankle_roll_joint": 50.0,
+      "right_ankle_roll_joint": 50.0,
+      "left_wrist_roll_joint": 25.0,
+      "right_wrist_roll_joint": 25.0,
+      "L_thumb_proximal_yaw_joint": 1.0,
+      "L_index_proximal_joint": 1.0,
+      "L_middle_proximal_joint": 1.0,
+      "L_ring_proximal_joint": 1.0,
+      "L_pinky_proximal_joint": 1.0,
+      "R_thumb_proximal_yaw_joint": 1.0,
+      "R_index_proximal_joint": 1.0,
+      "R_middle_proximal_joint": 1.0,
+      "R_ring_proximal_joint": 1.0,
+      "R_pinky_proximal_joint": 1.0,
+      "L_thumb_proximal_pitch_joint": 1.0,
+      "L_index_intermediate_joint": 1.0,
+      "L_middle_intermediate_joint": 1.0,
+      "L_ring_intermediate_joint": 1.0,
+      "L_pinky_intermediate_joint": 1.0,
+      "R_thumb_proximal_pitch_joint": 1.0,
+      "R_index_intermediate_joint": 1.0,
+      "R_middle_intermediate_joint": 1.0,
+      "R_ring_intermediate_joint": 1.0,
+      "R_pinky_intermediate_joint": 1.0,
+      "L_thumb_intermediate_joint": 1.0,
+      "R_thumb_intermediate_joint": 1.0,
+      "L_thumb_distal_joint": 1.0,
+      "R_thumb_distal_joint": 1.0
+    }
+  },
+  "input_sha256": {
+    "plan.json": "496c885a9eaf66706b8ff46704f267c87a2e23ebf1a3e32150ea7ab74c6ea30e",
+    "short.json": "33a6305a58c8e6a3c9891ae3a8838a2ce793eb3f5069dfd855ee36162545239e"
+  },
+  "1": {
+    "weight_N": 3.924000058472157,
+    "close": {
+      "ticks": 1040,
+      "opposing_ticks": 213,
+      "estimated_saturated_joint_ticks": {
+        "L_thumb_proximal_yaw_joint": 52,
+        "L_index_proximal_joint": 0,
+        "L_middle_proximal_joint": 53,
+        "L_ring_proximal_joint": 215,
+        "L_pinky_proximal_joint": 212,
+        "L_thumb_proximal_pitch_joint": 98,
+        "L_index_intermediate_joint": 0,
+        "L_middle_intermediate_joint": 49,
+        "L_ring_intermediate_joint": 76,
+        "L_pinky_intermediate_joint": 71,
+        "L_thumb_intermediate_joint": 173,
+        "L_thumb_distal_joint": 171
+      },
+      "estimated_saturation_fraction": 0.09375,
+      "digit_normal_N": {
+        "thumb": {
+          "min": 0.0,
+          "mean": 0.092788591614002,
+          "max": 0.6810617446899414
+        },
+        "index": {
+          "min": 0.0,
+          "mean": 0.0,
+          "max": 0.0
+        },
+        "middle": {
+          "min": 0.0,
+          "mean": 0.012291913292406557,
+          "max": 0.20338031649589539
+        },
+        "ring": {
+          "min": 0.0,
+          "mean": 0.022182218467171947,
+          "max": 0.1668437123298645
+        },
+        "pinky": {
+          "min": 0.0,
+          "mean": 0.02133605328966111,
+          "max": 0.21386760473251343
+        }
+      },
+      "reported_vertical_contact_N": {
+        "min": -0.6988500938750803,
+        "mean": -0.024795529454074552,
+        "max": 0.6579557281420421
+      },
+      "hand_N": {
+        "min": 0.0,
+        "mean": 0.14859877691375845,
+        "max": 1.061916708946228
+      },
+      "load_bound_N": {
+        "min": 0.0,
+        "mean": 0.19252059897818716,
+        "max": 1.5964674932401872
+      },
+      "bottle_drift_mm": {
+        "min": 2.9802322387695312e-05,
+        "mean": 0.36415926598890336,
+        "max": 1.5857386169955134
+      },
+      "bottle_tip_deg": {
+        "min": 0.0,
+        "mean": 0.1136108071006106,
+        "max": 0.5128185996565369
+      },
+      "penetration_mm": {
+        "min": 0.0,
+        "mean": 0.010795655128849656,
+        "max": 0.125214530271478
+      },
+      "unintended_N": {
+        "min": 0.0,
+        "mean": 0.0,
+        "max": 0.0
+      },
+      "wrist_N": {
+        "min": 0.0,
+        "mean": 0.0,
+        "max": 0.0
+      },
+      "height_mm": {
+        "min": -5.9604644775390625e-05,
+        "mean": 0.033462162201221175,
+        "max": 0.1538395881652832
+      },
+      "final_tcp_error_mm": 4.013747908174992,
+      "final_arm_waist_error_rad": 0.007230618968605995
+    },
+    "settled": {
+      "ticks": 40,
+      "opposing_ticks": 40,
+      "estimated_saturated_joint_ticks": {
+        "L_thumb_proximal_yaw_joint": 6,
+        "L_index_proximal_joint": 0,
+        "L_middle_proximal_joint": 3,
+        "L_ring_proximal_joint": 40,
+        "L_pinky_proximal_joint": 40,
+        "L_thumb_proximal_pitch_joint": 19,
+        "L_index_intermediate_joint": 0,
+        "L_middle_intermediate_joint": 6,
+        "L_ring_intermediate_joint": 14,
+        "L_pinky_intermediate_joint": 8,
+        "L_thumb_intermediate_joint": 33,
+        "L_thumb_distal_joint": 34
+      },
+      "estimated_saturation_fraction": 0.42291666666666666,
+      "digit_normal_N": {
+        "thumb": {
+          "min": 0.09500135481357574,
+          "mean": 0.3322362892329693,
+          "max": 0.5791774392127991
+        },
+        "index": {
+          "min": 0.0,
+          "mean": 0.0,
+          "max": 0.0
+        },
+        "middle": {
+          "min": 0.0,
+          "mean": 0.0452959131100215,
+          "max": 0.13496321439743042
+        },
+        "ring": {
+          "min": 0.08917010575532913,
+          "mean": 0.10524845272302627,
+          "max": 0.12893487513065338
+        },
+        "pinky": {
+          "min": 0.04801935702562332,
+          "mean": 0.10240748971700668,
+          "max": 0.15928992629051208
+        }
+      },
+      "reported_vertical_contact_N": {
+        "min": -0.4324954515686841,
+        "mean": 0.061899212302481035,
+        "max": 0.5945331579569029
+      },
+      "hand_N": {
+        "min": 0.25145381689071655,
+        "mean": 0.5851881496608258,
+        "max": 0.9669374227523804
+      },
+      "load_bound_N": {
+        "min": 0.29822510780471945,
+        "mean": 0.7277674120056575,
+        "max": 1.2365507991865154
+      },
+      "bottle_drift_mm": {
+        "min": 1.5141201438382268,
+        "mean": 1.54398956510704,
+        "max": 1.57578953076154
+      },
+      "bottle_tip_deg": {
+        "min": 0.4909862921005758,
+        "mean": 0.5009299904905897,
+        "max": 0.5112900656817272
+      },
+      "penetration_mm": {
+        "min": 0.011006709428329486,
+        "mean": 0.050252792766514176,
+        "max": 0.125214530271478
+      },
+      "unintended_N": {
+        "min": 0.0,
+        "mean": 0.0,
+        "max": 0.0
+      },
+      "wrist_N": {
+        "min": 0.0,
+        "mean": 0.0,
+        "max": 0.0
+      },
+      "height_mm": {
+        "min": 0.13130903244018555,
+        "mean": 0.14458000659942627,
+        "max": 0.15300512313842773
+      },
+      "final_tcp_error_mm": 4.013747908174992,
+      "final_arm_waist_error_rad": 0.007230618968605995
+    },
+    "phases": [
+      "final_approach",
+      "close"
+    ],
+    "outcome": [
+      {
+        "type": "step3_load_gate",
+        "weight_N": 3.924000058472157,
+        "min_generous_load_bound_N": 0.29822510780471945
+      }
+    ]
+  },
+  "2": {
+    "weight_N": 3.924000058472157,
+    "close": {
+      "ticks": 1040,
+      "opposing_ticks": 213,
+      "estimated_saturated_joint_ticks": {
+        "L_thumb_proximal_yaw_joint": 1,
+        "L_index_proximal_joint": 0,
+        "L_middle_proximal_joint": 8,
+        "L_ring_proximal_joint": 211,
+        "L_pinky_proximal_joint": 205,
+        "L_thumb_proximal_pitch_joint": 23,
+        "L_index_intermediate_joint": 0,
+        "L_middle_intermediate_joint": 4,
+        "L_ring_intermediate_joint": 9,
+        "L_pinky_intermediate_joint": 24,
+        "L_thumb_intermediate_joint": 12,
+        "L_thumb_distal_joint": 62
+      },
+      "estimated_saturation_fraction": 0.04479166666666667,
+      "digit_normal_N": {
+        "thumb": {
+          "min": 0.0,
+          "mean": 0.092788591614002,
+          "max": 0.6810617446899414
+        },
+        "index": {
+          "min": 0.0,
+          "mean": 0.0,
+          "max": 0.0
+        },
+        "middle": {
+          "min": 0.0,
+          "mean": 0.012291913292406557,
+          "max": 0.20338031649589539
+        },
+        "ring": {
+          "min": 0.0,
+          "mean": 0.022182218467171947,
+          "max": 0.1668437123298645
+        },
+        "pinky": {
+          "min": 0.0,
+          "mean": 0.02133605328966111,
+          "max": 0.21386760473251343
+        }
+      },
+      "reported_vertical_contact_N": {
+        "min": -0.6988500938750803,
+        "mean": -0.024795529454074552,
+        "max": 0.6579557281420421
+      },
+      "hand_N": {
+        "min": 0.0,
+        "mean": 0.14859877691375845,
+        "max": 1.061916708946228
+      },
+      "load_bound_N": {
+        "min": 0.0,
+        "mean": 0.19252059897818716,
+        "max": 1.5964674932401872
+      },
+      "bottle_drift_mm": {
+        "min": 2.9802322387695312e-05,
+        "mean": 0.36415926598890336,
+        "max": 1.5857386169955134
+      },
+      "bottle_tip_deg": {
+        "min": 0.0,
+        "mean": 0.1136108071006106,
+        "max": 0.5128185996565369
+      },
+      "penetration_mm": {
+        "min": 0.0,
+        "mean": 0.010795655128849656,
+        "max": 0.125214530271478
+      },
+      "unintended_N": {
+        "min": 0.0,
+        "mean": 0.0,
+        "max": 0.0
+      },
+      "wrist_N": {
+        "min": 0.0,
+        "mean": 0.0,
+        "max": 0.0
+      },
+      "height_mm": {
+        "min": -5.9604644775390625e-05,
+        "mean": 0.033462162201221175,
+        "max": 0.1538395881652832
+      },
+      "final_tcp_error_mm": 4.013747908174992,
+      "final_arm_waist_error_rad": 0.007230618968605995
+    },
+    "settled": {
+      "ticks": 40,
+      "opposing_ticks": 40,
+      "estimated_saturated_joint_ticks": {
+        "L_thumb_proximal_yaw_joint": 0,
+        "L_index_proximal_joint": 0,
+        "L_middle_proximal_joint": 0,
+        "L_ring_proximal_joint": 40,
+        "L_pinky_proximal_joint": 38,
+        "L_thumb_proximal_pitch_joint": 1,
+        "L_index_intermediate_joint": 0,
+        "L_middle_intermediate_joint": 0,
+        "L_ring_intermediate_joint": 1,
+        "L_pinky_intermediate_joint": 3,
+        "L_thumb_intermediate_joint": 1,
+        "L_thumb_distal_joint": 20
+      },
+      "estimated_saturation_fraction": 0.21666666666666667,
+      "digit_normal_N": {
+        "thumb": {
+          "min": 0.09500135481357574,
+          "mean": 0.3322362892329693,
+          "max": 0.5791774392127991
+        },
+        "index": {
+          "min": 0.0,
+          "mean": 0.0,
+          "max": 0.0
+        },
+        "middle": {
+          "min": 0.0,
+          "mean": 0.0452959131100215,
+          "max": 0.13496321439743042
+        },
+        "ring": {
+          "min": 0.08917010575532913,
+          "mean": 0.10524845272302627,
+          "max": 0.12893487513065338
+        },
+        "pinky": {
+          "min": 0.04801935702562332,
+          "mean": 0.10240748971700668,
+          "max": 0.15928992629051208
+        }
+      },
+      "reported_vertical_contact_N": {
+        "min": -0.4324954515686841,
+        "mean": 0.061899212302481035,
+        "max": 0.5945331579569029
+      },
+      "hand_N": {
+        "min": 0.25145381689071655,
+        "mean": 0.5851881496608258,
+        "max": 0.9669374227523804
+      },
+      "load_bound_N": {
+        "min": 0.29822510780471945,
+        "mean": 0.7277674120056575,
+        "max": 1.2365507991865154
+      },
+      "bottle_drift_mm": {
+        "min": 1.5141201438382268,
+        "mean": 1.54398956510704,
+        "max": 1.57578953076154
+      },
+      "bottle_tip_deg": {
+        "min": 0.4909862921005758,
+        "mean": 0.5009299904905897,
+        "max": 0.5112900656817272
+      },
+      "penetration_mm": {
+        "min": 0.011006709428329486,
+        "mean": 0.050252792766514176,
+        "max": 0.125214530271478
+      },
+      "unintended_N": {
+        "min": 0.0,
+        "mean": 0.0,
+        "max": 0.0
+      },
+      "wrist_N": {
+        "min": 0.0,
+        "mean": 0.0,
+        "max": 0.0
+      },
+      "height_mm": {
+        "min": 0.13130903244018555,
+        "mean": 0.14458000659942627,
+        "max": 0.15300512313842773
+      },
+      "final_tcp_error_mm": 4.013747908174992,
+      "final_arm_waist_error_rad": 0.007230618968605995
+    },
+    "phases": [
+      "final_approach",
+      "close"
+    ],
+    "outcome": [
+      {
+        "type": "step3_load_gate",
+        "weight_N": 3.924000058472157,
+        "min_generous_load_bound_N": 0.29822510780471945
+      }
+    ]
+  }
+}
