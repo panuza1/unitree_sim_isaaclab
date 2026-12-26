@@ -1,5 +1,9 @@
 # Humanoid VLA progress
 
+## ACT and GR00T simulated policy execution · 2026-12-27
+
+The isolated live loop passed 10 tests using the frozen controllers and deterministic action fixtures. Verified measured feedback delivery, ordered chunk dispatch, final arm publication, expiration and replan, watchdog stops, and rejection of malformed or out-of-range actions. Native checkpoint adapter checks returned finite ACT and GR00T action arrays on GB10. All motion commands used fixture targets in mock transports, and no training or physical execution occurred. [Execution report](results/learning/policy-execution-sim/report.md).
+
 ## GB10 ACT and GR00T N1.6 readiness · 2026-12-27
 
 The validated 51,150-frame stress fixture passed native data loading, train-split normalization, action mapping, batched loss forwards, and held-out inference for ACT and frozen GR00T N1.6. ACT used batches of eight with a 100-step horizon. GR00T used batches of four with a 16-step horizon and exactly preserved the v3 state/action columns through conversion. Saved GR00T and ACT latency and CUDA allocator peaks alongside draft training profiles. The fixture is limited to pipeline validation. No training or weight updates occurred. [Readiness report](results/learning/readiness-20261227/report.md).
