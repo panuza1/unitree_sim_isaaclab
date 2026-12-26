@@ -1,5 +1,11 @@
 # Humanoid VLA progress
 
+## DFX simulation baseline frozen at `1040682`
+
+The G1_23 + Inspire DFX Isaac Sim baseline is frozen at project commit `1040682`. Its controller, source assets, drive mapping, effort limits, materials, and acceptance gates remain the reference for future qualification. The workspace's separate XR checkout was `f604be1fb1f679d757377b85b7fea3e96f75b91b` when the reference model was compared.
+
+Open blockers are the unvalidated left-hand coupling under load, an approximately 0.192 kg authored hand against the 0.540 kg manufacturer assembly specification, unverified collision-pad geometry and mass distribution, and the mismatch between available fingertip-force ratings and the simulation fixture. The best settled upward bound was 0.902 N against a 3.924 N bottle weight. Stable lift, three-second hold, place-and-release, and vision localization remain unvalidated. A pinned Correll Lab reference provides kinematic comparison, with damaged-hand calibration and simulator differences requiring further qualification. [Reference comparison](results/v3/P3.02/step3l-reference-comparison/report.md) · [Asset review](results/v3/P3.02/step3k-asset-review/report.md)
+
 ## GB10 Step 3L · Pinned RH56DFX reference comparison
 
 Pinned Correll Lab controller `2e08a1f594e6feaf67043e8ec341b42ad51e4d9a` and its `h1_mujoco` gitlink `fa8795a1ce1c2be418e8d87b72761c3a452efcd6`. The pinned left reference and current left hand have nearly identical proximal anchors and joint axes after palm alignment. Their coupling equations produce up to 5.99 mm fingertip differences in the sampled unloaded sweep. Non-palm masses and principal inertias are close, while the MuJoCo palm mass is inferred from geometry and does not provide a verified correction. No baseline parameters changed. [Comparison and pinned sources](results/v3/P3.02/step3l-reference-comparison/report.md)

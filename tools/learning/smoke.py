@@ -6,7 +6,7 @@ import unittest
 
 import numpy as np
 
-from .data import NAMES, ROBOT, episodes
+from .data import NAMES, ROBOT, episodes, fixture, stage_complete
 from .glove_sink import target
 from .guard import ActionGate
 from .record import Recorder, grouped
@@ -37,6 +37,26 @@ class PipelineSmoke(unittest.TestCase):
             (path.parent/episode["data"][1]["colors"]["color_0"]).unlink()
             with self.assertRaisesRegex(ValueError,"Missing/invalid"):
                 list(episodes(root,True))
+
+    def test_stage_preserves_incomplete_and_keeps_complete_episodes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            raw, staged = Path(directory) / "raw", Path(directory) / "staged"
+            fixture(raw)
+            incomplete = raw / "episode_0000" / "data.json"
+            incomplete.write_text('{"data": [')
+            unlabeled = raw / "episode_0001" / "data.json"
+            value = json.loads(unlabeled.read_text())
+            value["success"] = None
+            unlabeled.write_text(json.dumps(value))
+            original = incomplete.read_bytes()
+            stage_complete(raw, staged)
+            manifest = json.loads((staged / "recovery.json").read_text())
+            self.assertEqual([x["reason"] for x in manifest["excluded"]],
+                             ["malformed_json", "unlabeled_outcome"])
+            self.assertEqual(len(list(episodes(staged, True))), 3)
+            self.assertEqual(incomplete.read_bytes(), original)
+            with self.assertRaises(FileExistsError):
+                stage_complete(raw, staged)
 
     def test_watchdog_and_invalid_actions(self):
         now = [1.0]

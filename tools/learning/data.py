@@ -101,6 +101,35 @@ def fixture(root):
             success=ep != 4, data=data)))
 
 
+def stage_complete(raw, output):
+    """Stage explicitly labeled episodes after an interrupted recording, preserving originals."""
+    directories = sorted(path for path in raw.glob("episode_*") if path.is_dir())
+    if not directories:
+        raise ValueError("No episode directories found")
+    selected, excluded = [], []
+    for directory in directories:
+        path = directory / "data.json"
+        if not path.is_file():
+            excluded.append({"episode": directory.name, "reason": "missing_json"})
+            continue
+        try:
+            episode = json.loads(path.read_text())
+        except json.JSONDecodeError:
+            excluded.append({"episode": path.parent.name, "reason": "malformed_json"})
+            continue
+        if type(episode.get("success")) is not bool:
+            excluded.append({"episode": path.parent.name, "reason": "unlabeled_outcome"})
+        else:
+            selected.append(path.parent)
+    output.mkdir(parents=True, exist_ok=False)
+    for directory in selected:
+        (output / directory.name).symlink_to(directory.resolve(), target_is_directory=True)
+    manifest = {"raw": str(raw.resolve()), "included": [p.name for p in selected],
+                "excluded": excluded}
+    (output / "recovery.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    print(json.dumps(manifest, indent=2))
+
+
 def export(raw, output, is_fixture):
     from lerobot.datasets.lerobot_dataset import LeRobotDataset
     from lerobot.configs.video import RGBEncoderConfig
@@ -176,7 +205,7 @@ def validate(raw, output, is_fixture):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=("fixture", "export", "validate"))
+    parser.add_argument("command", choices=("fixture", "stage-complete", "export", "validate"))
     parser.add_argument("raw", type=Path)
     parser.add_argument("output", type=Path, nargs="?")
     parser.add_argument("--fixture", action="store_true")
@@ -186,7 +215,10 @@ def main():
     else:
         if args.output is None:
             parser.error("output required")
-        (export if args.command == "export" else validate)(args.raw, args.output, args.fixture)
+        if args.command == "stage-complete":
+            stage_complete(args.raw, args.output)
+        else:
+            (export if args.command == "export" else validate)(args.raw, args.output, args.fixture)
 
 
 if __name__ == "__main__":
