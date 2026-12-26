@@ -1,0 +1,15 @@
+test_arm_stop_event_blocks_dfx_writes (tools.learning.test_infer_integration.InferPhase5IntegrationTest) ... ok
+test_closed_loop_action_gate_and_controller_limits (tools.learning.test_infer_integration.InferPhase5IntegrationTest) ... ok
+test_expiring_chunk_is_replanned_from_fresh_feedback (tools.learning.test_infer_integration.InferPhase5IntegrationTest) ... ok
+test_failed_hand_write_stops_bridge_immediately (tools.learning.test_infer_integration.InferPhase5IntegrationTest) ... ok
+test_fault_trips_action_gate_and_blocks_further_writes (tools.learning.test_infer_integration.InferPhase5IntegrationTest) ... ok
+test_feedback_and_target_timeouts_stop_both_controllers (tools.learning.test_infer_integration.InferPhase5IntegrationTest) ... ok
+test_invalid_chunk_rejected_before_publication (tools.learning.test_infer_integration.InferPhase5IntegrationTest) ... ok
+test_live_chunk_order_feedback_and_cadence (tools.learning.test_infer_integration.InferPhase5IntegrationTest) ... ok
+test_live_observation_and_inference_watchdogs (tools.learning.test_infer_integration.InferPhase5IntegrationTest) ... ok
+test_real_autonomous_execution_disabled_by_default (tools.learning.test_infer_integration.InferPhase5IntegrationTest) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 3.991s
+
+OK

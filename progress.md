@@ -1,5 +1,13 @@
 # Humanoid VLA progress
 
+## GB10 vision pre-grasp and policy integration · 2026-12-27
+
+Merged `e76e1f3` and `ca5d0e3` into the `server` baseline. Combined verification passed 18 CPU tests, eight of eight vision placements, three of three legacy pre-grasp seeds, and offline ACT and GR00T adapter probes. Vision localization and reach metrics matched the feature branch, with a 13.21 mm maximum reach error and 0 N reported robot contact. Detector boxes, confidence scores, and timing varied between runs. CLI checks rejected armed physical policy execution and vision combined with grasp/lift. GB10 GPU runs used the shared lock, and the frozen DFX baseline remains tagged at `1040682`. [Verification results](results/v3/vision-pregrasp/integration-verification.json) · [Reproduction](HANDOFF.md#reproduce-from-the-gb10-project-root).
+
+## ACT and GR00T simulated policy execution · 2026-12-27
+
+The isolated live loop passed 10 tests using the frozen controllers and deterministic action fixtures. Verified measured feedback delivery, ordered chunk dispatch, final arm publication, expiration and replan, watchdog stops, and rejection of malformed or out-of-range actions. Native checkpoint adapter checks returned finite ACT and GR00T action arrays on GB10. All motion commands used fixture targets in mock transports, and no training or physical execution occurred. [Execution report](results/learning/policy-execution-sim/report.md).
+
 ## GB10 ACT and GR00T N1.6 readiness · 2026-12-27
 
 The validated 51,150-frame stress fixture passed native data loading, train-split normalization, action mapping, batched loss forwards, and held-out inference for ACT and frozen GR00T N1.6. ACT used batches of eight with a 100-step horizon. GR00T used batches of four with a 16-step horizon and exactly preserved the v3 state/action columns through conversion. Saved GR00T and ACT latency and CUDA allocator peaks alongside draft training profiles. The fixture is limited to pipeline validation. No training or weight updates occurred. [Readiness report](results/learning/readiness-20261227/report.md).

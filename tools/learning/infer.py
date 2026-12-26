@@ -9,6 +9,8 @@ Real hardware autonomous execution remains disabled until hardware validation
 and explicit operator approval.
 """
 import argparse
+from concurrent.futures import ThreadPoolExecutor, wait
+from contextlib import ExitStack
 import json
 from multiprocessing import Value
 import os
@@ -21,7 +23,7 @@ import cv2
 import numpy as np
 
 from .data import NAMES, VISION
-from .guard import ActionGate
+from .guard import ActionGate, validate_action
 
 ARM_IDS = (15, 16, 17, 18, 19, 22, 23, 24, 25, 26)
 HAND_IDS = tuple(range(6, 12)) + tuple(range(6))
@@ -166,7 +168,7 @@ class RobotControllerBridge:
                 pass
 
 
-def load_policy(kind, checkpoint, task):
+def load_policy(kind, checkpoint, task, *, chunked=False):
     if kind == "act":
         import torch
         from lerobot.policies.act.modeling_act import ACTPolicy
@@ -184,9 +186,15 @@ def load_policy(kind, checkpoint, task):
             img = torch.from_numpy(np.ascontiguousarray(rgb_hwc)).permute(2, 0, 1).float() / 255.0
             st = torch.from_numpy(np.asarray(state_22, dtype=np.float32))
             with torch.inference_mode():
-                out = post(policy.select_action(pre({VISION: img, "observation.state": st})))
+                batch = pre({VISION: img, "observation.state": st})
+                if chunked and policy.config.temporal_ensemble_coeff is None:
+                    chunk = policy.predict_action_chunk(batch)[:, :policy.config.n_action_steps]
+                    return post(chunk).cpu().numpy()[0]
+                out = post(policy.select_action(batch))
             return out.cpu().numpy()[0]
 
+        predict.reset = policy.reset
+        predict.chunk_steps = policy.config.n_action_steps
         return predict
 
     from gr00t.data.embodiment_tags import EmbodimentTag
@@ -213,7 +221,8 @@ def load_policy(kind, checkpoint, task):
             "language": {LANGUAGE: [[task]]},
         }
         output, _ = policy.get_action(obs)
-        return np.concatenate([np.asarray(output[k])[0, 0] for k in GROUPS])
+        chunk = np.concatenate([np.asarray(output[k])[0] for k in GROUPS], axis=-1)
+        return chunk if chunked else chunk[0]
 
     return predict
 
@@ -270,6 +279,103 @@ def run_dataset_dry_run(kind, predict, dataset, split, max_steps, timeout_s):
     }
 
 
+def run_control_loop(predict, observe, send, stop, *, fps, timeout_s, max_steps, chunk_steps):
+    """Execute bounded policy chunks using timestamped (RGB, state, time) observations."""
+    period = 1.0 / fps
+    if not period < timeout_s <= 1 or chunk_steps < 1:
+        raise ValueError("Require a positive chunk length and control period shorter than the watchdog")
+    stopped_at = None
+
+    def on_stop():
+        nonlocal stopped_at
+        stopped_at = time.monotonic()
+        stop()
+
+    gate = ActionGate(send, on_stop, timeout_s=timeout_s)
+    worker = ThreadPoolExecutor(max_workers=1, thread_name_prefix="policy-inference")
+    chunk = None
+    chunk_at = None
+    index = 0
+    sent_at, latencies, ages = [], [], []
+    reason = "completed"
+    try:
+        while max_steps is None or len(sent_at) < max_steps:
+            deadline = gate.last + timeout_s
+            obs = observe(deadline)
+            now = time.monotonic()
+            if not gate.check():
+                reason = "observation_timeout"
+                break
+            if obs is None:
+                reason = "observation_timeout"
+                gate.trip()
+                break
+            rgb, state, observed_at = obs
+            if not 0 <= now - observed_at < timeout_s:
+                reason = "stale_observation"
+                gate.trip()
+                break
+            if np.shape(state) != (len(NAMES),) or not np.isfinite(state).all():
+                raise ValueError("Expected 22 finite observation channels")
+
+            due = sent_at[-1] + period if sent_at else now
+            if chunk is None or index == len(chunk) or max(now, due) >= chunk_at + timeout_s:
+                inference_deadline = min(deadline, observed_at + timeout_s)
+                started = time.monotonic()
+                pending = worker.submit(predict, rgb, state)
+                done, _ = wait((pending,), timeout=max(0, inference_deadline - time.monotonic()))
+                finished = time.monotonic()
+                latencies.append((finished - started) * 1000)
+                if not done or finished >= inference_deadline:
+                    pending.cancel()
+                    reason = "inference_timeout"
+                    gate.trip()
+                    break
+                chunk = np.asarray(pending.result())
+                if chunk.ndim == 1:
+                    chunk = chunk[None]
+                if chunk.ndim != 2 or not len(chunk):
+                    raise ValueError("Expected a nonempty action chunk")
+                chunk = chunk[:chunk_steps].copy()
+                for action in chunk:
+                    validate_action(action)
+                index, chunk_at = 0, observed_at
+
+            wake = min(due, deadline, min(observed_at, chunk_at) + timeout_s)
+            time.sleep(max(0, wake - time.monotonic()))
+            now = time.monotonic()
+            action_obs_at = min(observed_at, chunk_at)
+            if not gate.check() or now - action_obs_at >= timeout_s:
+                reason = "action_deadline"
+                gate.trip()
+                break
+            gate.submit(chunk[index], action_obs_at)
+            sent_at.append(now)
+            ages.append((now - action_obs_at) * 1000)
+            index += 1
+        if reason == "completed" and sent_at:
+            # The arm publishes asynchronously. Give the final setpoint its control interval.
+            end = min(sent_at[-1] + period, gate.last + timeout_s, action_obs_at + timeout_s)
+            time.sleep(max(0, end - time.monotonic()))
+    except BaseException:
+        gate.trip()
+        raise
+    finally:
+        # An in-flight model call cannot be interrupted, but it owns no controller.
+        worker.shutdown(wait=False, cancel_futures=True)
+
+    return {
+        "steps": len(sent_at),
+        "stops": int(not gate.active),
+        "stop_reason": reason,
+        "stop_after_last_action_ms": ((stopped_at - sent_at[-1]) * 1000
+                                      if stopped_at is not None and sent_at else None),
+        "latency_ms": latencies,
+        "control_interval_ms": [1000 * (b - a) for a, b in zip(sent_at, sent_at[1:])],
+        "action_observation_age_ms": ages,
+    }
+
+
 def run_live(predict, args):
     """Subscribe to DDS + ZMQ head camera and run guarded inference via RobotControllerBridge."""
     import zmq
@@ -303,88 +409,65 @@ def run_live(predict, args):
                 latest["arm"] = (time.monotonic(), [float(msg.motor_state[i].q) for i in ARM_IDS])
 
     def on_hand(msg):
-        if len(msg.states) > max(HAND_IDS):
+        if len(msg.states) == len(HAND_IDS) and not any(motor.lost for motor in msg.states):
             with lock:
                 latest["hand"] = (time.monotonic(), [float(msg.states[i].q) for i in HAND_IDS])
 
-    arm_sub = ChannelSubscriber("rt/lowstate", LowState_)
-    hand_sub = ChannelSubscriber("rt/inspire/state", MotorStates_)
-    arm_sub.Init(on_arm, 1)
-    hand_sub.Init(on_hand, 1)
-
-    bridge = None
-    if args.operator_armed:
-        bridge = RobotControllerBridge(
-            arm_topic=args.arm_topic,
-            simulation_mode=args.sim,
-            watchdog_timeout=args.timeout,
-        )
-
-    ctx = zmq.Context()
-    cam = ctx.socket(zmq.SUB)
-    cam.setsockopt(zmq.SUBSCRIBE, b"")
-    cam.setsockopt(zmq.CONFLATE, 1)
-    cam.connect(f"tcp://{args.camera}:{zmq_port}")
-
-    sent, stops, latencies = [], [], []
-
-    def send_action(named):
-        if bridge is not None:
-            bridge.send(named)
-        sent.append(named)
-
-    def on_stop():
-        stops.append(time.monotonic())
-        if bridge is not None:
-            bridge.safe_stop()
-
-    # Warm up policy CUDA kernels before starting the real-time ActionGate watchdog.
+    # Warm up before the bridge starts publishing and before the watchdog starts.
     predict(np.zeros((96, 128, 3), dtype=np.uint8), np.array([0.0] * 10 + [0.7] * 12, dtype=np.float32))
-    gate = ActionGate(send_action, on_stop, timeout_s=args.timeout)
-    period = 1.0 / args.fps
-    try:
-        while args.max_steps is None or len(sent) < args.max_steps:
-            if not cam.poll(int(args.timeout * 1000)):
-                if not gate.check():
-                    break
-                continue
-            payload = cam.recv()
-            now = time.monotonic()
-            with lock:
-                arm = latest.get("arm")
-                hand = latest.get("hand")
-            if arm is None or hand is None:
-                continue
-            obs_at = min(now, arm[0], hand[0])
-            if now - obs_at >= args.timeout:
-                gate.trip()
-                break
-            bgr = cv2.imdecode(np.frombuffer(payload, np.uint8), cv2.IMREAD_COLOR)
-            if bgr is None:
-                continue
-            rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
-            t0 = time.perf_counter()
-            action = predict(rgb, arm[1] + hand[1])
-            latencies.append((time.perf_counter() - t0) * 1000.0)
-            gate.submit(action, obs_at)
-            rem = period - (time.perf_counter() - t0)
-            if rem > 0:
-                time.sleep(rem)
-    finally:
-        if bridge is not None:
-            bridge.safe_stop()
-        cam.close(linger=0)
-        ctx.term()
-        arm_sub.Close()
-        hand_sub.Close()
+    if hasattr(predict, "reset"):
+        predict.reset()
+    with ExitStack() as cleanup:
+        arm_sub = ChannelSubscriber("rt/lowstate", LowState_)
+        cleanup.callback(arm_sub.Close)
+        arm_sub.Init(on_arm, 1)
+        hand_sub = ChannelSubscriber("rt/inspire/state", MotorStates_)
+        cleanup.callback(hand_sub.Close)
+        hand_sub.Init(on_hand, 1)
 
-    return {
-        "mode": ("sim_armed" if args.sim else "live_armed") if args.operator_armed else "live_dry_run",
-        "steps": len(sent),
-        "stops": len(stops),
-        "hold_confirmed": bridge.hold_confirmed if bridge is not None else False,
-        "latency_ms": latencies,
-    }
+        ctx = zmq.Context()
+        cleanup.callback(ctx.term)
+        cam = ctx.socket(zmq.SUB)
+        cleanup.callback(cam.close, linger=0)
+        cam.setsockopt(zmq.SUBSCRIBE, b"")
+        cam.setsockopt(zmq.CONFLATE, 1)
+        cam.connect(f"tcp://{args.camera}:{zmq_port}")
+
+        bridge = None
+        if args.operator_armed:
+            bridge = RobotControllerBridge(
+                arm_topic=args.arm_topic,
+                simulation_mode=args.sim,
+                watchdog_timeout=args.timeout,
+            )
+            cleanup.callback(bridge.safe_stop)
+
+        def observe(deadline):
+            while (remaining := deadline - time.monotonic()) > 0:
+                if not cam.poll(max(1, int(remaining * 1000))):
+                    continue
+                payload = cam.recv()
+                received_at = time.monotonic()
+                with lock:
+                    arm = latest.get("arm")
+                    hand = latest.get("hand")
+                if arm is None or hand is None:
+                    continue
+                bgr = cv2.imdecode(np.frombuffer(payload, np.uint8), cv2.IMREAD_COLOR)
+                if bgr is not None:
+                    # The JPEG transport provides a local receive time.
+                    return cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB), arm[1] + hand[1], min(received_at, arm[0], hand[0])
+            return None
+
+        result = run_control_loop(
+            predict, observe, bridge.send if bridge else lambda _: None,
+            bridge.safe_stop if bridge else lambda: None,
+            fps=args.fps, timeout_s=args.timeout, max_steps=args.max_steps,
+            chunk_steps=args.chunk_steps if args.chunk_steps is not None else getattr(predict, "chunk_steps", 1),
+        )
+    result["mode"] = ("sim_armed" if args.sim else "live_armed") if bridge else "live_dry_run"
+    result["hold_confirmed"] = bridge.hold_confirmed if bridge else False
+    return result
 
 
 def main():
@@ -400,6 +483,8 @@ def main():
     p.add_argument("--fps", type=int, default=10)
     p.add_argument("--timeout", type=float, default=0.25)
     p.add_argument("--max-steps", type=int)
+    p.add_argument("--chunk-steps", type=int,
+                   help="Maximum actions per live prediction (default: ACT checkpoint setting, GR00T 1)")
     p.add_argument("--fixture-camera-port", type=int, help="Loopback-only ZMQ camera port")
     p.add_argument("--sim", action="store_true", help="Simulation mode (required for armed controller tests)")
     p.add_argument("--operator-armed", action="store_true",
@@ -416,7 +501,10 @@ def main():
             "Real hardware autonomous execution is disabled until hardware validation "
             "and explicit operator approval. Use dry-run (omit --operator-armed) or --sim."
         )
-    predict = load_policy(args.policy, args.checkpoint, args.task)
+    if args.dataset is None and (not 1 / args.fps < args.timeout <= 1
+                                 or args.chunk_steps is not None and args.chunk_steps < 1):
+        p.error("Live execution requires a positive chunk length and a control period shorter than --timeout (max 1s)")
+    predict = load_policy(args.policy, args.checkpoint, args.task, chunked=args.dataset is None)
     if args.dataset is not None:
         result = run_dataset_dry_run(args.policy, predict, args.dataset, args.split, args.max_steps, args.timeout)
     else:

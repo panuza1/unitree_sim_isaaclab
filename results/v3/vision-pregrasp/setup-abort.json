@@ -1,0 +1,71 @@
+{
+  "positions_xy_m": [
+    [
+      0.188,
+      0.202
+    ],
+    [
+      0.207,
+      0.202
+    ],
+    [
+      0.226,
+      0.202
+    ],
+    [
+      0.188,
+      0.218
+    ],
+    [
+      0.207,
+      0.218
+    ],
+    [
+      0.226,
+      0.218
+    ],
+    [
+      0.188,
+      0.234
+    ],
+    [
+      0.207,
+      0.234
+    ],
+    [
+      0.226,
+      0.234
+    ]
+  ],
+  "completed_passes": 8,
+  "planned_trials": 9,
+  "pass_rate_over_planned": 0.8888888888888888,
+  "abort": {
+    "type": "vision_safety_abort",
+    "trial": 8,
+    "phase": "reset",
+    "peak_contact_force_N": 86.57931518554688,
+    "links": [
+      {
+        "path": "/World/Robot/Geometry/pelvis/torso_link/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link/left_elbow_link/left_wrist_roll_rubber_hand",
+        "force_N": 86.57931518554688
+      },
+      {
+        "path": "/World/Robot/Geometry/pelvis/left_hip_pitch_link/left_hip_roll_link",
+        "force_N": 0.0
+      },
+      {
+        "path": "/World/Robot/Geometry/pelvis",
+        "force_N": 0.0
+      },
+      {
+        "path": "/World/Robot/Geometry/pelvis/left_hip_pitch_link/left_hip_roll_link/left_hip_yaw_link",
+        "force_N": 0.0
+      },
+      {
+        "path": "/World/Robot/Geometry/pelvis/left_hip_pitch_link",
+        "force_N": 0.0
+      }
+    ]
+  }
+}

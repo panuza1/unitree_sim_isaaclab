@@ -1,5 +1,36 @@
 # Handoff
 
+## Verified vision pre-grasp and policy execution integration · 2026-12-27
+
+The `server` baseline integrates vision pre-grasp `e76e1f3` and simulated policy execution `ca5d0e3`. The eight-placement RGB-D grid reproduced the original results, with 4.70 mm maximum localization error, 13.21 mm maximum reach error, and 0 N reported robot contact. The CPU suite passed 18 tests across policy execution, recording, and DFX mapping. Both branches remain within their verified scope. Vision is gated at pre-grasp, and policy motion uses deterministic actions in in-process simulated controllers. The DFX baseline tag `dfx-simulation-baseline-1040682` still resolves to `1040682`. Training, locomotion, physical execution, and the pending grasp/lift gate are outside this integration.
+
+### Reproduce from the GB10 project root
+
+```bash
+export CUDA_VISIBLE_DEVICES=""  # CPU regression only
+bash tools/learning/xr-python.sh -m unittest \
+  tools.learning.test_infer_integration tools.learning.smoke -v
+bash tools/learning/xr-python.sh -m unittest discover -s test -p test_inspire_mapping.py -v
+unset CUDA_VISIBLE_DEVICES
+
+run_root=$(mktemp -d "$PWD/results/v3/vision-pregrasp/integration.XXXXXX")
+G123_SHARED_ROOT="$PWD" bash scripts/run_g123_vision_pregrasp.sh \
+  results/v3/vision-pregrasp/grid-config.json "$run_root/run"
+rg '^VISION_RESULT pass=8/8$' "$run_root/run/run.log"
+runtime/learning/bin/python tools/g123_vision_report.py "$run_root/run" "$run_root/report"
+
+asset="$PWD/assets/robots/g1-23-inspire-dfx/independent-drives"
+OMNI_KIT_ACCEPT_EULA=YES PYTHONUNBUFFERED=1 \
+LD_PRELOAD=/lib/aarch64-linux-gnu/libgomp.so.1 PYTHONPATH="$PWD" \
+flock /tmp/jeng-gb10-gpu.lock runtime/IsaacLab-v3.0.0-EA/.venv/bin/python \
+  tools/g123_p301_pregrasp.py --usd "$asset/full.usd/full/full.usda" \
+  --drive-manifest "$asset/full.mounts.json" \
+  --trace "$run_root/legacy.jsonl" --video "$run_root/legacy.avi" > "$run_root/legacy.log" 2>&1
+rg '^P301_PASS ' "$run_root/legacy.log"
+```
+
+The vision launcher acquires `/tmp/jeng-gb10-gpu.lock` before starting Isaac Sim and its detector. The legacy run and both offline native adapter probes use the same lock. [Combined verification](results/v3/vision-pregrasp/integration-verification.json) · [Vision fixture and original evidence](results/v3/vision-pregrasp/progress.md) · [Policy report and native probe commands](results/learning/policy-execution-sim/report.md).
+
 ## Phase 2/3 software readiness — all software blockers resolved (2026-12-25)
 
 **Teleoperation & learning software baseline is verified on both Jetson and GB10** (zero hardware motion, zero model training):

@@ -1,0 +1,49 @@
+{
+  "bottle_usd": "archive/phase1/phase4/qualification/HumanoidWorld/assets/objects/project/square_tea_bottle_500ml_001/square_tea_bottle_500ml_001.usda",
+  "detector_python": "/home/admin/nvidia/yolo/ptt_project/yolo_env/bin/python",
+  "weights": "/home/admin/nvidia/yolo/ptt_project/yolo26n.pt",
+  "camera_eye_world_m": [
+    0.71,
+    -0.39,
+    1.38
+  ],
+  "camera_look_at_world_m": [
+    0.213,
+    0.213,
+    0.969
+  ],
+  "positions_xy_m": [
+    [
+      0.188,
+      0.202
+    ],
+    [
+      0.207,
+      0.202
+    ],
+    [
+      0.226,
+      0.202
+    ],
+    [
+      0.188,
+      0.218
+    ],
+    [
+      0.207,
+      0.218
+    ],
+    [
+      0.226,
+      0.218
+    ],
+    [
+      0.188,
+      0.234
+    ],
+    [
+      0.207,
+      0.234
+    ]
+  ]
+}
