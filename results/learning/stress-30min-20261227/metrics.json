@@ -1,0 +1,58 @@
+{
+  "baseline_commit": "1040682da945f724a8c38a0df804d1150c9dc9c6",
+  "pipeline_commit": "ab5d26f",
+  "xr_commit": "f604be1fb1f679d757377b85b7fea3e96f75b91b",
+  "device": "NVIDIA GB10",
+  "scope": "software-only loopback DDS/ZMQ fixtures; no training or hardware execution",
+  "wall_seconds": 1803.9753522929968,
+  "published_frames": 54120,
+  "recorded_frames": 52139,
+  "episodes": 32,
+  "success_outcomes": 25,
+  "failure_outcomes": 6,
+  "unlabeled_interrupted": 1,
+  "invalid_audit_episodes": 0,
+  "missing_published_frames_within_episodes": 0,
+  "repeated_or_reversed_sequences": 0,
+  "max_interframe_receive_gap_ms": 46.261429,
+  "max_state_or_command_receive_age_ms": 38.493675,
+  "max_mapping_error": 7.450580596923828e-09,
+  "boundary_sequence_differences": [
+    61
+  ],
+  "recovery_staging": {
+    "included": 31,
+    "excluded": [
+      {
+        "episode": "episode_0031",
+        "reason": "unlabeled_outcome"
+      }
+    ]
+  },
+  "sigkill_probe": {
+    "interrupted_json_malformed": true,
+    "interrupted_preserved": true,
+    "restart_created_distinct_episode": true,
+    "new_episode_finalized": true,
+    "export_rejects_incomplete": true
+  },
+  "audit_sha256": "7017b3d53dcdefe7242a3fb0d73d89df812c960ce69dfa1ac74ecc7fec3c9e38",
+  "replay": {
+    "status": "pass",
+    "episodes": 31,
+    "frames": 51150,
+    "split_frames": {
+      "train": 47850,
+      "validation": 1650,
+      "test": 1650
+    },
+    "checks": [
+      "episode and frame indices",
+      "split isolation",
+      "dataset timestamps",
+      "task and outcome",
+      "exact state and action equality",
+      "decoded image shape and finite values"
+    ]
+  }
+}

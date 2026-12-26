@@ -1,5 +1,9 @@
 # Humanoid VLA progress
 
+## GB10 software-only recording stress · 2026-12-27
+
+A fresh 1,803.975 s loopback DDS/ZMQ run published 54,120 fixture frames and recorded 52,139 across 32 episodes. The full audit found zero missing published frames within episodes and no timing or fixture mapping violations. LeRobot export and replay passed for 51,150 frames across the 31 explicitly labeled episodes; the intentionally interrupted episode was preserved and excluded. A SIGKILL leaves incomplete JSON, so the new explicit recovery staging command preserves original files and records exclusions before normal export validation. These are local-receipt measurements, not hardware or exposure-time validation. No training or physical execution occurred. [Report](results/learning/stress-30min-20261227/report.md) · [Metrics](results/learning/stress-30min-20261227/metrics.json).
+
 ## DFX simulation baseline frozen at `1040682`
 
 The G1_23 + Inspire DFX Isaac Sim baseline is frozen at project commit `1040682`. Its controller, source assets, drive mapping, effort limits, materials, and acceptance gates remain the reference for future qualification. The workspace's separate XR checkout was `f604be1fb1f679d757377b85b7fea3e96f75b91b` when the reference model was compared.
