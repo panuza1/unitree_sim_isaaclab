@@ -1,5 +1,13 @@
 # Humanoid VLA progress
 
+## GB10 Step 3H · Grasp geometry and load audit
+
+Four seed-0 Isaac Sim geometry trials ran with live 1 N·m readback on all 12 left DFX drives. The failure was insufficient sustained normal force across the bottle sides. Baseline contacts were nearly horizontal and the thumb loaded roughly 56 mm above the opposing contacts on average. The load audit reproduced the guard calculation and reconciled its force patches with the PhysX contact matrix.
+
+Tightening the three active fingers and thumb yaw increased the settled upward bound from 0.298–1.237 N to 0.902–1.336 N at the original palm height. A 5 mm-lower palm recovered sustained opposition with those same targets and reached 0.776–1.389 N. Both remained below the 3.924 N bottle weight. The index-opposition geometry stopped at the thumb pitch limit, and the lowered palm with two fingers failed sustained opposition. The existing guards stopped all four runs before lift.
+
+The launcher now opens the console log with noclobber and replaces the shell with the replay process. All new logs are intact, and a duplicate launch preserved the saved log. [Trial report, metrics, and videos](results/v3/P3.02/step3h-geometry/report.md)
+
 ## GB10 Step 3G · One left DFX effort sensitivity test
 
 The original Step 3F seed-0 replay failed the 3.924 N load gate at 2 N·m. PhysX readback verified the change on all 12 left DFX joints and restoration to 1 N·m. All 47 limits matched the original values after restoration. The same approach, close, lift plan, and hold thresholds ran through the existing guarded replay. Lift and hold were never commanded.
