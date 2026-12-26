@@ -1,5 +1,9 @@
 # Humanoid VLA progress
 
+## GB10 Step 3K · RH56 DFX asset review
+
+The existing G1_23 hand comes from the Unitree `xr_teleoperate` hand URDF and uses independently driven follower targets. A research RH56DFX MuJoCo model offers a separately characterized comparison with explicit coupling and fitted actuator dynamics, but is documented for a right hand, uses coefficients adapted to damaged hands, and is not a qualified G1_23 PhysX drop-in. A community left/right RH56DFX description provides another kinematic reference without validated loaded dynamics. The 540 g manufacturer specification differs from the 191.797 g authored hand mass, and the published fingertip-force ratings lack a matching fixture specification. No physics parameters were changed. [Sources, comparison and next action](results/v3/P3.02/step3k-asset-review/report.md)
+
 ## GB10 Step 3J · Inspire RH56 DFX model validation
 
 Inspire specifies six controlled axes, 12 moving joints, and 540 g for the no-wrist RH56DFX. The source, mounted, and standalone left-hand assets agree on 191.797 g. The generated assets retain the source mesh names and joint limits while replacing the authored mimic coupling with independent drive targets. A fixed-cylinder replay of the Step 3H closure at the original 1 N·m limits maintained 40/40 opposition and measured 0.476–0.487 N of settled upward bound against the 3.924 N requirement. Tracking errors and estimated drive saturation persisted with the palm and cylinder constrained. [Evidence and manufacturer comparison](results/v3/P3.02/step3j-dfx-validation/report.md)
