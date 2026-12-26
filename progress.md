@@ -1,5 +1,9 @@
 # Humanoid VLA progress
 
+## GB10 ACT and GR00T N1.6 readiness · 2026-12-27
+
+The validated 51,150-frame stress fixture passed native data loading, train-split normalization, action mapping, batched loss forwards, and held-out inference for ACT and frozen GR00T N1.6. ACT used batches of eight with a 100-step horizon. GR00T used batches of four with a 16-step horizon and exactly preserved the v3 state/action columns through conversion. Saved GR00T and ACT latency and CUDA allocator peaks alongside draft training profiles. The fixture is limited to pipeline validation. No training or weight updates occurred. [Readiness report](results/learning/readiness-20261227/report.md).
+
 ## GB10 software-only recording stress · 2026-12-27
 
 A fresh 1,803.975 s loopback DDS/ZMQ run published 54,120 fixture frames and recorded 52,139 across 32 episodes. The full audit found zero missing published frames within episodes and no timing or fixture mapping violations. LeRobot export and replay passed for 51,150 frames across the 31 explicitly labeled episodes; the intentionally interrupted episode was preserved and excluded. A SIGKILL leaves incomplete JSON, so the new explicit recovery staging command preserves original files and records exclusions before normal export validation. These are local-receipt measurements, not hardware or exposure-time validation. No training or physical execution occurred. [Report](results/learning/stress-30min-20261227/report.md) · [Metrics](results/learning/stress-30min-20261227/metrics.json).

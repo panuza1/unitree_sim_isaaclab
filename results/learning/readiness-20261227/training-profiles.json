@@ -1,0 +1,25 @@
+{
+  "fixture_use": "pipeline_validation_only",
+  "training_dataset": null,
+  "steps": null,
+  "act": {
+    "policy": {"chunk_size": 100, "n_action_steps": 100},
+    "batch_size": 8,
+    "num_workers": 2,
+    "video_backend": "pyav",
+    "native_backbone_default": "ResNet18_Weights.IMAGENET1K_V1"
+  },
+  "gr00t": {
+    "base_model_path": "runtime/learning-gr00t-base",
+    "embodiment_tag": "NEW_EMBODIMENT",
+    "modality_config_path": "tools/learning/g123_modality.py",
+    "global_batch_size": 4,
+    "dataloader_num_workers": 2,
+    "num_gpus": 1,
+    "video_backend": "opencv",
+    "tune_llm": false,
+    "tune_visual": false,
+    "tune_projector": true,
+    "tune_diffusion_model": true
+  }
+}
