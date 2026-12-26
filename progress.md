@@ -1,5 +1,9 @@
 # Humanoid VLA progress
 
+## GB10 autonomous G1_23 manipulation · Step 3F
+
+Screened 160 deeper grasp candidates across the original bottle location and one tabletop offset. In three seed-0 Isaac Sim replays, two reached sustained opposing contact and one stopped at 0.153 N palm contact before closure. The settled upward load bounds for the two completed closures were 0.298–1.237 N and 0.438–0.793 N against the 3.924 N bottle weight. The static force control measured 3.92386 N. Lift and hold remain blocked at the load gate, with place-and-release and RGB-D localization pending. [Metrics, videos, and reproduction](results/v3/P3.02/step3f-leverage/report.md)
+
 ## Teleoperation baseline sync (2026-12-25)
 
 Jetson and GB10 now use `feat/unified-teleop@f604be1fb1f679d757377b85b7fea3e96f75b91b`. The affected checks passed on both hosts. The GB10 recorder captured five labeled episodes and validated 225 fixture frames. The bridge passed mocked watchdog and failure checks plus isolated DDS command, hold, and teardown checks. Jetson connection helpers now use SSH keys. [Runbook](doc/G1_LEARNING.md)

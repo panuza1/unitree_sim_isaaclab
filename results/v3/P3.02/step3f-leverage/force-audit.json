@@ -1,0 +1,300 @@
+{
+  "weight_N": 3.924000058472157,
+  "dt_s": 0.005,
+  "means": {
+    "bottle_net_z_N": 3.9238577127456664,
+    "table_filtered_z_N": 0.0,
+    "table_patch_z_N": 0.0,
+    "robot_contact_N": 0.0
+  },
+  "table_filter_paths": [
+    "/World/PackingTable/PackingTable_2/SM_CratePacking_Table_A1/SM_HeavyDutyPackingTable_C02_01",
+    "/World/PackingTable/PackingTable_2/container_h20/container_h20_inst/colliders/Cube",
+    "/World/PackingTable/PackingTable_2/container_h20/container_h20_inst/colliders/Cube_01",
+    "/World/PackingTable/PackingTable_2/container_h20/container_h20_inst/colliders/Cube_02",
+    "/World/PackingTable/PackingTable_2/container_h20/container_h20_inst/colliders/Cube_03",
+    "/World/PackingTable/PackingTable_2/container_h20/container_h20_inst/colliders/Cube_04"
+  ],
+  "samples": [
+    {
+      "step": 0,
+      "bottle_net_z_N": 3.938598871231079,
+      "table_filtered_z_N": 0.0,
+      "table_patch_z_N": 0.0,
+      "robot_contact_N": 0.0
+    },
+    {
+      "step": 1,
+      "bottle_net_z_N": 3.922335147857666,
+      "table_filtered_z_N": 0.0,
+      "table_patch_z_N": 0.0,
+      "robot_contact_N": 0.0
+    },
+    {
+      "step": 2,
+      "bottle_net_z_N": 3.9183504581451416,
+      "table_filtered_z_N": 0.0,
+      "table_patch_z_N": 0.0,
+      "robot_contact_N": 0.0
+    },
+    {
+      "step": 3,
+      "bottle_net_z_N": 3.9213099479675293,
+      "table_filtered_z_N": 0.0,
+      "table_patch_z_N": 0.0,
+      "robot_contact_N": 0.0
+    },
+    {
+      "step": 4,
+      "bottle_net_z_N": 3.9305455684661865,
+      "table_filtered_z_N": 0.0,
+      "table_patch_z_N": 0.0,
+      "robot_contact_N": 0.0
+    },
+    {
+      "step": 5,
+      "bottle_net_z_N": 3.929084539413452,
+      "table_filtered_z_N": 0.0,
+      "table_patch_z_N": 0.0,
+      "robot_contact_N": 0.0
+    },
+    {
+      "step": 6,
+      "bottle_net_z_N": 3.928985357284546,
+      "table_filtered_z_N": 0.0,
+      "table_patch_z_N": 0.0,
+      "robot_contact_N": 0.0
+    },
+    {
+      "step": 7,
+      "bottle_net_z_N": 3.926297664642334,
+      "table_filtered_z_N": 0.0,
+      "table_patch_z_N": 0.0,
+      "robot_contact_N": 0.0
+    },
+    {
+      "step": 8,
+      "bottle_net_z_N": 3.8978283405303955,
+      "table_filtered_z_N": 0.0,
+      "table_patch_z_N": 0.0,
+      "robot_contact_N": 0.0
+    },
+    {
+      "step": 9,
+      "bottle_net_z_N": 3.9403703212738037,
+      "table_filtered_z_N": 0.0,
+      "table_patch_z_N": 0.0,
+      "robot_contact_N": 0.0
+    },
+    {
+      "step": 10,
+      "bottle_net_z_N": 3.907660484313965,
+      "table_filtered_z_N": 0.0,
+      "table_patch_z_N": 0.0,
+      "robot_contact_N": 0.0
+    },
+    {
+      "step": 11,
+      "bottle_net_z_N": 3.9522714614868164,
+      "table_filtered_z_N": 0.0,
+      "table_patch_z_N": 0.0,
+      "robot_contact_N": 0.0
+    },
+    {
+      "step": 12,
+      "bottle_net_z_N": 3.906975030899048,
+      "table_filtered_z_N": 0.0,
+      "table_patch_z_N": 0.0,
+      "robot_contact_N": 0.0
+    },
+    {
+      "step": 13,
+      "bottle_net_z_N": 3.9122681617736816,
+      "table_filtered_z_N": 0.0,
+      "table_patch_z_N": 0.0,
+      "robot_contact_N": 0.0
+    },
+    {
+      "step": 14,
+      "bottle_net_z_N": 3.935612678527832,
+      "table_filtered_z_N": 0.0,
+      "table_patch_z_N": 0.0,
+      "robot_contact_N": 0.0
+    },
+    {
+      "step": 15,
+      "bottle_net_z_N": 3.9159669876098633,
+      "table_filtered_z_N": 0.0,
+      "table_patch_z_N": 0.0,
+      "robot_contact_N": 0.0
+    },
+    {
+      "step": 16,
+      "bottle_net_z_N": 3.9323277473449707,
+      "table_filtered_z_N": 0.0,
+      "table_patch_z_N": 0.0,
+      "robot_contact_N": 0.0
+    },
+    {
+      "step": 17,
+      "bottle_net_z_N": 3.917724609375,
+      "table_filtered_z_N": 0.0,
+      "table_patch_z_N": 0.0,
+      "robot_contact_N": 0.0
+    },
+    {
+      "step": 18,
+      "bottle_net_z_N": 3.928689956665039,
+      "table_filtered_z_N": 0.0,
+      "table_patch_z_N": 0.0,
+      "robot_contact_N": 0.0
+    },
+    {
+      "step": 19,
+      "bottle_net_z_N": 3.9312336444854736,
+      "table_filtered_z_N": 0.0,
+      "table_patch_z_N": 0.0,
+      "robot_contact_N": 0.0
+    },
+    {
+      "step": 20,
+      "bottle_net_z_N": 3.916602849960327,
+      "table_filtered_z_N": 0.0,
+      "table_patch_z_N": 0.0,
+      "robot_contact_N": 0.0
+    },
+    {
+      "step": 21,
+      "bottle_net_z_N": 3.9139256477355957,
+      "table_filtered_z_N": 0.0,
+      "table_patch_z_N": 0.0,
+      "robot_contact_N": 0.0
+    },
+    {
+      "step": 22,
+      "bottle_net_z_N": 3.9389867782592773,
+      "table_filtered_z_N": 0.0,
+      "table_patch_z_N": 0.0,
+      "robot_contact_N": 0.0
+    },
+    {
+      "step": 23,
+      "bottle_net_z_N": 3.919386863708496,
+      "table_filtered_z_N": 0.0,
+      "table_patch_z_N": 0.0,
+      "robot_contact_N": 0.0
+    },
+    {
+      "step": 24,
+      "bottle_net_z_N": 3.900324583053589,
+      "table_filtered_z_N": 0.0,
+      "table_patch_z_N": 0.0,
+      "robot_contact_N": 0.0
+    },
+    {
+      "step": 25,
+      "bottle_net_z_N": 3.9338510036468506,
+      "table_filtered_z_N": 0.0,
+      "table_patch_z_N": 0.0,
+      "robot_contact_N": 0.0
+    },
+    {
+      "step": 26,
+      "bottle_net_z_N": 3.940481424331665,
+      "table_filtered_z_N": 0.0,
+      "table_patch_z_N": 0.0,
+      "robot_contact_N": 0.0
+    },
+    {
+      "step": 27,
+      "bottle_net_z_N": 3.9233951568603516,
+      "table_filtered_z_N": 0.0,
+      "table_patch_z_N": 0.0,
+      "robot_contact_N": 0.0
+    },
+    {
+      "step": 28,
+      "bottle_net_z_N": 3.9229133129119873,
+      "table_filtered_z_N": 0.0,
+      "table_patch_z_N": 0.0,
+      "robot_contact_N": 0.0
+    },
+    {
+      "step": 29,
+      "bottle_net_z_N": 3.9251163005828857,
+      "table_filtered_z_N": 0.0,
+      "table_patch_z_N": 0.0,
+      "robot_contact_N": 0.0
+    },
+    {
+      "step": 30,
+      "bottle_net_z_N": 3.917867422103882,
+      "table_filtered_z_N": 0.0,
+      "table_patch_z_N": 0.0,
+      "robot_contact_N": 0.0
+    },
+    {
+      "step": 31,
+      "bottle_net_z_N": 3.936997413635254,
+      "table_filtered_z_N": 0.0,
+      "table_patch_z_N": 0.0,
+      "robot_contact_N": 0.0
+    },
+    {
+      "step": 32,
+      "bottle_net_z_N": 3.9265851974487305,
+      "table_filtered_z_N": 0.0,
+      "table_patch_z_N": 0.0,
+      "robot_contact_N": 0.0
+    },
+    {
+      "step": 33,
+      "bottle_net_z_N": 3.9001848697662354,
+      "table_filtered_z_N": 0.0,
+      "table_patch_z_N": 0.0,
+      "robot_contact_N": 0.0
+    },
+    {
+      "step": 34,
+      "bottle_net_z_N": 3.945373296737671,
+      "table_filtered_z_N": 0.0,
+      "table_patch_z_N": 0.0,
+      "robot_contact_N": 0.0
+    },
+    {
+      "step": 35,
+      "bottle_net_z_N": 3.9101507663726807,
+      "table_filtered_z_N": 0.0,
+      "table_patch_z_N": 0.0,
+      "robot_contact_N": 0.0
+    },
+    {
+      "step": 36,
+      "bottle_net_z_N": 3.927611827850342,
+      "table_filtered_z_N": 0.0,
+      "table_patch_z_N": 0.0,
+      "robot_contact_N": 0.0
+    },
+    {
+      "step": 37,
+      "bottle_net_z_N": 3.9406559467315674,
+      "table_filtered_z_N": 0.0,
+      "table_patch_z_N": 0.0,
+      "robot_contact_N": 0.0
+    },
+    {
+      "step": 38,
+      "bottle_net_z_N": 3.9276442527770996,
+      "table_filtered_z_N": 0.0,
+      "table_patch_z_N": 0.0,
+      "robot_contact_N": 0.0
+    },
+    {
+      "step": 39,
+      "bottle_net_z_N": 3.8918166160583496,
+      "table_filtered_z_N": 0.0,
+      "table_patch_z_N": 0.0,
+      "robot_contact_N": 0.0
+    }
+  ]
+}

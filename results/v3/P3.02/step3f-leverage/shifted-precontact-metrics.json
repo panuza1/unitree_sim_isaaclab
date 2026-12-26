@@ -1,0 +1,54 @@
+{
+  "passed_lift_and_hold": false,
+  "events": [
+    {
+      "type": "step2b_settled",
+      "segment": 1,
+      "total_mm": 4.668561276048422,
+      "joint_error_rad": 0.007718481123447418
+    },
+    {
+      "type": "step2b_abort",
+      "segment": 7,
+      "step": 40,
+      "wrist_N": 0.15303441882133484,
+      "hand_N": 0.0,
+      "robot_N": 0.15303441882133484,
+      "displacement_mm": 0.01157973656518152,
+      "limit_overshoot_rad": 4.995008566766046e-05,
+      "links": [
+        {
+          "path": "/World/Robot/Geometry/pelvis/torso_link/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link/left_elbow_link/left_wrist_roll_rubber_hand",
+          "force_N": 0.15303441882133484
+        },
+        {
+          "path": "/World/Robot/Geometry/pelvis/left_hip_pitch_link/left_hip_roll_link",
+          "force_N": 0.0
+        },
+        {
+          "path": "/World/Robot/Geometry/pelvis",
+          "force_N": 0.0
+        },
+        {
+          "path": "/World/Robot/Geometry/pelvis/left_hip_pitch_link/left_hip_roll_link/left_hip_yaw_link",
+          "force_N": 0.0
+        },
+        {
+          "path": "/World/Robot/Geometry/pelvis/left_hip_pitch_link",
+          "force_N": 0.0
+        }
+      ]
+    }
+  ],
+  "staging": {
+    "samples": 1221,
+    "peak_bottle_displacement_mm": 0.027671259886119515,
+    "peak_robot_contact_N": 0.15303441882133484
+  },
+  "phases": {},
+  "video": {
+    "frames": 143,
+    "frames_per_second": 20.0,
+    "sha256": "b34e01521eed2f4cc1689f3eb55e18d28cbfdc5240fce0a36e80271c7ba4a737"
+  }
+}
